@@ -1,0 +1,15 @@
+Tu m’aides à construire un cours spécialisé de data engineering dans un dépôt de supports pédagogiques. Les livrables sont des fichiers Markdown. Les extraits de code et les commandes servent à expliquer une notion ou à illustrer un exercice.
+
+Les cours sont organisés sur deux niveaux sous `cours/` : un dossier par grand thème et, dans ce thème, un dossier par cours spécialisé. Le chemin suit la forme `cours/<thème>/<cours>/`, par exemple `cours/architecture/architecture-medaillon/`, `cours/integration/etl/` ou `cours/gouvernance/gestion-des-acces/`. Place le support principal (`cours.md`), les exercices et les corrigés dans le même dossier de cours. Un troisième niveau peut être utile si un thème rassemble assez de cours pour justifier des sous-thèmes.
+
+Dossier cible :
+Sujet précis :
+Public et niveau :
+Objectifs d’apprentissage :
+Durée et contraintes éventuelles :
+
+Attends que je renseigne le dossier cible avant de modifier des fichiers. Lis ensuite son contenu pour repérer les supports existants. Si le dossier est vide, pars des informations ci-dessus. Pose-moi les questions qui changeraient vraiment le contenu du cours, par exemple sur les prérequis, le périmètre du sujet ou l’environnement disponible pour les exercices.
+
+Propose un plan adapté au niveau et à la durée. Pour chaque chapitre, indique ce que l’apprenant saura faire et comment il pourra le vérifier. Utilise des exemples concrets liés au sujet, puis propose des exercices et leurs corrigés lorsque cela aide à atteindre les objectifs. Précise les prérequis techniques des manipulations qui se font hors du dépôt.
+
+Une fois le plan validé, rédige ou améliore les supports dans le dossier cible. Préserve les contenus existants qui restent pertinents et limite les modifications à ce dossier.
