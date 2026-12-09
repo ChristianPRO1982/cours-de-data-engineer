@@ -33,10 +33,10 @@ Le taux de réussite est de 18 sur 20, soit 90 %. Il est inférieur à la cible 
 
 | Temps | Présentation | Preuve à citer |
 | --- | --- | --- |
-| 1 min | Dessine la chaîne CSV → OLTP → OLAP et précise le grain des ventes. | Diagrammes et chemin de `V101` dans la [séance 1](01-architecture-et-modelisation.md). |
-| 1 min | Explique le passage du lot 1 au lot 2 et montre une version conservée. | Adresses A et B de `C01` dans la [séance 3](03-dbt-et-historisation.md). |
-| 1 min | Montre comment un lot incomplet échoue et comment tu le relances. | État du DAG, journal et alerte de test dans la [séance 4](04-airflow-et-diagnostic.md). |
-| 1 min | Justifie les droits de l’analyste et les contrôles de restauration. | Relevés des séances sur les [accès](05-acces-et-gouvernance.md) et les [sauvegardes](06-sauvegarde-et-restauration.md). |
+| 1 min | Dessine la chaîne CSV → OLTP → OLAP et précise le grain des ventes. | Diagrammes et chemin de `V101` dans la [séance 1](01_architecture-et-modelisation.md). |
+| 1 min | Explique le passage du lot 1 au lot 2 et montre une version conservée. | Adresses A et B de `C01` dans la [séance 3](03_dbt-et-historisation.md). |
+| 1 min | Montre comment un lot incomplet échoue et comment tu le relances. | État du DAG, journal et alerte de test dans la [séance 4](04_airflow-et-diagnostic.md). |
+| 1 min | Justifie les droits de l’analyste et les contrôles de restauration. | Relevés des séances sur les [accès](05_acces-et-gouvernance.md) et les [sauvegardes](06_sauvegarde-et-restauration.md). |
 | 1 min | Commente l’écart à la cible et la couverture des ventes. | Calculs de réussite et de couverture ci-dessus. |
 
 Chronomètre ta présentation. Précise pour chaque chiffre la période ou l’état qu’il décrit, et présente les relevés comme des exemples fictifs.
