@@ -47,3 +47,5 @@ Chronomètre ta présentation. Précise pour chaque chiffre la période ou l’�
 **« Le taux de réussite est sous la cible. Pourquoi affirmes-tu que les ventes acceptées sont toutes présentes ? »** Le taux de réussite inclut les tentatives en erreur. La couverture compare les identifiants présents dans les deux bases après la reprise. Cette comparaison montre que chaque vente acceptée dans l’OLTP a été publiée.
 
 </details>
+
+[Précédent](06_sauvegarde-et-restauration.md) · [Plan](00_plan.md)

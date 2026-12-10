@@ -39,4 +39,4 @@ dbt show --inline 'select order_id, status from main.stg_orders order by order_i
 
 Le SQL compilé contient `lower(trim(status)) as status`. Les statuts restent `paid`, `pending` et `paid` dans l’ordre des identifiants.
 
-[Suite · Charger des données de référence](09_seeds.md)
+[Précédent](07_documentation.md) · [Plan](00_plan.md) · [Suite · Charger des données de référence](09_seeds.md)

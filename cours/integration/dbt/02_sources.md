@@ -58,4 +58,6 @@ dbt show --inline "select order_id, status from {{ source('incoming', 'orders') 
 
 Attends-toi à voir `101`, `102` et `103`. Les statuts contiennent encore leurs différences de casse et, pour `101`, des espaces. Après le déplacement physique vers `landing`, change `schema: raw` en `schema: landing`. Les appels à `source()` gardent les mêmes noms logiques.
 
-[Suite · Construire un modèle Silver](03_premier-modele.md) · [Sources dbt](https://docs.getdbt.com/docs/build/sources)
+[Sources dbt](https://docs.getdbt.com/docs/build/sources)
+
+[Précédent](01_configuration.md) · [Plan](00_plan.md) · [Suite · Construire un modèle Silver](03_premier-modele.md)

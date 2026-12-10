@@ -13,6 +13,18 @@ Le SQL d’un modèle décrit le résultat attendu. La **matérialisation** indi
 
 Une vue matérialisée est une autre possibilité qui dépend de la plateforme. Pour choisir une stratégie incrémentale, vérifie aussi le traitement des modifications tardives et des relances. Une reconstruction complète peut être nécessaire si la logique change pour des lignes déjà traitées.
 
+## Choisir la portée de la configuration
+
+Pour un même modèle, le bloc Jinja `config()` dans le SQL prime sur la propriété `config:` du modèle en YAML, puis sur la configuration héritée de `dbt_project.yml`. Utilise le fichier de projet pour un réglage partagé et un réglage local pour une exception. Les clés placées sous `models:` suivent le nom du projet puis les éventuels sous-dossiers. [Priorité des configurations dbt](https://docs.getdbt.com/reference/define-configs)
+
+Par exemple, la configuration suivante fixe la matérialisation par défaut pour les modèles de l’atelier. L’ajout de `config(materialized='table')` dans le SQL de l’exercice doit produire une table.
+
+```yaml
+models:
+  formation_dbt:
+    +materialized: view
+```
+
 ## Exercice
 
 Le modèle `stg_orders` est une vue par défaut. Transforme-le en table sans changer son `select`. Vérifie que le type de relation change et que le contenu reste identique sur les trois données de départ.
@@ -33,4 +45,4 @@ dbt show --inline 'select order_id, status, amount from main.stg_orders order by
 
 Le type attendu dans DuckDB est `BASE TABLE`. Pour retrouver la vue de départ, retire la ligne de configuration et relance `dbt run --select stg_orders`. Le catalogue indique alors `VIEW`.
 
-[Suite · Déclarer les dépendances](05_dependances.md)
+[Précédent](03_premier-modele.md) · [Plan](00_plan.md) · [Suite · Déclarer les dépendances](05_dependances.md)

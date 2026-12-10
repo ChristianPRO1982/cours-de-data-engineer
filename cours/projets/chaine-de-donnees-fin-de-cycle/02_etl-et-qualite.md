@@ -42,3 +42,5 @@ La validation a bien terminé et les deux ventes conformes sont en base. Le reje
 2. Un e-mail invalide est un rejet de ligne si cette règle de validation est appliquée. L’absence d’un fichier obligatoire empêche le chargement du lot.
 
 </details>
+
+[Précédent](01_architecture-et-modelisation.md) · [Plan](00_plan.md) · [Suite](03_dbt-et-historisation.md)

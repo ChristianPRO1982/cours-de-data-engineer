@@ -1,51 +1,53 @@
-# 01 — Préparer l’environnement
+# 01 · Préparer l’environnement
 
-**Objectif.** Installer le calcul, le stockage logique et le rôle technique qui servira au chargement comme aux tâches planifiées.
+**Objectif.** Mettre en place le calcul, les couches de données et un rôle de traitement dont les droits peuvent être vérifiés.
 
-## Comprendre l’architecture
+| Schéma | Responsabilité |
+| --- | --- |
+| RAW | Fichiers chargés et provenance |
+| STAGING | Vues de préparation |
+| MARTS | Dimension salarié, agrégat mensuel et catalogue publié |
+| OPS | Métadonnées de gouvernance, procédures et journal qualité |
 
-| Élément | Rôle dans le projet |
-|---|---|
-| Warehouse `NYC_TAXI_WH` | Fournit le calcul aux requêtes et aux tâches. Taille X-Small, suspension automatique après 60 secondes d’inactivité, reprise automatique |
-| Base `NYC_TAXI` | Conteneur logique des objets du projet |
-| Schéma `RAW` | Tables typées proches des CSV, format de fichier et stage d’arrivée |
-| Schéma `STAGING` | Vues de normalisation et de dédoublonnage |
-| Schéma `MARTS` | Tables d’analyse et tâches planifiées |
-| Schéma `GOUVERNANCE` | Ajouté au chapitre 05. Tags, politiques, correspondances, catalogue et journal qualité |
-| Rôle `TRANSFORMER` | Possède les objets de traitement et lance le pipeline |
+## Atelier · provisionner la base
 
-Un rôle regroupe des privilèges. `USAGE` permet d’utiliser un warehouse ou de traverser un conteneur. Lire une table requiert aussi `SELECT` ou un droit hérité qui l’autorise. L’`OWNERSHIP` donne le contrôle de l’objet et compte dans l’analyse des héritages. Le warehouse peut être suspendu alors que les tables sont toujours présentes.
-
-## Atelier dans Snowsight
-
-1. Vérifiez que le compte de formation est en édition Enterprise, comme le demande le brief. Relevez sa région avec `SELECT CURRENT_REGION();`.
-2. Lancez le [script d’installation](https://github.com/ChristianPRO1982/DE15-gouv-data/blob/main/snowflake/00_installation.sql) avec `ACCOUNTADMIN`. Lisez les créations et les `GRANT` par bloc. Repérez la création de procédure et de tâche autorisée à `TRANSFORMER`, puis le droit de compte `EXECUTE TASK`.
-3. Exécutez le [script de contrôle](https://github.com/ChristianPRO1982/DE15-gouv-data/blob/main/snowflake/01_verification_installation.sql). Vérifiez le warehouse, les trois schémas métier et les droits. Le rôle technique est accordé à `SYSADMIN` dans cette installation. Relevez la hiérarchie active avant de conclure sur l’accès des administrateurs.
-4. Fixez explicitement le contexte des exercices SQL. Utilisez des noms pleinement qualifiés si vous changez de feuille.
+Un administrateur habilité exécute ce DDL dans Snowsight. Le rôle `SYSADMIN` possède les objets installés dans le cours. L’utilisateur de pratique reçoit `HR_PIPELINE` pour le chargement et les tâches. Le rôle technique reçoit ses droits sur les objets au chapitre qui les crée.
 
 ```sql
-USE SECONDARY ROLES NONE;
-USE ROLE TRANSFORMER;
-USE WAREHOUSE NYC_TAXI_WH;
-USE DATABASE NYC_TAXI;
-USE SCHEMA RAW;
-SELECT CURRENT_ROLE(), CURRENT_WAREHOUSE(), CURRENT_DATABASE(), CURRENT_SCHEMA();
+USE ROLE USERADMIN;
+CREATE ROLE IF NOT EXISTS HR_PIPELINE;
+CREATE ROLE IF NOT EXISTS HR_PAYROLL;
+CREATE ROLE IF NOT EXISTS HR_MANAGER_NORTH;
+CREATE ROLE IF NOT EXISTS HR_ANALYST;
+
+USE ROLE SECURITYADMIN;
+GRANT ROLE HR_PIPELINE TO ROLE SYSADMIN;
+GRANT ROLE HR_PIPELINE TO USER <UTILISATEUR_DE_TP>;
+GRANT ROLE HR_PAYROLL TO USER <UTILISATEUR_DE_TP>;
+GRANT ROLE HR_MANAGER_NORTH TO USER <UTILISATEUR_DE_TP>;
+GRANT ROLE HR_ANALYST TO USER <UTILISATEUR_DE_TP>;
+
+USE ROLE SYSADMIN;
+CREATE WAREHOUSE IF NOT EXISTS HR_LAB_WH
+  WAREHOUSE_SIZE = XSMALL AUTO_SUSPEND = 60 AUTO_RESUME = TRUE
+  INITIALLY_SUSPENDED = TRUE;
+CREATE DATABASE IF NOT EXISTS HR_LAB;
+CREATE SCHEMA IF NOT EXISTS HR_LAB.RAW;
+CREATE SCHEMA IF NOT EXISTS HR_LAB.STAGING;
+CREATE SCHEMA IF NOT EXISTS HR_LAB.MARTS;
+CREATE SCHEMA IF NOT EXISTS HR_LAB.OPS;
+
+GRANT USAGE ON WAREHOUSE HR_LAB_WH TO ROLE HR_PIPELINE;
+GRANT USAGE ON DATABASE HR_LAB TO ROLE HR_PIPELINE;
+GRANT USAGE ON SCHEMA HR_LAB.RAW TO ROLE HR_PIPELINE;
+GRANT USAGE ON SCHEMA HR_LAB.OPS TO ROLE HR_PIPELINE;
+GRANT CREATE TASK ON SCHEMA HR_LAB.OPS TO ROLE HR_PIPELINE;
 ```
 
-5. Depuis la racine, vérifiez l’exclusion des deux CSV. La première commande doit indiquer une règle d’exclusion pour chaque chemin. La seconde doit rester vide. Contrôlez séparément la présence éventuelle de fichiers dans l’historique avant publication.
+## Exercice corrigé · lire le contexte
 
-```bash
-git check-ignore -v data/drivers.csv data/driver_shifts.csv
-git ls-files -- data/drivers.csv data/driver_shifts.csv
-git log --all --name-only -- ':(glob)**/drivers.csv' ':(glob)**/driver_shifts.csv'
-```
+Sous `HR_PIPELINE`, exécutez `USE SECONDARY ROLES NONE;`, `USE WAREHOUSE HR_LAB_WH;`, `USE SCHEMA HR_LAB.RAW;`, puis `SELECT CURRENT_ROLE(), CURRENT_WAREHOUSE(), CURRENT_DATABASE(), CURRENT_SCHEMA();`.
 
-## Exercice corrigé
+**Attendu.** La session affiche `HR_PIPELINE`, `HR_LAB_WH`, `HR_LAB` et `RAW`. Le droit d’utiliser le warehouse permet de consommer du calcul. Les droits sur les objets chargés sont accordés séparément. [Contrôle d’accès Snowflake](https://docs.snowflake.com/en/user-guide/security-access-control-overview)
 
-**Un rôle a `USAGE` sur la base, le schéma et le warehouse. Pourquoi un `SELECT` peut-il être refusé ?**
-
-Vérifiez `SELECT` sur l’objet et les droits issus de l’héritage. Vérifiez ensuite le rôle actif et le nom qualifié. Un refus de privilège et une requête qui aboutit avec zéro ligne apportent deux preuves différentes.
-
-**Validation.** Vous pouvez expliquer le rôle de chaque schéma et retrouver sous quel rôle le chargement et le graphe s’exécuteront.
-
-[Plan](cours.md) · [Étape suivante — Veille réglementaire](02_veille-reglementaire.md)
+[Plan](00_plan.md) · [Suite · Veille](02_veille-reglementaire.md)

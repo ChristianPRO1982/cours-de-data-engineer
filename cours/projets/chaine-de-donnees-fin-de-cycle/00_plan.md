@@ -13,3 +13,5 @@ Sept séances de **45 à 60 minutes** pour expliquer, diagnostiquer et présente
 | [07 · SLA et soutenance blanche](07_sla-et-soutenance.md) | Interpréter le tableau de bord et présenter les preuves. |
 
 Commence par la [synthèse du cas et les données de départ](architecture-et-flux.md). Chaque séance contient les tableaux, schémas ou extraits à interpréter. Pour comprendre l’historisation, suis l’ordre des lots. Le premier état est publié dans l’entrepôt avant que le second lot mette à jour l’état opérationnel.
+
+[Catalogue des cours](../../../README.md#choisir-un-cours)

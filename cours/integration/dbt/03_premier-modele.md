@@ -40,4 +40,4 @@ Explique l’effet du modèle sur `' PAID '`, puis indique si ce SQL suffit à g
 
 `trim()` retire les espaces aux extrémités, puis `lower()` transforme `PAID` en `paid`. Chaque ligne d’entrée produit une ligne de sortie. Si la source contient déjà deux lignes pour un même identifiant, le modèle conserve les deux. L’étape 6 rendra la règle d’unicité vérifiable.
 
-[Suite · Choisir une matérialisation](04_materialisations.md)
+[Précédent](02_sources.md) · [Plan](00_plan.md) · [Suite · Choisir une matérialisation](04_materialisations.md)

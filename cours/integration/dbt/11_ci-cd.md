@@ -29,4 +29,4 @@ Reprends la modification de l’étape 6 qui inverse le montant de la commande `
 
 Dans un pipeline d’équipe, un déploiement automatique viserait la version fusionnée sur la branche principale, après réussite des vérifications requises. L’exercice simule le contrôle avant fusion avec deux bases locales. Il suffit d’un terminal et de l’environnement de l’atelier pour le reproduire.
 
-[Retour au parcours](cours.md)
+[Précédent](10_snapshots.md) · [Plan](00_plan.md)

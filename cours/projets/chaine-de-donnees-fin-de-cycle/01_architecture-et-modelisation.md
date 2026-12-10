@@ -62,3 +62,5 @@ La catégorie `K01` porte le libellé « Accessoires ». Retrouve la catégorie 
 2. Partir de la vente, joindre la version du produit, puis la catégorie par `categorie_id`.
 
 </details>
+
+[Précédent](architecture-et-flux.md) · [Plan](00_plan.md) · [Suite](02_etl-et-qualite.md)

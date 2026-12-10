@@ -35,4 +35,4 @@ dbt show --inline 'select status, order_count from main.orders_by_status order b
 
 Le `+` placé avant le nom sélectionne aussi les ancêtres. dbt construit `stg_orders` puis `orders_by_status`, en lisant la source déjà chargée. Le grain du nouveau modèle est une ligne par statut. Le résultat attendu est `paid → 2` et `pending → 1`.
 
-[Suite · Tester les données](06_tests.md)
+[Précédent](04_materialisations.md) · [Plan](00_plan.md) · [Suite · Tester les données](06_tests.md)

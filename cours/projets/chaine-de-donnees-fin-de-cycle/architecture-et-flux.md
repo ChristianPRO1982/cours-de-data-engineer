@@ -75,3 +75,5 @@ Un rejet métier isole une ligne et conserve son motif. Une erreur technique, co
 L’équipe d’ingénierie gère les objets de la chaîne. Le compte de chargement écrit dans les zones nécessaires, l’analyste lit les tables publiées et le compte de sauvegarde dispose des seuls accès nécessaires à son opération. Les copies à inventorier comprennent les fichiers sources, les rejets, les tables intermédiaires, l’entrepôt et les archives.
 
 Le journal alimente les mesures de réussite, de rejet et de durée. Comparer les ventes entre les deux bases mesure séparément la complétude analytique. Une sauvegarde de l’entrepôt se vérifie en comparant le contenu restauré à l’état attendu dans une base de test isolée.
+
+[Plan](00_plan.md) · [Suite](01_architecture-et-modelisation.md)

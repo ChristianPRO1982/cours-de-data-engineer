@@ -1,51 +1,24 @@
-# 02 — Comprendre l'architecture Snowflake
+# 02 · Comprendre l’architecture Snowflake
 
-**Objectif.** Situer le stockage, la puissance de calcul et les responsabilités de chaque couche.
+**Objectif.** Distinguer stockage, calcul et organisation des objets, puis suivre une ligne de la source à la publication.
 
-## OLTP, OLAP et ELT
+Une application transactionnelle enregistre les commandes. Dans cet atelier ELT, les fichiers sont d’abord chargés dans l’entrepôt, puis transformés en SQL. La base et les schémas regroupent les objets. Le warehouse exécute les requêtes. Suspendre le warehouse laisse les tables et leurs données disponibles pour une prochaine requête exécutée avec du calcul autorisé. [Architecture Snowflake](https://docs.snowflake.com/en/user-guide/intro-key-concepts)
 
-Un système OLTP traite des opérations courtes comme la création d'une réservation. Un système OLAP agrège beaucoup d'événements pour répondre à une question comme « combien de prises en charge à Midtown Center vers 18 h ? ». Le projet suit un modèle ELT. Le fichier est extrait, chargé dans Snowflake, puis transformé en SQL dans l'entrepôt.
+| Couche | Objet de l’atelier | Responsabilité |
+| --- | --- | --- |
+| RAW | `ORDERS`, `CHANNELS` | Conserver les lignes chargées et leur provenance |
+| STAGING | `STG_ORDERS` | Normaliser les codes et déduire le mois du nom du fichier |
+| INTERMEDIATE | `ORDER_DECISIONS` | Qualifier les rejets et départager les versions valides |
+| MARTS | `FCT_ORDERS`, `ORDER_QUALITY`, `ORDERS_BY_MONTH_CHANNEL` | Publier une ligne par commande et exposer les indicateurs et compteurs de contrôle |
 
-Snowflake sépare le stockage des données, les warehouses qui exécutent les requêtes et les services cloud qui gèrent notamment les métadonnées, les accès et l'optimisation SQL. La base et les schémas organisent les objets. Le warehouse `NYC_TAXI_WH` fournit du calcul. Suspendre ce warehouse conserve les données et les objets. Un autre warehouse autorisé pourrait lire les mêmes données. Le brief limite l'exercice à un seul warehouse XS. [Architecture Snowflake](https://docs.snowflake.com/en/user-guide/intro-key-concepts) · [Cours data warehouse](https://github.com/ChristianPRO1982/DE14-snowFlow/blob/main/cours_Guillaume_plus_Christian/cours_SnowFlake/Cours/page3_architecture_dw.md)
+## Exercice · suivre une commande
 
-## Suivre une ligne dans le médaillon
-
-```text
-TLC → téléchargement local → PUT → stage interne → COPY INTO → RAW
-                                                                 ↓
-                                                              STAGING
-                                                                 ↓
-                                                   INTERMEDIATE et contrôles
-                                                                 ↓
-                                              MARTS → requêtes métier
-```
-
-| Couche | Objets du projet | Responsabilité |
-|---|---|---|
-| Dépôt de fichiers | `RAW.NYC_TAXI_STAGE` | Héberger les fichiers avant chargement |
-| RAW | `YELLOW_TRIPDATA`, `TAXI_ZONE_LOOKUP` | Conserver les données chargées, le fichier et l'heure de scan |
-| STAGING | Vue des trajets, vue des zones, tables de codes | Normaliser noms, types et codes pour le SQL métier |
-| INTERMEDIATE | `INT_TRIPS__FLAGGED`, `INT_TRIPS__ENRICHED` | Identifier les rejets, dédoublonner et calculer les attributs des trajets retenus |
-| MARTS | `FCT_TRIPS`, dimensions et agrégats | Donner des grains d'analyse explicites et publier les indicateurs |
-
-Python télécharge et transfère les fichiers. Airflow décide quand exécuter chaque étape et suit ses états. Le warehouse exécute le SQL. Une vue standard enregistre une définition calculée à la lecture. Une table stocke les lignes. Le projet utilise des vues en STAGING pour exposer les données RAW et matérialise les faits et agrégats pour pouvoir les consulter de façon répétée.
-
-## TP — lire le contexte de session
-
-Dans un worksheet Snowsight ouvert avec ton compte humain, affiche le contexte courant.
+Indique à quel endroit les deux versions de `101` coexistent et où l’analyste ne doit en voir qu’une. Dans Snowsight, relève le contexte de ta session avant puis après le provisionnement du chapitre suivant.
 
 ```sql
-SELECT CURRENT_USER() AS login,
-       CURRENT_ROLE() AS active_role,
-       CURRENT_WAREHOUSE() AS compute_name,
-       CURRENT_DATABASE() AS database_name,
-       CURRENT_SCHEMA() AS schema_name;
+SELECT CURRENT_ROLE(), CURRENT_WAREHOUSE(), CURRENT_DATABASE(), CURRENT_SCHEMA();
 ```
 
-Si le worksheet demande un warehouse pour lancer la requête, poursuis avec l'étape 03, puis reviens ici avec `NYC_TAXI_WH`. Un nom comme `NYC_TAXI.RAW.YELLOW_TRIPDATA` qualifie la base, le schéma et l'objet. Il réduit la dépendance au contexte de session. Le rôle actif décide de la visibilité des objets.
+**Corrigé.** Les deux versions coexistent dans RAW et STAGING. INTERMEDIATE explique laquelle est retenue. La table de faits ne contient que la version retenue à 24 €. La sélection d’un entrepôt s’effectue avec `USE WAREHOUSE` et celles de la base et du schéma avec `USE DATABASE` et `USE SCHEMA`. Le résultat de la requête décrit la session qui l’exécute.
 
-**Exercice.** Où chercher pour savoir d'où vient le montant affiché dans un mart ? Quel effet a `AUTO_SUSPEND = 60` sur les tables ?
-
-**Corrigé.** Retrouver la mesure dans `FCT_TRIPS`, remonter via la projection SQL jusqu'à RAW et lire `_source_file` et `_loaded_at`. La suspension arrête le calcul du warehouse après inactivité. Les tables restent stockées.
-
-[Suite — Rôles et authentification](03_roles-et-authentification.md)
+[Précédent](01_audit-des-sources.md) · [Plan](00_plan.md) · [Suite · Rôles et authentification](03_roles-et-authentification.md)

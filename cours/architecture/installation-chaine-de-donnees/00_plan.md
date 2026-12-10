@@ -62,3 +62,5 @@ Le catalogue contient `P10` et `P20`. Les trois ventes du tableau sont les seule
 3. Les deux ventes déjà présentes sont reconnues par leur identifiant. La vente dont le produit est inconnu reste rejetée. Les deux mêmes identifiants et le total de 40 € restent visibles.
 
 </details>
+
+[Catalogue des cours](../../../README.md#choisir-un-cours)

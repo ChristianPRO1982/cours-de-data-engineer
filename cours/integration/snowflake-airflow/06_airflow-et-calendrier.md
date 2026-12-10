@@ -1,58 +1,85 @@
-# 06 — Orchestrer le chargement mensuel dans Airflow
+# 06 · Orchestrer le chargement mensuel dans Airflow
 
-**Objectif.** Démarrer le projet Astro, tester la connexion de service et associer chaque exécution à son fichier.
+**Objectif.** Associer un intervalle Airflow à son fichier et retrouver la trace du chargement. Le DAG commence par l’ingestion. L’étape 08 y ajoute la publication après les contrôles.
 
-## TP — préparer la connexion et démarrer
+## Créer le DAG
 
-Vérifie que Docker fonctionne avec `docker info` et qu'Astro répond avec `astro version`. Le projet local existe déjà dans `airflow/`. Ses dépendances et son image sont définies par [`requirements.txt`](https://github.com/ChristianPRO1982/DE14-snowFlow/blob/main/airflow/requirements.txt) et le [Dockerfile](https://github.com/ChristianPRO1982/DE14-snowFlow/blob/main/airflow/Dockerfile).
+Crée `dags/monthly_orders.py` dans le dossier de pratique. Le calendrier mensuel UTC découpe le temps en intervalles. Le mois est dérivé du début de l’intervalle pour les exécutions planifiées. Pour un déclenchement manuel, le paramètre explicite évite toute ambiguïté sur le fichier.
+
+```python
+import os
+
+import pendulum
+from airflow.sdk import dag, get_current_context, task
+from airflow.timetables.interval import CronDataIntervalTimetable
+
+from load_month import load_month
+
+
+monthly_schedule = CronDataIntervalTimetable("0 0 1 * *", timezone="UTC")
+
+
+@dag(
+    schedule=None if os.getenv("LAB_MANUAL_RUNS") == "1" else monthly_schedule,
+    start_date=pendulum.datetime(2025, 1, 1, tz="UTC"),
+    catchup=False,
+    max_active_runs=1,
+)
+def monthly_orders():
+    @task
+    def load():
+        context = get_current_context()
+        month = (context["dag_run"].conf or {}).get("month")
+        if month is None:
+            start = context.get("data_interval_start")
+            if start is None:
+                raise ValueError("Indiquez le mois à charger dans la configuration du run")
+            month = start.in_timezone("UTC").format("YYYY-MM")
+        print(f"Mois chargé : {month}")
+        load_month(month)
+        return month
+
+    load()
+
+
+monthly_orders()
+```
+
+[Calendriers Airflow](https://airflow.apache.org/docs/apache-airflow/3.1.1/authoring-and-scheduling/timetable.html)
+
+## Démarrer l’environnement de TP
+
+Depuis le dossier de pratique, lance la commande suivante. Docker doit pouvoir lire les fichiers du dossier, y compris la clé, depuis le compte utilisé dans le conteneur. L’installation du connecteur demande un accès à un index Python. Le montage en lecture seule permet au DAG de retrouver le code et les fichiers de l’atelier.
 
 ```bash
-cd airflow
-umask 077
-cp -n .env.example .env
+docker run --rm --name orders-airflow \
+  --user "$(id -u):0" \
+  -p 127.0.0.1:8080:8080 \
+  --env-file snowflake.env \
+  -e SF_KEY_FILE=/opt/airflow/atelier/atelier_orders.p8 \
+  -e PYTHONPATH=/opt/airflow/atelier \
+  -e LAB_MANUAL_RUNS=1 \
+  -e AIRFLOW__CORE__DAGS_FOLDER=/opt/airflow/atelier/dags \
+  -e AIRFLOW__CORE__LOAD_EXAMPLES=False \
+  -e _PIP_ADDITIONAL_REQUIREMENTS=snowflake-connector-python \
+  -v "$PWD:/opt/airflow/atelier:ro" \
+  apache/airflow:3.1.1 standalone
 ```
 
-Renseigne ton compte et ta clé de TP dans `.env`, en suivant le modèle du projet. La variable `AIRFLOW_CONN_SNOWFLAKE_NYC_TAXI` contient une connexion JSON. Le champ `private_key_content` reçoit le PEM de la clé privée, avec des retours de ligne échappés dans le JSON. `private_key_file` serait une autre option si le fichier était accessible dans le conteneur. Le processus qui exécute le DAG a besoin de la connexion. La clé reste hors Git, de l'image et des captures. [Modèle de connexion](https://github.com/ChristianPRO1982/DE14-snowFlow/blob/main/airflow/.env.example) · [Guide Astro du support](https://github.com/ChristianPRO1982/DE14-snowFlow/blob/main/cours_Guillaume_plus_Christian/cours_Airflow/06-Airflow3-Astro/01-airflow3-astro-snowflake.md)
+Ouvre `http://localhost:8080` et utilise les identifiants de démarrage annoncés par Airflow. La variable `LAB_MANUAL_RUNS=1` désactive le calendrier automatique pour ce jeu fini. Active le DAG dans l’interface, puis déclenche les runs depuis un deuxième terminal. Attends la fin de chaque exécution avant de lancer la suivante.
 
 ```bash
-git check-ignore .env
-astro dev start
+docker exec orders-airflow airflow dags trigger monthly_orders --conf '{"month":"2025-01"}'
+# Attendre la fin du run de janvier.
+docker exec orders-airflow airflow dags trigger monthly_orders --conf '{"month":"2025-02"}'
 ```
 
-Déclenche `test_snowflake_connection` dans l'interface et lis les logs de `check_connection`. Attends `AIRFLOW_SVC`, `TRANSFORMER` et `NYC_TAXI_WH`. Le schéma peut venir du `DEFAULT_NAMESPACE` de l'utilisateur si la connexion ne le spécifie pas. Si la connexion par variable d'environnement est absente de la liste de l'interface, le DAG de test permet de vérifier qu'elle est bien résolue à l'exécution. Après modification de la configuration locale, redémarre avec `astro dev restart`. [DAG de test du projet](https://github.com/ChristianPRO1982/DE14-snowFlow/blob/main/airflow/dags/test_snowflake_connection.py) · [Connexions par variable d'environnement](https://airflow.apache.org/docs/apache-airflow/stable/howto/connection.html)
+Le mode `standalone` convient au TP local. La commande avec `--rm` recrée l’environnement Airflow au prochain lancement. Les objets Snowflake et les fichiers du poste restent disponibles. [Installation et dépendances Airflow dans Docker](https://airflow.apache.org/docs/apache-airflow/stable/howto/docker-compose/)
 
-## Lire le calendrier avant de lancer
+## Exercice · expliquer la période et le fichier
 
-Un DAG décrit les tâches et leurs dépendances. Un run est une exécution pour une période. Le projet utilise `schedule="@monthly"`, `catchup=True`, une date de début au 1er janvier 2025, une date de fin au 1er mars 2025 et `max_active_runs=1`. Une période logique mensuelle est indépendante de la date à laquelle tu ouvres l'interface.
+Lis les journaux de `load` et vérifie le mois et les sorties de `PUT` et `COPY`. Indique quel lot serait associé à l’intervalle UTC du 1er janvier au 1er février.
 
-Pour suivre la sémantique du TP avec des intervalles mensuels complets, ajoute ce paramètre à la configuration locale `.env` avant le démarrage ou redémarre ensuite. Airflow 3 peut résoudre une planification cron en déclenchement ponctuel par défaut selon sa configuration. [Calendriers Airflow](https://airflow.apache.org/docs/apache-airflow/stable/authoring-and-scheduling/timetable.html)
+**Corrigé.** Les deux runs manuels sélectionnent `orders_2025-01.parquet` et `orders_2025-02.parquet`. Le premier mois planifié commence le 1er janvier et son traitement devient éligible à la fin de l’intervalle, le 1er février. Les runs rejouent les chargements déjà effectués, donc RAW contient toujours six lignes. Un mois valide sans fichier déclenche un échec avant le chargement.
 
-```dotenv
-AIRFLOW__SCHEDULER__CREATE_CRON_DATA_INTERVALS=True
-```
-
-| Début logique, UTC | Fin d'intervalle, UTC | Fichier TLC |
-|---|---|---|
-| 2025-01-01 | 2025-02-01 | `yellow_tripdata_2025-01.parquet` |
-| 2025-02-01 | 2025-03-01 | `yellow_tripdata_2025-02.parquet` |
-| 2025-03-01 | 2025-04-01 | `yellow_tripdata_2025-03.parquet` |
-
-Le nom est dérivé de `data_interval_start`. Dans ces runs planifiés, la date logique et les expressions SQL `{{ ds }}` correspondent au même début de mois. La disponibilité réelle du fichier dépend de sa publication. Le `HEAD` du DAG vérifie sa présence avant le téléchargement. Pour un pipeline courant, la publication tardive appelle une stratégie d'attente et de retry. Le DAG du dépôt ne fixe pas de politique de retries pour les tâches réseau. Le brief demande de prévoir des relances automatiques. Dans ton adaptation du DAG, tu peux donner aux tâches réseau `retries=2` et un `retry_delay` explicite via leur décorateur. Les contrôles de qualité gardent `retries=0`.
-
-## TP — lancer les runs du projet
-
-Le DAG de référence contient déjà les transformations. Charge d'abord les zones (étape 04 ou 05). Active ensuite `nyc_taxi_monthly`. Suis chaque run planifié dans l'interface. Pour chaque mois, identifie le fichier dans `build_file_name`, la présence HTTP dans `check_file_exists` et les résultats Snowflake dans les tâches suivantes. Si une transformation échoue, poursuis avec les étapes 07 et 08 avant de rejouer.
-
-```text
-build_file_name → check_file_exists → download_and_put → copy_into_raw
-                                                               ↓
-                                                    check_raw_month_loaded
-```
-
-Le nom du fichier et l'URL transitent entre petites tâches par XCom. Le fichier Parquet passe par le disque temporaire de la tâche qui fait `PUT`, puis par le stage. La tâche de copie récupère le fichier depuis le stage. `max_active_runs=1` sérialise les runs de ce DAG pour limiter les écritures concurrentes sur les mêmes objets.
-
-**Exercice.** Le 9 décembre, tu veux rejouer février. Faut-il déclencher un run à la date du jour ou réinitialiser les tâches du run de février ?
-
-**Corrigé.** Utiliser le run planifié dont l'intervalle commence le 1er février. Dans sa vue, sélectionner les tâches à remettre en attente et inclure leurs dépendants à recalculer. Vérifier la période et le rendu du SQL avant de valider. Un déclenchement manuel à la date courante peut viser un autre mois.
-
-[Code du DAG](https://github.com/ChristianPRO1982/DE14-snowFlow/blob/main/airflow/dags/nyc_taxi_monthly.py) · [Compte rendu du jour 3](https://github.com/ChristianPRO1982/DE14-snowFlow/blob/main/rendu/jour3.md) · [Suite — Transformations Snowflake](07_transformations-snowflake.md)
+[Précédent](05_ingestion-python-et-rejeu.md) · [Plan](00_plan.md) · [Suite · Transformer les commandes](07_transformations-snowflake.md)

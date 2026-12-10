@@ -54,3 +54,5 @@ La lecture de la table de faits est autorisée car elle est publiée dans `mart`
 2. Un import ou une restauration pourrait réintroduire les données. Le scénario prévoit de retirer les lignes des sources rejouables et de réappliquer les décisions d’effacement avant de rouvrir une base restaurée.
 
 </details>
+
+[Précédent](04_airflow-et-diagnostic.md) · [Plan](00_plan.md) · [Suite](06_sauvegarde-et-restauration.md)

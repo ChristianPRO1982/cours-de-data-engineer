@@ -1,92 +1,89 @@
-# 04 — Construire RAW et charger un Parquet et un CSV
+# 04 · Charger un Parquet et un CSV dans RAW
 
-**Objectif.** Déposer un fichier, expliquer comment Snowflake le lit et vérifier que chaque ligne garde sa provenance.
+**Objectif.** Déposer deux fichiers dans un stage, charger les données selon leur format et vérifier la provenance des lignes.
 
-## Du contrat au DDL
+## Préparer les objets RAW
 
-Les SQL fournis connaissent les noms de `NYC_TAXI.RAW.YELLOW_TRIPDATA` et `NYC_TAXI.RAW.TAXI_ZONE_LOOKUP` ainsi que leurs colonnes. Exécute [`snowflake/02_raw.sql`](https://github.com/ChristianPRO1982/DE14-snowFlow/blob/main/snowflake/02_raw.sql) sous `TRANSFORMER` pour créer le stage interne nommé, les formats et les tables. Les colonnes de contrôle `_source_file` et `_loaded_at` sont créées dans chaque table avant le chargement. Le fichier est déposé à la racine du stage pour que son nom reste directement exploitable.
-
-| Choix du projet | Effet |
-|---|---|
-| Identifiants et codes en `NUMBER` | Conserve des valeurs entières pour ces champs |
-| Distance et montants en `FLOAT` | Accepte les fractions et les variations numériques compatibles. Le flottant est approximatif. Pour un modèle financier, une convention de précision décimale explicite serait nécessaire. |
-| Dates en `TIMESTAMP_NTZ` | Conserve une date-heure sans fuseau embarqué |
-| `PARQUET_FF` avec `USE_LOGICAL_TYPE = TRUE` | Demande la lecture des types logiques du Parquet |
-| `CSV_FF` avec `PARSE_HEADER = TRUE` | Lit les noms de colonnes de la première ligne |
-| `ERROR_ON_COLUMN_COUNT_MISMATCH = FALSE` pour le CSV | Réglage requis pour ajouter les métadonnées au chargement CSV par nom |
-
-Vérifie les champs présents et leur sens dans le [contrat RAW](https://github.com/ChristianPRO1982/DE14-snowFlow/blob/main/cours_Guillaume_plus_Christian/Snowflake/Snowflake%2BAirflow/starter-kit/CONTRAT_RAW.md). Une colonne nullable absente du fichier peut être laissée à `NULL` lors du mapping. Une valeur d'un type incompatible peut faire échouer le chargement. Pour vérifier le DDL, utilise `DESC TABLE NYC_TAXI.RAW.YELLOW_TRIPDATA` et `SHOW FILE FORMATS IN SCHEMA NYC_TAXI.RAW`.
-
-## TP — transfert et copie
-
-Dans un client Snowflake compatible avec `PUT`, tel que Snowflake CLI, connecté au compte de service, remplace le chemin absolu par celui du fichier de janvier téléchargé à l'étape 01. Le même transfert est exécuté par Python à l'étape 05. Pour le CSV, utilise le fichier du support [`taxi_zone_lookup.csv`](https://github.com/ChristianPRO1982/DE14-snowFlow/blob/main/cours_Guillaume_plus_Christian/taxi_zone_lookup.csv) ou laisse le chargeur dédié récupérer la version publique à l'étape 05.
+Dans Snowsight, exécute ce DDL sous `SYSADMIN`. Le Parquet associe les colonnes par nom et fournit des types logiques. Le CSV est chargé ici par position, après son en-tête. Les colonnes de provenance ajoutent le nom de fichier, le numéro de ligne et l’instant du scan. [Commande COPY INTO](https://docs.snowflake.com/en/sql-reference/sql/copy-into-table)
 
 ```sql
-PUT file:///chemin/absolu/yellow_tripdata_2025-01.parquet
-  @NYC_TAXI.RAW.NYC_TAXI_STAGE AUTO_COMPRESS=FALSE OVERWRITE=FALSE;
-PUT file:///chemin/absolu/taxi_zone_lookup.csv
-  @NYC_TAXI.RAW.NYC_TAXI_STAGE AUTO_COMPRESS=FALSE OVERWRITE=FALSE;
+USE ROLE SYSADMIN;
+USE WAREHOUSE ORDERS_LAB_WH;
+USE SCHEMA ORDERS_LAB.RAW;
 
-LIST @NYC_TAXI.RAW.NYC_TAXI_STAGE;
+CREATE FILE FORMAT IF NOT EXISTS PARQUET_FMT TYPE = PARQUET USE_LOGICAL_TYPE = TRUE;
+CREATE FILE FORMAT IF NOT EXISTS CHANNEL_CSV TYPE = CSV SKIP_HEADER = 1;
+CREATE STAGE IF NOT EXISTS LANDING;
+
+CREATE TABLE IF NOT EXISTS ORDERS (
+  order_id NUMBER(38, 0), ordered_on DATE, channel_code VARCHAR,
+  amount NUMBER(12, 2), updated_at TIMESTAMP_NTZ,
+  source_file VARCHAR, source_row NUMBER, scanned_at TIMESTAMP_LTZ
+);
+CREATE TABLE IF NOT EXISTS CHANNELS (
+  channel_code VARCHAR, channel_label VARCHAR, source_file VARCHAR,
+  source_row NUMBER, scanned_at TIMESTAMP_LTZ
+);
+GRANT READ ON STAGE LANDING TO ROLE ORDERS_RUNNER;
+GRANT WRITE ON STAGE LANDING TO ROLE ORDERS_RUNNER;
+GRANT USAGE ON FILE FORMAT PARQUET_FMT TO ROLE ORDERS_RUNNER;
+GRANT USAGE ON FILE FORMAT CHANNEL_CSV TO ROLE ORDERS_RUNNER;
+GRANT INSERT, SELECT ON TABLE ORDERS TO ROLE ORDERS_RUNNER;
+GRANT INSERT, SELECT ON TABLE CHANNELS TO ROLE ORDERS_RUNNER;
 ```
 
-`PUT` lit le disque de la machine où tourne le client. Les worksheets Snowsight peuvent exécuter `LIST` et `COPY INTO` une fois les fichiers déposés. Un stage interne stocke les fichiers dans Snowflake. Un stage externe référence des fichiers dans un stockage cloud configuré. Le stage intermédiaire permet de distinguer transfert du fichier et insertion en table. [Documentation PUT](https://docs.snowflake.com/en/sql-reference/sql/put)
+## Transférer et charger depuis le poste local
+
+Teste le chargement du référentiel puis de janvier. Le connecteur transmet les fichiers accessibles depuis ton poste. `AUTO_COMPRESS=FALSE` conserve les noms utilisés dans `FILES` et Snowflake reconnaît le fichier déjà chargé dans la table cible. La commande CSV emploie une projection pour ajouter les métadonnées.
+
+```python
+from pathlib import Path
+
+from connection import connect
+
+with connect() as connection, connection.cursor() as cursor:
+    for name in ("channels.csv", "orders_2025-01.parquet"):
+        path = (Path("data") / name).resolve().as_posix()
+        print(cursor.execute(
+            f"PUT 'file://{path}' @LANDING AUTO_COMPRESS=FALSE OVERWRITE=FALSE"
+        ).fetchall())
+
+    print(cursor.execute("""
+        COPY INTO CHANNELS
+        FROM (
+          SELECT $1, $2, METADATA$FILENAME, METADATA$FILE_ROW_NUMBER,
+                 METADATA$START_SCAN_TIME
+          FROM @LANDING
+        )
+        FILES = ('channels.csv')
+        FILE_FORMAT = (FORMAT_NAME = 'CHANNEL_CSV')
+        ON_ERROR = ABORT_STATEMENT
+    """).fetchall())
+
+    print(cursor.execute("""
+        COPY INTO ORDERS FROM @LANDING
+        FILES = ('orders_2025-01.parquet')
+        FILE_FORMAT = (FORMAT_NAME = 'PARQUET_FMT')
+        MATCH_BY_COLUMN_NAME = CASE_INSENSITIVE
+        INCLUDE_METADATA = (
+          source_file = METADATA$FILENAME, source_row = METADATA$FILE_ROW_NUMBER,
+          scanned_at = METADATA$START_SCAN_TIME
+        )
+        ON_ERROR = ABORT_STATEMENT
+    """).fetchall())
+```
+
+## Exercice · vérifier les lignes et leurs types
+
+Sous `SYSADMIN`, dans Snowsight, compare les résultats de la copie aux compteurs suivants.
 
 ```sql
-USE WAREHOUSE NYC_TAXI_WH;
-
-COPY INTO NYC_TAXI.RAW.YELLOW_TRIPDATA
-FROM @NYC_TAXI.RAW.NYC_TAXI_STAGE
-FILES = ('yellow_tripdata_2025-01.parquet')
-FILE_FORMAT = (FORMAT_NAME = NYC_TAXI.RAW.PARQUET_FF)
-MATCH_BY_COLUMN_NAME = CASE_INSENSITIVE
-INCLUDE_METADATA = (
-    _source_file = METADATA$FILENAME,
-    _loaded_at = METADATA$START_SCAN_TIME
-)
-ON_ERROR = ABORT_STATEMENT;
-
-COPY INTO NYC_TAXI.RAW.TAXI_ZONE_LOOKUP
-FROM @NYC_TAXI.RAW.NYC_TAXI_STAGE
-FILES = ('taxi_zone_lookup.csv')
-FILE_FORMAT = (FORMAT_NAME = NYC_TAXI.RAW.CSV_FF)
-MATCH_BY_COLUMN_NAME = CASE_INSENSITIVE
-INCLUDE_METADATA = (
-    _source_file = METADATA$FILENAME,
-    _loaded_at = METADATA$START_SCAN_TIME
-)
-ON_ERROR = ABORT_STATEMENT;
+SELECT source_file, COUNT(*) AS rows_loaded, COUNT(DISTINCT source_row) AS source_rows,
+       MIN(ordered_on), MAX(ordered_on)
+FROM ORDERS_LAB.RAW.ORDERS GROUP BY source_file;
+SELECT channel_code, channel_label, source_file FROM ORDERS_LAB.RAW.CHANNELS;
 ```
 
-`FILES` sélectionne le fichier exact. Le mapping par nom aligne les colonnes même si leur ordre change. `ON_ERROR = ABORT_STATEMENT` bloque une copie qui rencontre une erreur de chargement. Les anomalies métier, comme une distance négative qui reste lisible par Snowflake, sont traitées après RAW. [Guide du support sur le stage](https://github.com/ChristianPRO1982/DE14-snowFlow/blob/main/cours_Guillaume_plus_Christian/cours_SnowFlake/11-chargement-stage-copy.md) · [Documentation COPY INTO](https://docs.snowflake.com/en/sql-reference/sql/copy-into-table)
+**Corrigé.** Janvier contient quatre lignes, quatre numéros de ligne source distincts et des dates du 5 au 11 janvier. Le référentiel contient `WEB` et `STORE`. Les deux versions de `101` et le montant négatif de `103` restent visibles en RAW. Compare aussi `updated_at` avec le fichier local pour vérifier l’interprétation du timestamp.
 
-## TP — valider le contenu chargé
-
-```sql
-SELECT _source_file, COUNT(*) AS nb_rows,
-       MIN(_loaded_at) AS first_scan,
-       COUNT_IF(_loaded_at IS NULL) AS missing_scan_ts,
-       MIN(tpep_pickup_datetime) AS earliest_pickup,
-       MAX(tpep_pickup_datetime) AS latest_pickup
-FROM NYC_TAXI.RAW.YELLOW_TRIPDATA
-GROUP BY _source_file;
-
-SELECT COUNT(*) AS nb_rows,
-       COUNT(DISTINCT locationid) AS nb_distinct_zones
-FROM NYC_TAXI.RAW.TAXI_ZONE_LOOKUP;
-
-SELECT tpep_pickup_datetime, tpep_dropoff_datetime,
-       DATEDIFF('second', tpep_pickup_datetime, tpep_dropoff_datetime) AS duration_seconds,
-       fare_amount, total_amount
-FROM NYC_TAXI.RAW.YELLOW_TRIPDATA
-WHERE _source_file = 'yellow_tripdata_2025-01.parquet'
-LIMIT 10;
-```
-
-Attendu pour janvier dans le rendu. **3 475 226 lignes**, une date de scan renseignée et **265 zones distinctes sur 265 lignes**. Les horodatages et durées doivent être cohérents avec l'audit local. Le binôme a corrigé une mauvaise interprétation des timestamps Parquet en activant `USE_LOGICAL_TYPE`. Si des durées semblent multipliées par un facteur proche du million, compare des lignes au Parquet avant de toucher aux seuils métier. Modifier le format agit sur les futures lectures. Les lignes déjà chargées nécessitent une correction contrôlée. [Retour du jour 5](https://github.com/ChristianPRO1982/DE14-snowFlow/blob/main/rendu/jour5.md)
-
-**Exercice.** Le fichier apparaît dans `LIST` mais la table est vide. Quelle étape manque ? Si une colonne change de position dans le Parquet, quelle option protège le chargement ?
-
-**Corrigé.** Le fichier doit encore être copié avec `COPY INTO`. `MATCH_BY_COLUMN_NAME = CASE_INSENSITIVE` associe les champs par nom.
-
-[Suite — Ingestion Python et rejeu](05_ingestion-python-et-rejeu.md)
+[Précédent](03_roles-et-authentification.md) · [Plan](00_plan.md) · [Suite · Automatiser l’ingestion](05_ingestion-python-et-rejeu.md)

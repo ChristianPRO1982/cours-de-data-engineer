@@ -1,46 +1,120 @@
-# 04 — Charger et transformer les CSV
+# 04 · Charger et transformer les CSV
 
-**Objectif.** Charger les deux fichiers avec le rôle technique, contrôler la relance et expliquer le grain de chaque table.
+**Objectif.** Charger les deux fichiers avec le rôle technique, contrôler le rejeu et publier des tables dont le grain est explicite.
 
-## Atelier de chargement
+## Installer le format et les tables
 
-Exécutez les scripts depuis Snowsight avec `TRANSFORMER` et les rôles secondaires désactivés.
+```sql
+USE ROLE SYSADMIN;
+USE WAREHOUSE HR_LAB_WH;
+USE SCHEMA HR_LAB.RAW;
+CREATE FILE FORMAT IF NOT EXISTS HR_CSV
+  TYPE = CSV SKIP_HEADER = 1 EMPTY_FIELD_AS_NULL = TRUE;
+CREATE STAGE IF NOT EXISTS LANDING;
+CREATE TABLE IF NOT EXISTS EMPLOYEES (
+  employee_id VARCHAR, site_code VARCHAR, display_name VARCHAR, email VARCHAR,
+  end_date DATE, source_file VARCHAR, scanned_at TIMESTAMP_LTZ
+) DATA_RETENTION_TIME_IN_DAYS = 1;
+CREATE TABLE IF NOT EXISTS SHIFTS (
+  shift_id VARCHAR, employee_id VARCHAR, shift_date DATE,
+  hours_worked NUMBER(6, 2), source_file VARCHAR, scanned_at TIMESTAMP_LTZ
+) DATA_RETENTION_TIME_IN_DAYS = 1;
 
-1. Lancez [la préparation](https://github.com/ChristianPRO1982/DE15-gouv-data/blob/main/snowflake/rh/chargement_rh_1_preparer.sql). Elle crée le format `CSV_RH`, le stage interne `NYC_TAXI.RAW.RH_STAGE` et les tables d’arrivée. Le format précise notamment comment lire l’en-tête et les valeurs encadrées de guillemets. RAW préserve les espaces de la source.
-2. En utilisant `TRANSFORMER`, téléversez les deux CSV à la racine du stage via Snowsight. Exécutez `LIST @NYC_TAXI.RAW.RH_STAGE;` et vérifiez les noms avant de continuer.
-3. Lancez [les deux COPY INTO](https://github.com/ChristianPRO1982/DE15-gouv-data/blob/main/snowflake/rh/chargement_rh_2_copier.sql). Chaque motif sélectionne un fichier et la projection ajoute le nom source et l’horodatage de chargement. Vérifiez le statut de chaque copie et le `LIST` final. `PURGE = TRUE` demande le retrait du fichier après réussite. [Documentation COPY INTO](https://docs.snowflake.com/en/sql-reference/sql/copy-into-table)
-4. Rejouez le script de copie avec le stage vide. Il doit traiter zéro fichier et les deux compteurs doivent rester stables. Dans la réponse du dépôt, `PATTERN` permet ce passage à vide. L’ancienne clause `FILES` exigeait un fichier déjà retiré du stage.
-5. Pour construire les sorties, exécutez [00_tables_rh.sql](https://github.com/ChristianPRO1982/DE15-gouv-data/blob/main/snowflake/rh/00_tables_rh.sql), les [deux vues STAGING](https://github.com/ChristianPRO1982/DE15-gouv-data/tree/main/snowflake/rh/staging), puis les [scripts MARTS](https://github.com/ChristianPRO1982/DE15-gouv-data/tree/main/snowflake/rh/marts) dans cet ordre : `dim_depot.sql`, `dim_driver.sql`, `mart_driver_monthly.sql`.
-6. Exécutez le [contrôle de chargement](https://github.com/ChristianPRO1982/DE15-gouv-data/blob/main/snowflake/rh/verification_chargement_rh.sql) avant la purge. Relevez les six compteurs et l’état du stage.
-
-## Lire le pipeline
-
-```mermaid
-flowchart LR
-    A["drivers.csv"] --> B["RAW.DRIVERS"]
-    C["driver_shifts.csv"] --> D["RAW.DRIVER_SHIFTS"]
-    B --> E["STG_RH__DRIVERS"]
-    D --> F["STG_RH__DRIVER_SHIFTS"]
-    E --> G["DIM_DRIVER"]
-    G --> H["MART_DRIVER_MONTHLY"]
-    F --> H
+GRANT READ ON STAGE LANDING TO ROLE HR_PIPELINE;
+GRANT WRITE ON STAGE LANDING TO ROLE HR_PIPELINE;
+GRANT USAGE ON FILE FORMAT HR_CSV TO ROLE HR_PIPELINE;
+GRANT INSERT, SELECT ON TABLE EMPLOYEES TO ROLE HR_PIPELINE;
+GRANT INSERT, SELECT ON TABLE SHIFTS TO ROLE HR_PIPELINE;
 ```
 
-| Objet | Grain et transformation | Attendu initial |
-|---|---|---:|
-| `RAW.DRIVERS` | Une ligne de source par chauffeur | 400 |
-| `RAW.DRIVER_SHIFTS` | Une ligne de source par service déclaré | 25 951 |
-| `STAGING.STG_RH__DRIVER_SHIFTS` | Une ligne par `shift_id` après normalisation et `ROW_NUMBER` | 25 933 |
-| `MARTS.DIM_DEPOT` | Une ligne par garage, référentiel indépendant alimenté par trois valeurs SQL | 3 |
-| `MARTS.DIM_DRIVER` | Une ligne par chauffeur avec statut et ancienneté | 400 |
-| `MARTS.MART_DRIVER_MONTHLY` | Une ligne par mois, identifiant chauffeur et dépôt dans le jeu fourni | 914 |
+## Charger et vérifier
 
-La vue chauffeurs met l’e-mail en minuscules, normalise le nom du dépôt et convertit un téléphone vide après nettoyage en NULL. Le mart regroupe aussi par nom calculé dans le SQL. Le `LEFT JOIN` garde l’activité des services orphelins et laisse le nom à NULL lorsqu’il manque le chauffeur. La déduplication garde une ligne au premier horodatage de chargement. Si deux versions divergent avec le même horodatage, le SQL actuel ne définit pas de critère de départage.
+Dans le dossier des CSV, utilisez Snowflake CLI avec votre connexion nommée `atelier_rh`. Adaptez son nom si nécessaire. Sous `HR_PIPELINE`, la commande transfère les fichiers dans le stage interne.
 
-## Exercice corrigé
+```bash
+snow sql -c atelier_rh --role HR_PIPELINE \
+  -q "PUT 'file://$PWD/employees.csv' @HR_LAB.RAW.LANDING AUTO_COMPRESS=FALSE OVERWRITE=FALSE"
+snow sql -c atelier_rh --role HR_PIPELINE \
+  -q "PUT 'file://$PWD/shifts.csv' @HR_LAB.RAW.LANDING AUTO_COMPRESS=FALSE OVERWRITE=FALSE"
+```
 
-**Pourquoi 25 951 − 25 933 = 18 ne prouve-t-il pas qu’il existe exactement 18 identifiants en double ?** La différence compte les occurrences retirées. Un identifiant présent trois fois en explique deux. Pour compter les identifiants concernés, groupez par `shift_id` et comptez les groupes dont `COUNT(*) > 1`.
+Dans Snowsight, chargez les deux fichiers et relevez leurs compteurs avant de refaire les deux `COPY`. Retirez ensuite les fichiers du stage après contrôle. Les fichiers locaux restent disponibles dans le dossier de pratique.
 
-**Quelle preuve collecter ?** Capturez le lignage de `MART_DRIVER_MONTHLY` et notez les deux chemins qui convergent. La relance à vide prouve un cas de rejouabilité. Le cas d’un nouvel export complet est traité au chapitre 07. [Capture de lignage du dépôt](https://github.com/ChristianPRO1982/DE15-gouv-data/blob/main/docs/lignage_mart_driver_monthly.png)
+```sql
+USE ROLE HR_PIPELINE;
+USE SECONDARY ROLES NONE;
+USE WAREHOUSE HR_LAB_WH;
+USE SCHEMA HR_LAB.RAW;
 
-[Plan](cours.md) · [Étape suivante — Catalogue](05_catalogue-et-tags.md)
+COPY INTO EMPLOYEES
+FROM (SELECT $1, $2, $3, $4, $5, METADATA$FILENAME, METADATA$START_SCAN_TIME FROM @LANDING)
+FILES = ('employees.csv') FILE_FORMAT = (FORMAT_NAME = 'HR_CSV') ON_ERROR = ABORT_STATEMENT;
+
+COPY INTO SHIFTS
+FROM (SELECT $1, $2, $3, $4, METADATA$FILENAME, METADATA$START_SCAN_TIME FROM @LANDING)
+FILES = ('shifts.csv') FILE_FORMAT = (FORMAT_NAME = 'HR_CSV') ON_ERROR = ABORT_STATEMENT;
+
+SELECT COUNT(*) AS employees FROM EMPLOYEES;
+SELECT COUNT(*) AS shifts FROM SHIFTS;
+-- Après le rejeu et la vérification des compteurs.
+REMOVE @LANDING PATTERN = '.*(employees|shifts)[.]csv';
+LIST @LANDING;
+```
+
+## Préparer puis publier
+
+Sous `SYSADMIN`, créez deux vues de préparation et deux tables de sortie. La procédure actualise le contenu des tables en gardant leurs identités, privilèges et politiques. La transaction publie les deux résultats ensemble. Exécutez la procédure hors chargement et hors purge.
+
+```sql
+USE ROLE SYSADMIN;
+USE WAREHOUSE HR_LAB_WH;
+
+CREATE OR REPLACE VIEW HR_LAB.STAGING.STG_EMPLOYEES AS
+SELECT employee_id, UPPER(TRIM(site_code)) AS site_code, TRIM(display_name) AS display_name,
+       LOWER(TRIM(email)) AS email, end_date
+FROM HR_LAB.RAW.EMPLOYEES;
+CREATE OR REPLACE VIEW HR_LAB.STAGING.STG_SHIFTS AS
+SELECT shift_id, employee_id, shift_date, hours_worked
+FROM HR_LAB.RAW.SHIFTS;
+
+CREATE TABLE IF NOT EXISTS HR_LAB.MARTS.DIM_EMPLOYEE (
+  employee_id VARCHAR, site_code VARCHAR, display_name VARCHAR, email VARCHAR, end_date DATE
+) DATA_RETENTION_TIME_IN_DAYS = 1;
+CREATE TABLE IF NOT EXISTS HR_LAB.MARTS.EMPLOYEE_MONTHLY (
+  employee_id VARCHAR, shift_month DATE, shift_count NUMBER, hours_worked NUMBER(12, 2)
+) DATA_RETENTION_TIME_IN_DAYS = 1;
+
+CREATE OR REPLACE PROCEDURE HR_LAB.OPS.REFRESH_HR()
+RETURNS VARCHAR LANGUAGE SQL EXECUTE AS OWNER
+AS
+$$
+BEGIN
+  BEGIN TRANSACTION;
+  DELETE FROM HR_LAB.MARTS.DIM_EMPLOYEE;
+  INSERT INTO HR_LAB.MARTS.DIM_EMPLOYEE
+    SELECT employee_id, site_code, display_name, email, end_date
+    FROM HR_LAB.STAGING.STG_EMPLOYEES;
+
+  DELETE FROM HR_LAB.MARTS.EMPLOYEE_MONTHLY;
+  INSERT INTO HR_LAB.MARTS.EMPLOYEE_MONTHLY
+    SELECT e.employee_id, DATE_TRUNC('MONTH', s.shift_date), COUNT(*), SUM(s.hours_worked)
+    FROM HR_LAB.STAGING.STG_SHIFTS s
+    JOIN HR_LAB.STAGING.STG_EMPLOYEES e ON e.employee_id = s.employee_id
+    GROUP BY e.employee_id, DATE_TRUNC('MONTH', s.shift_date);
+  COMMIT;
+  RETURN 'RH publié';
+EXCEPTION
+  WHEN OTHER THEN
+    ROLLBACK;
+    RAISE;
+END;
+$$;
+GRANT USAGE ON PROCEDURE HR_LAB.OPS.REFRESH_HR() TO ROLE HR_PIPELINE;
+CALL HR_LAB.OPS.REFRESH_HR();
+```
+
+## Exercice corrigé · rapprocher les grains
+
+Vérifiez les volumes bruts et publiés. Le premier chargement produit trois salariés et trois services. Le rejeu des mêmes fichiers conserve ces volumes. La dimension contient trois lignes et l’agrégat trois couples salarié/mois, totalisant 21 heures. Un salarié sans service reste dans la dimension et n’apparaît pas dans l’agrégat des services.
+
+[Précédent](03_inventaire-donnees-personnelles.md) · [Plan](00_plan.md) · [Suite · Catalogue](05_catalogue-et-tags.md)

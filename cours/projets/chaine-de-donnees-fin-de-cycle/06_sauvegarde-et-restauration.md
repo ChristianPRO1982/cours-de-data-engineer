@@ -44,3 +44,5 @@ L’archive complète contient la table des ventes. Compare les identifiants `V1
 2. Vérifier les volumes, les clés et les droits effectifs, réappliquer les droits si la restauration ne les inclut pas et traiter les décisions d’effacement applicables.
 
 </details>
+
+[Précédent](05_acces-et-gouvernance.md) · [Plan](00_plan.md) · [Suite](07_sla-et-soutenance.md)

@@ -53,3 +53,5 @@ Après le lot 2, l’équipe dépose une copie destinée à vérifier la reprise
 2. Vérifier jusqu’où les écritures ont abouti, corriger la cause et rejouer le lot. Ici, l’identifiant unique des ventes et l’absence de nouvelle version sans changement métier permettent de reprendre sans créer de doublons.
 
 </details>
+
+[Précédent](03_dbt-et-historisation.md) · [Plan](00_plan.md) · [Suite](05_acces-et-gouvernance.md)

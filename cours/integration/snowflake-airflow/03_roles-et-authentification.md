@@ -1,106 +1,108 @@
-# 03 — Provisionner Snowflake et connecter un utilisateur de service
+# 03 · Provisionner Snowflake et connecter un service
 
-**Objectif.** Créer les objets d'infrastructure, comprendre leurs propriétaires et prouver qu'un programme peut se connecter avec des droits limités.
+**Objectif.** Distinguer identité, rôle et propriété des objets, puis vérifier la connexion Python du service avec un rôle limité.
 
-## Rôles, privilèges et propriété
+## Préparer la clé et les objets
 
-Un utilisateur s'authentifie. Son rôle actif apporte des privilèges. Le propriétaire d'un objet peut l'administrer. Accorder `TRANSFORMER` à `SYSADMIN` donne à `SYSADMIN` les droits du rôle enfant. Le compte de service hérite des droits du rôle `TRANSFORMER` après le `GRANT ROLE`.
-
-| Objet | Rôle du projet | Droits d'exécution |
-|---|---|---|
-| Warehouse `NYC_TAXI_WH` | `SYSADMIN` le crée | `USAGE` permet au rôle technique d'exécuter des requêtes. Le rendu accorde aussi `OPERATE`, qui autorise la gestion de l'état du warehouse. Les tâches SQL avec auto-resume ont besoin de `USAGE`. |
-| Base `NYC_TAXI` et ses schémas | `SYSADMIN` les crée | `USAGE` sur la base et sur chaque schéma, puis droits sur les objets concernés |
-| Objets de RAW | `TRANSFORMER` les crée | `CREATE TABLE`, `CREATE STAGE`, `CREATE FILE FORMAT` dans le schéma |
-| Objets des trois autres couches | `TRANSFORMER` les crée | `CREATE TABLE`, `CREATE VIEW` dans chaque schéma |
-| Rôle et utilisateur de service | `USERADMIN` les crée dans le script du dépôt | Le rôle est attribué à `AIRFLOW_SVC` et rattaché à `SYSADMIN` |
-
-`CREATE TABLE` permet de créer un objet dans un schéma. Les objets préexistants doivent aussi avoir les droits d'accès nécessaires. Dans ce TP, le rôle de service possède les objets qu'il crée. Une équipe BI pourrait recevoir un rôle séparé avec `USAGE` sur le chemin et `SELECT` sur les marts nécessaires. [Support sur les privilèges](https://github.com/ChristianPRO1982/DE14-snowFlow/blob/main/cours_Guillaume_plus_Christian/cours_SnowFlake/08-gestion-privileges.md) · [Contrôle d'accès Snowflake](https://docs.snowflake.com/en/user-guide/security-access-control-overview)
-
-## TP — générer la paire de clés
-
-Le script Python du projet charge un PEM avec `password=None`. La commande ci-dessous crée une clé privée PKCS#8 sans phrase secrète, compatible avec ce script de TP. Choisis un nouveau chemin si une paire existe déjà. En exploitation, utilise une clé chiffrée ou un gestionnaire de secrets avec un client configuré en conséquence.
+Dans le dossier de pratique, génère une paire dédiée. La clé privée sans phrase secrète sert à cet atelier local. Garde-la hors du dépôt et réserve son accès au compte qui lance les exercices.
 
 ```bash
 umask 077
-mkdir -p ~/.ssh/snowflake
-openssl genrsa 2048 |
-  openssl pkcs8 -topk8 -inform PEM -out ~/.ssh/snowflake/nyc_taxi.p8 -nocrypt
-openssl pkey -in ~/.ssh/snowflake/nyc_taxi.p8 -pubout \
-  -out ~/.ssh/snowflake/nyc_taxi.pub
+openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -out atelier_orders.p8
+openssl pkey -in atelier_orders.p8 -pubout -out atelier_orders.pub
 ```
 
-La clé publique va dans `RSA_PUBLIC_KEY` sous forme de corps Base64 sur une ligne, sans les délimiteurs PEM. La clé privée reste sur le poste, accessible au client. [Authentification et rotation des clés Snowflake](https://docs.snowflake.com/en/user-guide/key-pair-auth)
-
-## TP — provisionner les objets
-
-Voici le DDL qui sépare le calcul des données. Dans le script complet, le rôle et les privilèges viennent compléter ces définitions.
-
-```sql
-USE ROLE SYSADMIN;
-
-CREATE WAREHOUSE IF NOT EXISTS NYC_TAXI_WH
-    WAREHOUSE_SIZE = 'XSMALL'
-    AUTO_SUSPEND = 60
-    AUTO_RESUME = TRUE
-    INITIALLY_SUSPENDED = TRUE;
-
-CREATE DATABASE IF NOT EXISTS NYC_TAXI;
-CREATE SCHEMA IF NOT EXISTS NYC_TAXI.RAW;
-CREATE SCHEMA IF NOT EXISTS NYC_TAXI.STAGING;
-CREATE SCHEMA IF NOT EXISTS NYC_TAXI.INTERMEDIATE;
-CREATE SCHEMA IF NOT EXISTS NYC_TAXI.MARTS;
-```
-
-Dans un worksheet de TP, exécute les sections du script d'infrastructure avec les rôles indiqués. Remplace la valeur publique du corrigé par celle de ta paire avant de créer `AIRFLOW_SVC`. Le script utilise `CREATE ... IF NOT EXISTS`, donc un objet déjà présent garde ses réglages. Pour rattacher ta clé à un utilisateur de service du TP que tu administres déjà, applique explicitement le changement. [Script d'infrastructure](https://github.com/ChristianPRO1982/DE14-snowFlow/blob/main/snowflake/01_infrastructure.sql)
+Dans Snowsight, un administrateur crée le rôle et l’utilisateur. Remplace la valeur entre chevrons par le corps Base64 de la clé publique, sur une ligne sans les délimiteurs PEM. Affecte `ORDERS_RUNNER` aux seuls comptes de service qui en ont besoin. [Authentification par paire de clés](https://docs.snowflake.com/en/user-guide/key-pair-auth)
 
 ```sql
 USE ROLE USERADMIN;
-ALTER USER AIRFLOW_SVC SET RSA_PUBLIC_KEY = '<CORPS_BASE64_DE_TA_CLE_PUBLIQUE>';
-DESC USER AIRFLOW_SVC;
-```
+CREATE ROLE IF NOT EXISTS ORDERS_RUNNER;
+CREATE USER IF NOT EXISTS ORDERS_SVC
+  TYPE = SERVICE
+  DEFAULT_ROLE = 'ORDERS_RUNNER'
+  DEFAULT_WAREHOUSE = 'ORDERS_LAB_WH';
+ALTER USER ORDERS_SVC SET RSA_PUBLIC_KEY = '<CLE_PUBLIQUE_BASE64>';
 
-Pour une rotation avec maintien du service, associe la nouvelle clé publique au second emplacement `RSA_PUBLIC_KEY_2`, teste les clients avec leur nouvelle clé privée, puis retire l'ancienne. Le test doit toujours viser l'utilisateur et le compte de l'exercice.
+USE ROLE SECURITYADMIN;
+GRANT ROLE ORDERS_RUNNER TO USER ORDERS_SVC;
+GRANT ROLE ORDERS_RUNNER TO ROLE SYSADMIN;
 
-```sql
 USE ROLE SYSADMIN;
-SHOW WAREHOUSES LIKE 'NYC_TAXI_WH';
-SHOW SCHEMAS IN DATABASE NYC_TAXI;
-SHOW GRANTS TO ROLE TRANSFORMER;
-SHOW GRANTS OF ROLE TRANSFORMER;
+CREATE WAREHOUSE IF NOT EXISTS ORDERS_LAB_WH
+  WAREHOUSE_SIZE = XSMALL AUTO_SUSPEND = 60 AUTO_RESUME = TRUE
+  INITIALLY_SUSPENDED = TRUE;
+CREATE DATABASE IF NOT EXISTS ORDERS_LAB;
+CREATE SCHEMA IF NOT EXISTS ORDERS_LAB.RAW;
+CREATE SCHEMA IF NOT EXISTS ORDERS_LAB.STAGING;
+CREATE SCHEMA IF NOT EXISTS ORDERS_LAB.INTERMEDIATE;
+CREATE SCHEMA IF NOT EXISTS ORDERS_LAB.MARTS;
+CREATE SCHEMA IF NOT EXISTS ORDERS_LAB.PRIVATE;
+CREATE TABLE IF NOT EXISTS ORDERS_LAB.PRIVATE.ACCESS_PROBE (probe_id NUMBER);
+
+GRANT USAGE ON WAREHOUSE ORDERS_LAB_WH TO ROLE ORDERS_RUNNER;
+GRANT USAGE ON DATABASE ORDERS_LAB TO ROLE ORDERS_RUNNER;
+GRANT USAGE ON SCHEMA ORDERS_LAB.RAW TO ROLE ORDERS_RUNNER;
+GRANT USAGE ON SCHEMA ORDERS_LAB.MARTS TO ROLE ORDERS_RUNNER;
 ```
 
-Vérifie XS, `AUTO_SUSPEND = 60` et `AUTO_RESUME = TRUE`. Si le warehouse de TP existe avec d'autres réglages, un `ALTER WAREHOUSE` explicite permet de les aligner.
+`SYSADMIN` possède les objets de cet atelier et applique les scripts SQL d’installation. Le rôle du service reçoit les privilèges d’exécution au fur et à mesure. Vérifie que le warehouse porte les réglages attendus si les objets existaient déjà.
 
-## TP — prouver la connexion Python
+## Ouvrir la connexion Python
+
+Active l’environnement virtuel du chapitre 01 et installe le connecteur. Dans un fichier local `snowflake.env`, crée les deux entrées suivantes et remplace l’identifiant du compte. Le fichier contient le chemin vers la clé privée.
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r ingestion/requirements.txt
-
-export SNOWFLAKE_ACCOUNT='ORGANISATION-COMPTE'
-export SNOWFLAKE_USER='AIRFLOW_SVC'
-export SNOWFLAKE_ROLE='TRANSFORMER'
-export SNOWFLAKE_WAREHOUSE='NYC_TAXI_WH'
-export SNOWFLAKE_DATABASE='NYC_TAXI'
-export SNOWFLAKE_SCHEMA='RAW'
-export SNOWFLAKE_PRIVATE_KEY_PATH="$HOME/.ssh/snowflake/nyc_taxi.p8"
-
-python - <<'PY'
-from ingestion.load_month import create_snowflake_connection
-
-with create_snowflake_connection() as connection, connection.cursor() as cursor:
-    print(cursor.execute(
-        "SELECT CURRENT_USER(), CURRENT_ROLE(), CURRENT_WAREHOUSE(), "
-        "CURRENT_DATABASE(), CURRENT_SCHEMA()"
-    ).fetchone())
-PY
+python -m pip install snowflake-connector-python
 ```
 
-Attendu dans l'ordre. `AIRFLOW_SVC`, `TRANSFORMER`, `NYC_TAXI_WH`, `NYC_TAXI`, `RAW`. Si le client retourne une erreur JWT, vérifie le couple compte/utilisateur, la correspondance des clés et l'heure système. Une erreur de privilèges appelle une vérification du rôle actif, des `USAGE` sur les parents et de la propriété de l'objet. Pour exécuter des DDL de TP dans Snowsight avec `TRANSFORMER`, un administrateur habilité peut accorder ce rôle à ton compte humain. La connexion Python teste séparément l'identité de service.
+```dotenv
+SF_ACCOUNT=organisation-compte
+SF_KEY_FILE=atelier_orders.p8
+```
 
-**Exercice.** Que change la direction du `GRANT ROLE TRANSFORMER TO ROLE SYSADMIN` ? Pourquoi `USAGE` sur le warehouse ne suffit-il pas pour lire une table ?
+Depuis la racine du dossier de pratique, charge les variables dans le terminal. Répète cette commande pour chaque nouveau terminal.
 
-**Corrigé.** Le rôle parent `SYSADMIN` hérite du rôle enfant `TRANSFORMER`. La lecture exige aussi l'accès à la base, au schéma et à la table ou à la vue.
+```bash
+set -a
+. ./snowflake.env
+set +a
+```
 
-[Suite — Contrat RAW et chargement](04_raw-stage-et-copy.md)
+Crée `connection.py`.
+
+```python
+import os
+from pathlib import Path
+
+import snowflake.connector
+
+
+def connect():
+    return snowflake.connector.connect(
+        account=os.environ["SF_ACCOUNT"],
+        user="ORDERS_SVC",
+        role="ORDERS_RUNNER",
+        warehouse="ORDERS_LAB_WH",
+        database="ORDERS_LAB",
+        schema="RAW",
+        authenticator="SNOWFLAKE_JWT",
+        private_key_file=str(Path(os.environ["SF_KEY_FILE"]).resolve()),
+    )
+
+
+if __name__ == "__main__":
+    with connect() as connection, connection.cursor() as cursor:
+        cursor.execute("USE SECONDARY ROLES NONE")
+        print(cursor.execute(
+            "SELECT CURRENT_USER(), CURRENT_ROLE(), CURRENT_WAREHOUSE(), "
+            "CURRENT_DATABASE(), CURRENT_SCHEMA()"
+        ).fetchone())
+```
+
+## Exercice · vérifier le périmètre
+
+Lance `python connection.py`. Avec la même identité, essaie ensuite `SELECT * FROM ORDERS_LAB.PRIVATE.ACCESS_PROBE`. Vérifie d’abord que l’objet existe sous le rôle qui l’a créé.
+
+**Corrigé.** La connexion affiche `ORDERS_SVC`, `ORDERS_RUNNER`, `ORDERS_LAB_WH`, `ORDERS_LAB`, `RAW`. La lecture de la table témoin doit être refusée. `SYSADMIN` hérite de `ORDERS_RUNNER` et garde ses droits propres. `ORDERS_RUNNER` reçoit seulement ses droits et ceux de ses éventuels rôles enfants. Une erreur JWT invite à vérifier l’identifiant du compte, la paire de clés et l’heure du client. [Connecteur Python Snowflake](https://docs.snowflake.com/en/developer-guide/python-connector/python-connector-connect)
+
+[Précédent](02_architecture-snowflake.md) · [Plan](00_plan.md) · [Suite · Charger RAW](04_raw-stage-et-copy.md)

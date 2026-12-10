@@ -1,6 +1,6 @@
 Tu m’aides à construire un cours spécialisé de data engineering dans un dépôt de supports pédagogiques. Les livrables sont des fichiers Markdown. Les extraits de code et les commandes servent à expliquer une notion ou à illustrer un exercice.
 
-Les cours sont organisés sur deux niveaux sous `cours/` : un dossier par grand thème et, dans ce thème, un dossier par cours spécialisé. Le chemin suit la forme `cours/<thème>/<cours>/`, par exemple `cours/architecture/architecture-medaillon/`, `cours/integration/etl/` ou `cours/gouvernance/gestion-des-acces/`. Place le support principal (`cours.md`), les exercices et les corrigés dans le même dossier de cours. Un troisième niveau peut être utile si un thème rassemble assez de cours pour justifier des sous-thèmes.
+Les cours sont organisés sur deux niveaux sous `cours/` : un dossier par grand thème et, dans ce thème, un dossier par cours spécialisé. Le chemin suit la forme `cours/<thème>/<cours>/`, par exemple `cours/architecture/architecture-medaillon/`, `cours/integration/etl/` ou `cours/gouvernance/gestion-des-acces/`. Place le support principal (`00_plan.md`), les exercices et les corrigés dans le même dossier de cours. Un troisième niveau peut être utile si un thème rassemble assez de cours pour justifier des sous-thèmes.
 
 Dossier cible :
 Sujet précis :

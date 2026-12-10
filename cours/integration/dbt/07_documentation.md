@@ -43,4 +43,4 @@ dbt docs serve --host 127.0.0.1 --port 8080
 
 Dans le navigateur, ouvre `http://127.0.0.1:8080`. La fiche du modèle doit afficher la description de `order_count`. Dans le graphe, remonte de `orders_by_status` à `stg_orders`, puis à `incoming.orders`. Si le port est déjà utilisé, choisis-en un autre et ouvre l’adresse correspondante. Arrête le serveur avec `Ctrl+C` avant de poursuivre dans le terminal. [Commandes de documentation dbt](https://docs.getdbt.com/reference/commands/cmd-docs)
 
-[Suite · Réutiliser du SQL avec une macro](08_macros.md)
+[Précédent](06_tests.md) · [Plan](00_plan.md) · [Suite · Réutiliser du SQL avec une macro](08_macros.md)

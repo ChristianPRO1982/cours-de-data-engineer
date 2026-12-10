@@ -1,40 +1,98 @@
-# 08 — Contrôler et automatiser
+# 08 · Contrôler et automatiser les traitements
 
-**Objectif.** Enregistrer les mesures de qualité et prouver le comportement du graphe dans les cas de succès et de blocage. Finaliser l’accès au catalogue.
+**Objectif.** Journaliser les mesures de qualité et prouver qu’un défaut de données bloque la publication automatisée.
 
-## Mesurer sur RAW
+## Installer le contrôle
 
-| Règle implémentée | Calcul dans le dépôt | Seuil | Gravité |
-|---|---|---:|---|
-| `licence_unique` | `COUNT(*) - COUNT(DISTINCT tlc_license_number)` | 0 | Avertissement |
-| `telephone_renseigne` | Téléphones absents ou vides après `TRIM`, pour les chauffeurs dont `end_date` est NULL | 5 % des chauffeurs en poste | Avertissement |
-| `service_rattache` | Services dont aucun chauffeur RAW ne porte le même `driver_id`, avec `NOT EXISTS` | 50 | Bloquant |
+Sous `SYSADMIN`, créez un journal et une procédure de contrôle. Le journal conserve les compteurs avant que la procédure signale l’échec éventuel. Exécutez ce graphe hors chargement et hors purge, pour travailler sur les mêmes données entre le contrôle et la publication.
 
-Le contrôle de licence compte les occurrences excédentaires et inclut les licences NULL dans l’écart, car `COUNT(DISTINCT ...)` les ignore. Si vous devez distinguer licence absente et licence partagée entre personnes, mesurez les deux séparément. `service_rattache` compte des lignes RAW. Une déduplication en STAGING peut donc modifier le nombre de services orphelins analysés en aval. Les cinq autres règles du contrat sont des pistes d’exercice. [Contrat de qualité](https://github.com/ChristianPRO1982/DE15-gouv-data/blob/main/CONTRAT_GOUVERNANCE.md) · [SQL des trois contrôles](https://github.com/ChristianPRO1982/DE15-gouv-data/tree/main/snowflake/rh/controles)
+```sql
+USE ROLE SYSADMIN;
+USE WAREHOUSE HR_LAB_WH;
+CREATE TABLE IF NOT EXISTS HR_LAB.OPS.QUALITY_LOG (
+  checked_at TIMESTAMP_LTZ, employees NUMBER, shifts NUMBER,
+  bad_employee_keys NUMBER, bad_shift_keys NUMBER, bad_shifts NUMBER
+);
 
-## Publier le catalogue aux métiers
+CREATE OR REPLACE PROCEDURE HR_LAB.OPS.CHECK_RH()
+RETURNS VARCHAR LANGUAGE SQL EXECUTE AS OWNER
+AS
+$$
+DECLARE
+  employees NUMBER;
+  shifts NUMBER;
+  bad_employee_keys NUMBER;
+  bad_shift_keys NUMBER;
+  bad_shifts NUMBER;
+  quality_failure EXCEPTION (-20002, 'Contrôles RH en échec');
+BEGIN
+  SELECT COUNT(*) INTO :employees FROM HR_LAB.RAW.EMPLOYEES;
+  SELECT COUNT(*) INTO :shifts FROM HR_LAB.RAW.SHIFTS;
+  SELECT COUNT(*) INTO :bad_employee_keys FROM (
+    SELECT employee_id FROM HR_LAB.RAW.EMPLOYEES
+    GROUP BY employee_id HAVING COUNT(*) > 1 OR employee_id IS NULL
+  );
+  SELECT COUNT(*) INTO :bad_shift_keys FROM (
+    SELECT shift_id FROM HR_LAB.RAW.SHIFTS
+    GROUP BY shift_id HAVING COUNT(*) > 1 OR shift_id IS NULL
+  );
+  SELECT COUNT(*) INTO :bad_shifts FROM HR_LAB.RAW.SHIFTS s
+  WHERE s.hours_worked IS NULL OR s.hours_worked < 0 OR s.shift_date IS NULL
+     OR NOT EXISTS (
+       SELECT 1 FROM HR_LAB.RAW.EMPLOYEES e WHERE e.employee_id = s.employee_id
+     );
 
-Avec `TRANSFORMER`, exécutez [vue_catalogue.sql](https://github.com/ChristianPRO1982/DE15-gouv-data/blob/main/snowflake/rh/catalogue/vue_catalogue.sql). Avec `ANALYSTE`, lancez [verification_vue_catalogue.sql](https://github.com/ChristianPRO1982/DE15-gouv-data/blob/main/snowflake/rh/catalogue/verification_vue_catalogue.sql). Attendez 24 lignes, soit 12 colonnes de la dimension chauffeur, 8 du mart et 4 du référentiel. Dans la vue, cherchez `DIM_DRIVER.BIRTH_DATE` et retrouvez sa description, sa sensibilité, le tag personnel et la durée.
+  BEGIN TRANSACTION;
+  INSERT INTO HR_LAB.OPS.QUALITY_LOG
+    SELECT CURRENT_TIMESTAMP(), :employees, :shifts,
+           :bad_employee_keys, :bad_shift_keys, :bad_shifts;
+  COMMIT;
 
-## Installer et tester le graphe
+  IF (bad_employee_keys > 0 OR bad_shift_keys > 0 OR bad_shifts > 0) THEN
+    RAISE quality_failure;
+  END IF;
+  RETURN 'Contrôles RH réussis';
+END;
+$$;
 
-```mermaid
-flowchart LR
-    A["T_PURGE · 7 h Paris"] --> B["T_QUALITE · journaliser les mesures"]
-    B -->|"contrôle bloquant respecté"| C["T_TABLES · INSERT OVERWRITE"]
-    B -->|"service_rattache au-dessus du seuil"| D["T_QUALITE échoue · T_TABLES ne démarre pas"]
+GRANT USAGE ON PROCEDURE HR_LAB.OPS.CHECK_RH() TO ROLE HR_PIPELINE;
+GRANT SELECT ON TABLE HR_LAB.OPS.QUALITY_LOG TO ROLE HR_PIPELINE;
 ```
 
-Le rôle propriétaire des tâches est `TRANSFORMER`. Le graphe utilise le warehouse du projet. Les dépendances `AFTER` déclenchent chaque tâche après le succès de la précédente. Le statut est `ALERTE` quand `nb_anomalies > seuil`. Le journal valide trois lignes par exécution de la tâche qualité avec un même instant de mesure UTC, puis la condition bloquante est évaluée. La purge, déjà validée dans la tâche précédente, reste appliquée lors d’un blocage. [Graphes de tâches Snowflake](https://docs.snowflake.com/en/user-guide/tasks-graphs)
+## Monter le graphe
 
-1. Mesurez d’abord les trois règles seules. Installez [taches_rh.sql](https://github.com/ChristianPRO1982/DE15-gouv-data/blob/main/snowflake/rh/taches_rh.sql) sous `TRANSFORMER`. Pour rejouer sur un graphe actif, suspendez la racine et attendez la fin de l’exécution en cours avant modification.
-2. Activez le graphe via [activation_taches_rh.sql](https://github.com/ChristianPRO1982/DE15-gouv-data/blob/main/snowflake/rh/activation_taches_rh.sql). Suivez [essais_taches_rh.sql](https://github.com/ChristianPRO1982/DE15-gouv-data/blob/main/snowflake/rh/essais_taches_rh.sql) commande par commande. Entre deux essais, attendez un état terminal et relevez le journal.
-3. Au seuil contractuel de 50, vérifiez une exécution réussie. Dans le dépôt, 25 orphelins donnent `OK`, 4 anomalies de licence donnent `ALERTE`, et 12 téléphones manquants pour 290 chauffeurs en poste donnent `OK` au seuil 14,50.
-4. Sur le même jeu, passez temporairement le seuil à 24. Vérifiez `ALERTE` pour les 25 services, un échec de `T_QUALITE` et l’absence de lancement de `T_TABLES` pour ce run. Utilisez [l’historique](https://github.com/ChristianPRO1982/DE15-gouv-data/blob/main/snowflake/rh/verification_taches_rh.sql) et le [journal des mesures](https://github.com/ChristianPRO1982/DE15-gouv-data/blob/main/snowflake/rh/verification_resultats_taches_rh.sql). Si le nombre d’orphelins diffère, choisissez une configuration de test qui reproduit un dépassement sur votre jeu isolé.
-5. Remettez 50, vérifiez un nouveau succès et suspendez la racine en fin d’atelier. Collectez les captures du graphe et de la qualité. Refaites le [contrôle post-pipeline](https://github.com/ChristianPRO1982/DE15-gouv-data/blob/main/snowflake/gouvernance/verification_post_pipeline.sql) et les [tests d’accès](https://github.com/ChristianPRO1982/DE15-gouv-data/blob/main/snowflake/gouvernance/05_tests_acces_synthese.sql) avec les volumes recalés sur la date de purge. [Graphe du dépôt](https://github.com/ChristianPRO1982/DE15-gouv-data/blob/main/docs/graphe_taches_rh.png) · [Journal du dépôt](https://github.com/ChristianPRO1982/DE15-gouv-data/blob/main/docs/qualite_resultats.png)
+Un administrateur disposant du privilège d’attribution autorise `HR_PIPELINE` à exécuter les tâches qu’il possède. Sous ce rôle, installez une tâche racine et sa dépendante. La racine sans horaire est lancée à la demande. Réactivez l’enfant avant le premier déclenchement. [Tâches Snowflake](https://docs.snowflake.com/en/sql-reference/sql/create-task) · [Déclenchement manuel](https://docs.snowflake.com/en/sql-reference/sql/execute-task)
 
-## Exercice corrigé
+```sql
+USE ROLE ACCOUNTADMIN;
+GRANT EXECUTE TASK ON ACCOUNT TO ROLE HR_PIPELINE;
 
-**Que se passe-t-il avec 50 services orphelins ? Et avec 51 ?** À 50, la mesure vaut `OK` et le graphe continue. À 51, `ALERTE` reste au journal et la reconstruction ne démarre pas. Si les mesures étaient annulées dans la même transaction que l’erreur, la trace du contrôle pourrait disparaître. Le script valide leur écriture avant de lever l’exception.
+USE ROLE HR_PIPELINE;
+USE WAREHOUSE HR_LAB_WH;
+USE SCHEMA HR_LAB.OPS;
+CREATE TASK IF NOT EXISTS QUALITY_GATE
+  WAREHOUSE = HR_LAB_WH AS CALL HR_LAB.OPS.CHECK_RH();
+CREATE TASK IF NOT EXISTS REFRESH_MARTS
+  WAREHOUSE = HR_LAB_WH AFTER HR_LAB.OPS.QUALITY_GATE
+  AS CALL HR_LAB.OPS.REFRESH_HR();
+ALTER TASK REFRESH_MARTS RESUME;
+EXECUTE TASK QUALITY_GATE;
+```
 
-[Plan](cours.md) · [Étape suivante — Audit et registre](09_audit-et-registre.md)
+Inspectez le journal et l’historique. Attendez la fin de chaque exécution avant le prochain test.
+
+```sql
+SELECT * FROM HR_LAB.OPS.QUALITY_LOG ORDER BY checked_at DESC;
+SELECT name, state, query_id, error_message, scheduled_time
+FROM TABLE(HR_LAB.INFORMATION_SCHEMA.TASK_HISTORY(
+  SCHEDULED_TIME_RANGE_START => DATEADD('hour', -1, CURRENT_TIMESTAMP())
+))
+WHERE database_name = 'HR_LAB' AND schema_name = 'OPS'
+ORDER BY scheduled_time DESC;
+```
+
+## Exercice corrigé · provoquer et lever le blocage
+
+Sous `SYSADMIN`, exécutez `UPDATE HR_LAB.RAW.SHIFTS SET hours_worked = -8 WHERE shift_id = 'S01';`. Sous `HR_PIPELINE`, relancez `EXECUTE TASK HR_LAB.OPS.QUALITY_GATE;`. Vérifiez que le journal compte un service invalide, que la racine échoue et que la tâche de publication ne s’exécute pas pour ce run. La publication précédente contient toujours 8 heures pour `E01`. Rétablissez 8 dans RAW et relancez le graphe. Les compteurs d’erreur reviennent à zéro. Après la purge, le total publié est de 15 heures.
+
+[Précédent](07_conservation-et-purge.md) · [Plan](00_plan.md) · [Suite · Auditer et compléter le registre](09_audit-et-registre.md)

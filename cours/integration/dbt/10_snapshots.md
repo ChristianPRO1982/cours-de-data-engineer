@@ -50,4 +50,4 @@ dbt show --inline "select order_id, status, dbt_valid_from, dbt_valid_to from {{
 
 La version active a un `dbt_valid_to` nul avec cette configuration. Le snapshot a maintenant un grain d’une ligne par version de commande. Pour savoir quel statut était valable à un instant donné, cherche la version dont le début est inférieur ou égal à cet instant et dont la fin est postérieure ou nulle.
 
-[Suite · Intégrer dbt à la CI/CD](11_ci-cd.md)
+[Précédent](09_seeds.md) · [Plan](00_plan.md) · [Suite · Intégrer dbt à la CI/CD](11_ci-cd.md)

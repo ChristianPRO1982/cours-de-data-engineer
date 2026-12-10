@@ -21,3 +21,5 @@ Les exemples utilisent trois commandes fictives pour rendre les résultats prév
 | [11. Intégrer dbt à la CI/CD](11_ci-cd.md) | Concevoir une validation isolée puis une mise en production | Montrer qu’une erreur de données bloque la validation |
 
 Chaque étape contient un exercice, un corrigé et un résultat observable.
+
+[Catalogue des cours](../../../README.md#choisir-un-cours)

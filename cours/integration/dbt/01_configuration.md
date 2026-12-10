@@ -8,6 +8,13 @@
 
 `profiles.yml` décrit les connexions de dbt Core. Un profil peut proposer plusieurs **cibles**. Chacune précise l’adaptateur et les paramètres de connexion, par exemple la base et le schéma par défaut. Le même projet peut ainsi être exécuté par une personne en développement et par un pipeline d’intégration continue. Sur une plateforme distante, injecte les identifiants via des variables d’environnement et réserve à chaque cible les droits dont elle a besoin.
 
+## Lire l’arborescence
+
+Les fichiers de configuration et les transformations constituent les entrées de dbt. En plus de `models/`, un projet peut contenir `macros/` pour le SQL réutilisable, `tests/` pour les tests SQL, `seeds/` pour les petits CSV et `snapshots/` pour les définitions de snapshots. `analyses/` accueille des requêtes à compiler et à exécuter à part. `packages.yml` déclare les dépendances éventuelles.
+
+Après exécution, `target/compiled/` contient le SQL compilé et `target/manifest.json` décrit les ressources et leurs dépendances. Les commandes qui exécutent des ressources peuvent produire `target/run_results.json`. La génération de la documentation produit aussi un catalogue. `logs/` contient les journaux et `dbt_packages/` contient les dépendances installées. Ces répertoires sont générés. On peut conserver les artefacts utiles pour diagnostiquer une exécution ou comparer deux états en CI.
+
+
 ## Mettre en place l’atelier local
 
 Dans un dossier de travail neuf, hors du dépôt de cours, lance les commandes suivantes depuis un terminal Bash ou Zsh. Il faut Python 3.12 avec `venv` et `pip`, ainsi qu’un accès à un index de paquets Python. Les versions utilisées ici servent de référence commune pour les exercices.
@@ -64,4 +71,6 @@ Identifie le réglage qui sélectionne la cible par défaut et teste la connexio
 
 `target: dev` définit la valeur par défaut. Avec `dbt debug --target ci`, la connexion utilise `validation.duckdb`. La commande suivante sans `--target` revient sur `formation.duckdb`. Les chapitres suivants utilisent `dev` jusqu’à l’exercice de CI/CD.
 
-[Suite · Déclarer une source Bronze](02_sources.md) · [Configuration officielle de DuckDB pour dbt](https://docs.getdbt.com/docs/local/connect-data-platform/duckdb-setup)
+[Configuration officielle de DuckDB pour dbt](https://docs.getdbt.com/docs/local/connect-data-platform/duckdb-setup)
+
+[Plan](00_plan.md) · [Suite · Déclarer une source Bronze](02_sources.md)
