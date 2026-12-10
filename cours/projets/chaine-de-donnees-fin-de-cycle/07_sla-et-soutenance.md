@@ -1,6 +1,6 @@
-# 07 · SLA et soutenance blanche
+# 07 · Indicateurs de service et synthèse des preuves
 
-**Objectif.** Interpréter le tableau de bord et présenter les résultats avec une preuve pour chaque affirmation importante.
+**Objectif.** Distinguer qualité de service et complétude, puis relier chaque conclusion à sa preuve.
 
 ## Les notions
 
@@ -8,7 +8,7 @@
 - **SLO** fixe une cible pour la mesure. L’équipe fictive vise au moins 99 % de réussite pour les traitements par fichier.
 - **SLA** formalise un engagement de service. Il précise le périmètre, la période de mesure et les suites prévues en cas d’écart.
 
-Le taux de réussite rapporte le nombre de statuts `ok` au total des statuts `ok` et `error` sur la période. Les fichiers marqués `skip` sont exclus par convention. Un traitement avec un rejet métier peut tout de même être `ok`. La couverture rapporte le nombre de ventes OLTP présentes dans l’OLAP au nombre total de ventes OLTP. On contrôle aussi séparément les identifiants présents uniquement dans l’OLAP. Le tableau de bord peut suivre le taux de rejet et le P95 de durée des lots. Pour ce dernier, trie les durées, multiplie leur nombre par 0,95 et arrondis au rang entier supérieur.
+Le taux de réussite rapporte le nombre de statuts `ok` au total des statuts `ok` et `error` sur la période. Les fichiers marqués `skip` sont exclus par convention. Un traitement avec un rejet métier peut tout de même être `ok`. La couverture rapporte le nombre de ventes OLTP présentes dans l’OLAP au nombre total de ventes OLTP. On contrôle aussi séparément les identifiants présents uniquement dans l’OLAP. Le tableau de bord peut suivre le taux de rejet et le P95 de durée des lots. Avec la méthode du rang supérieur, le P95 correspond à la durée de rang égal à 0,95 fois le nombre de durées, arrondi à l’entier supérieur, après classement croissant.
 
 ## Étude de cas · interpréter deux indicateurs
 
@@ -29,20 +29,18 @@ Le taux de réussite est de 18 sur 20, soit 90 %. Il est inférieur à la cible 
 
 </details>
 
-## Soutenance blanche · 5 minutes
+## Synthèse · relier une affirmation à sa preuve
 
-| Temps | Présentation | Preuve à citer |
-| --- | --- | --- |
-| 1 min | Dessine la chaîne CSV → OLTP → OLAP et précise le grain des ventes. | Diagrammes et chemin de `V101` dans la [séance 1](01_architecture-et-modelisation.md). |
-| 1 min | Explique le passage du lot 1 au lot 2 et montre une version conservée. | Adresses A et B de `C01` dans la [séance 3](03_dbt-et-historisation.md). |
-| 1 min | Montre comment un lot incomplet échoue et comment tu le relances. | État du DAG, journal et alerte de test dans la [séance 4](04_airflow-et-diagnostic.md). |
-| 1 min | Justifie les droits de l’analyste et les contrôles de restauration. | Relevés des séances sur les [accès](05_acces-et-gouvernance.md) et les [sauvegardes](06_sauvegarde-et-restauration.md). |
-| 1 min | Commente l’écart à la cible et la couverture des ventes. | Calculs de réussite et de couverture ci-dessus. |
-
-Chronomètre ta présentation. Précise pour chaque chiffre la période ou l’état qu’il décrit, et présente les relevés comme des exemples fictifs.
+| Affirmation | Preuve dans le cas étudié |
+| --- | --- |
+| La chaîne publie une ligne par vente | Diagrammes et chemin de V101 dans [Architecture et modélisation](01_architecture-et-modelisation.md) |
+| Deux versions de C01 sont conservées | Les adresses A et B figurent dans [dbt et historisation](03_dbt-et-historisation.md) |
+| Un fichier obligatoire absent bloque la copie | L’état du DAG et le journal identifient la première erreur dans [Airflow et diagnostic](04_airflow-et-diagnostic.md) |
+| La lecture de la table des ventes est permise au rôle analyste | Le relevé de la fiche [Accès et gouvernance](05_acces-et-gouvernance.md) montre le résultat par objet |
+| Le périmètre de l’archive détermine les données retrouvées | Les résultats de la fiche [Sauvegarde et restauration](06_sauvegarde-et-restauration.md) distinguent archive complète et partielle |
 
 <details>
-<summary>Question de l’examinateur</summary>
+<summary>Question de compréhension</summary>
 
 **« Le taux de réussite est sous la cible. Pourquoi affirmes-tu que les ventes acceptées sont toutes présentes ? »** Le taux de réussite inclut les tentatives en erreur. La couverture compare les identifiants présents dans les deux bases après la reprise. Cette comparaison montre que chaque vente acceptée dans l’OLTP a été publiée.
 

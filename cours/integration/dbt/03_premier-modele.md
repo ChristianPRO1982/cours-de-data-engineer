@@ -1,43 +1,22 @@
-# Construire un premier modèle Silver
+# Modèles de préparation et grain
 
-**Objectif.** Transformer une source en un jeu de données cohérent en conservant son grain. Tu as réussi si le modèle contient trois lignes, avec les mêmes identifiants que la source et des statuts normalisés.
+**Objectif.** Expliquer l’effet d’une normalisation sur les valeurs et sur le nombre de lignes.
 
-## Définir la responsabilité du modèle
+Un modèle SQL décrit un résultat. dbt le construit sous la forme prévue par sa matérialisation. Un modèle de **préparation** ou *staging* renomme, convertit ou normalise les champs d’une source. Dans une architecture médaillon, il peut appartenir à la couche Silver.
 
-Un modèle SQL dbt décrit les lignes et les colonnes d’un résultat avec un `select`. dbt utilise ce SQL pour construire une relation dans la cible active. Le nom du fichier donne ici son nom au modèle.
-
-Le **grain** désigne ce que représente une ligne. Pour cet exemple, une ligne représente une commande. Le modèle nettoie le statut avec `trim()` et `lower()`, et conserve le montant et la date de modification. Il remplit le rôle d’un modèle de préparation (*staging*), une première transformation qui peut appartenir à la couche Silver d’une architecture médaillon.
-
-Crée `models/stg_orders.sql`.
+Le fragment ci-dessous décrit la projection de `stg_orders`. `trim` retire les espaces aux extrémités, puis `lower` uniformise la casse.
 
 ```sql
-select
-    order_id,
-    lower(trim(status)) as status,
-    amount,
-    updated_at
+select order_id, lower(trim(status)) as status, amount, updated_at
 from {{ source('incoming', 'orders') }}
 ```
 
-Construis le modèle, puis interroge la relation réellement créée dans la cible locale.
+| Commande | Statut de la source | Statut du modèle | Montant |
+| --- | --- | --- | ---: |
+| 101 | `' PAID '` | `paid` | 12,50 € |
+| 102 | `'pending'` | `pending` | 25,00 € |
+| 103 | `'PAID'` | `paid` | 7,50 € |
 
-```bash
-dbt run --select stg_orders
-dbt show --inline 'select order_id, status, amount from main.stg_orders order by order_id'
-```
+Le **grain** désigne ce que représente une ligne. Ici, le grain visé est une ligne par commande. Cette projection produit une ligne par ligne d’entrée. Si la source répète un identifiant, le résultat le répète aussi. Une règle d’unicité apporte une preuve distincte de la normalisation.
 
-| order_id | status | amount |
-| --- | --- | --- |
-| 101 | paid | 12.50 |
-| 102 | pending | 25.00 |
-| 103 | paid | 7.50 |
-
-## Exercice
-
-Explique l’effet du modèle sur `' PAID '`, puis indique si ce SQL suffit à garantir une ligne par identifiant sur de futures données.
-
-### Corrigé
-
-`trim()` retire les espaces aux extrémités, puis `lower()` transforme `PAID` en `paid`. Chaque ligne d’entrée produit une ligne de sortie. Si la source contient déjà deux lignes pour un même identifiant, le modèle conserve les deux. L’étape 6 rendra la règle d’unicité vérifiable.
-
-[Précédent](02_sources.md) · [Plan](00_plan.md) · [Suite · Choisir une matérialisation](04_materialisations.md)
+[Précédent](02_sources.md) · [Plan](00_plan.md) · [Suite](04_materialisations.md)

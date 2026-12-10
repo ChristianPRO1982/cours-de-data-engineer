@@ -1,63 +1,17 @@
-# 05 · Automatiser l’ingestion et vérifier le rejeu
+# 05 · Ingestion automatisée et rejeu
 
-**Objectif.** Charger un fichier mensuel explicitement choisi et distinguer l’idempotence du chargement de la déduplication des commandes.
+**Objectif.** Distinguer l’idempotence d’un chargement de fichier et la déduplication d’une entité métier.
 
-Crée `load_month.py` dans le dossier de pratique. Le paramètre désigne le fichier local et le filtre `FILES` du chargement. Les chemins relatifs sont résolus à côté du script, y compris si Airflow lance celui-ci depuis un autre répertoire.
+Un chargeur mensuel associe une période à un fichier. Il vérifie la présence de l’entrée, trace le dépôt et la copie, puis rend le statut disponible pour l’orchestrateur. Une absence de fichier attendu est une erreur de traitement. Un fichier reconnu comme déjà chargé peut être ignoré lors du rejeu.
 
-```python
-import argparse
-import re
-from pathlib import Path
+| Passage simulé | Lignes de janvier en RAW | Lignes de février en RAW | Effet de la copie |
+| --- | ---: | ---: | --- |
+| Après janvier | 4 | 0 | Quatre lignes ajoutées |
+| Premier chargement de février | 4 | 2 | Deux lignes ajoutées |
+| Rejeu du même fichier de février | 4 | 2 | Zéro ligne ajoutée |
 
-from connection import connect
+L’**idempotence** signifie ici que le même chargement, rejoué dans les conditions prévues, aboutit au même état RAW. Les deux versions de `101` existent toujours. Le choix de la version publiée relève de la transformation métier.
 
+Dans Snowflake, l’historique de chargement est lié à une table et sa disponibilité est limitée dans le temps. Un suivi durable peut consigner l’identité du lot, son empreinte et son statut. Un fichier corrigé mérite une règle explicite, notamment lorsque son nom est réutilisé. [Métadonnées de chargement Snowflake](https://docs.snowflake.com/en/sql-reference/sql/copy-into-table)
 
-def load_month(month):
-    if not re.fullmatch(r"[0-9]{4}-(0[1-9]|1[0-2])", month):
-        raise ValueError("Mois attendu au format AAAA-MM")
-
-    name = f"orders_{month}.parquet"
-    path = Path(__file__).resolve().parent / "data" / name
-    if not path.is_file():
-        raise FileNotFoundError(path)
-
-    with connect() as connection, connection.cursor() as cursor:
-        print(cursor.execute(
-            f"PUT 'file://{path.as_posix()}' @LANDING AUTO_COMPRESS=FALSE OVERWRITE=FALSE"
-        ).fetchall())
-        print(cursor.execute(f"""
-            COPY INTO ORDERS FROM @LANDING
-            FILES = ('{name}')
-            FILE_FORMAT = (FORMAT_NAME = 'PARQUET_FMT')
-            MATCH_BY_COLUMN_NAME = CASE_INSENSITIVE
-            INCLUDE_METADATA = (
-              source_file = METADATA$FILENAME,
-              source_row = METADATA$FILE_ROW_NUMBER,
-              scanned_at = METADATA$START_SCAN_TIME
-            )
-            ON_ERROR = ABORT_STATEMENT
-        """).fetchall())
-
-
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
-    parser.add_argument("month")
-    load_month(parser.parse_args().month)
-```
-
-## Exercice · charger et rejouer février
-
-```bash
-python load_month.py 2025-02
-python load_month.py 2025-02
-```
-
-```sql
-SELECT source_file, COUNT(*) AS rows_loaded, COUNT(DISTINCT order_id) AS order_ids
-FROM ORDERS_LAB.RAW.ORDERS
-GROUP BY source_file ORDER BY source_file;
-```
-
-**Corrigé.** Après les deux commandes, février compte deux lignes et janvier en compte toujours quatre. Le second passage charge zéro ligne supplémentaire. Les deux versions de `101` restent présentes en RAW. L’historique de chargement est lié à une table et soumis à une fenêtre de disponibilité. Pour une ingestion durable, consigne aussi le fichier, son empreinte et son statut. Définis un protocole distinct pour une correction livrée avec un contenu modifié. [Statut des fichiers Snowflake](https://docs.snowflake.com/en/sql-reference/sql/copy-into-table)
-
-[Précédent](04_raw-stage-et-copy.md) · [Plan](00_plan.md) · [Suite · Orchestrer avec Airflow](06_airflow-et-calendrier.md)
+[Précédent](04_raw-stage-et-copy.md) · [Plan](00_plan.md) · [Suite](06_airflow-et-calendrier.md)

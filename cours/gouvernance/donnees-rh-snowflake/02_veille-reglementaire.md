@@ -1,26 +1,20 @@
 # 02 · Traduire la veille en décisions de gouvernance
 
-**Objectif.** Relier des règles documentées à des décisions vérifiables et identifier les informations qui manquent pour conclure.
+**Objectif.** Relier une exigence documentée à une décision et distinguer la portée d’un texte de celle d’un exemple.
 
-## Atelier sans code
-
-Prenez le RGPD comme cadre d’étude. Pour transposer l’exercice, commencez par identifier le responsable du traitement, les finalités, les personnes concernées, les lieux d’établissement et les juridictions pertinentes. Vérifiez le champ territorial avant de déterminer les obligations. Examinez la loi du travail applicable et la catégorie exacte de document avant de définir une durée de conservation. [RGPD, articles 3, 5 et 6](https://eur-lex.europa.eu/eli/reg/2016/679/oj)
-
-Rédigez une fiche par sujet. Notez la référence, la date de consultation, le fait qui rend la règle pertinente, la décision proposée et la preuve à produire. Ajoutez un responsable de revue et une date de prochaine vérification.
+Avant de déterminer les obligations d’un traitement RH, l’équipe identifie le responsable, les finalités, les personnes concernées, les lieux d’établissement et les juridictions pertinentes. Dans le cadre du RGPD, ces éléments aident à examiner notamment le champ territorial, la finalité et la base juridique. La catégorie exacte du document et le droit du travail applicable comptent aussi pour fixer une durée. [RGPD, articles 3, 5 et 6](https://eur-lex.europa.eu/eli/reg/2016/679/oj)
 
 | Sujet | Décision à documenter | Preuve possible |
 | --- | --- | --- |
 | Champ d’application et finalité | Déterminer le régime applicable et justifier chaque usage | Fiche avec faits, textes et questions à trancher |
-| Minimisation et sécurité | Limiter les données présentées selon la mission | Matrice de droits et résultats des tests |
-| Conservation | Définir les catégories, délais et points de départ | Contrôles de purge, inventaire des copies et paramètres de rétention |
+| Minimisation et sécurité | Limiter les données accessibles selon la mission | Matrice de droits et résultats de contrôles |
+| Conservation | Définir les catégories, durées et points de départ | Inventaire des copies et relevé de purge |
 | Transferts éventuels | Recenser les destinataires, accès de support et mécanismes applicables | Cartographie des flux et décisions documentées |
 
-Comparez les publications officielles selon leur statut et leur date d’effet. Si l’exercice est transposé à un organisme relevant du droit du travail français, le référentiel RH de la CNIL fournit un point de départ pour rechercher les durées pertinentes par activité. [Référentiel RH de la CNIL](https://www.cnil.fr/fr/referentiel-durees-conservation-donnees-rh)
+Une fiche de veille rattache la décision au fait pertinent et à sa source. Elle peut préciser la date d’effet du texte, la date de consultation, le responsable de la revue et les questions ouvertes. Pour un traitement relevant du droit du travail français, le référentiel de la CNIL fournit un point de départ pour rechercher les durées pertinentes par activité. [Référentiel RH de la CNIL](https://www.cnil.fr/fr/referentiel-durees-conservation-donnees-rh)
 
-## Exercice corrigé · justifier un délai
+## Exemple · justifier un délai
 
-**Question.** L’atelier retient cinq ans après le départ pour les lignes fictives. Quelles informations faut-il avant de reprendre cette règle dans un autre environnement ?
+Le cas de lecture fixe cinq ans après le départ pour illustrer un calcul de conservation. Dans un traitement réel, la durée dépend des données, de la finalité, du point de départ et des obligations applicables. Une exception, comme un contentieux, peut aussi changer la décision. Le contrôle technique démontre que le calcul applique la règle retenue. La fiche de veille explique pourquoi cette règle s’applique au traitement étudié. [RGPD, articles 5, 17, 30 et 32](https://eur-lex.europa.eu/eli/reg/2016/679/oj)
 
-**Corrigé.** Relevez les catégories de données et leurs finalités, la date déclenchant chaque délai, les obligations propres à l’organisme et les éventuelles exceptions, dont un contentieux. Vérifiez aussi l’historique récupérable et les copies. Le test du chapitre 07 démontre que le calcul applique la règle de TP. La fiche de veille doit documenter séparément la justification retenue pour le traitement étudié. [RGPD, articles 5, 17, 30 et 32](https://eur-lex.europa.eu/eli/reg/2016/679/oj)
-
-[Précédent](01_preparer-environnement.md) · [Plan](00_plan.md) · [Suite · Inventaire](03_inventaire-donnees-personnelles.md)
+[Précédent](01_preparer-environnement.md) · [Plan](00_plan.md) · [Suite](03_inventaire-donnees-personnelles.md)

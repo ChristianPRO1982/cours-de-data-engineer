@@ -20,7 +20,7 @@ flowchart LR
     f --> b
 ```
 
-Pour chaque copie, l’équipe indique la raison de sa conservation, les rôles qui y ont accès, la durée retenue et la façon de la purger. Dans le scénario pédagogique, les fichiers de lots traités, les rejets et les archives sont conservés 30 jours, et les journaux 90 jours. Les tables de démonstration sont supprimées à la fin de l’exercice.
+Pour chaque copie, l’équipe indique la raison de sa conservation, les rôles qui y ont accès, la durée retenue et la façon de la purger. Dans le scénario pédagogique, les fichiers de lots traités, les rejets et les archives sont conservés 30 jours, et les journaux 90 jours. Les tables de démonstration suivent une règle distincte de fin de conservation.
 
 ## Étude de cas · vérifier les droits et préparer un effacement
 

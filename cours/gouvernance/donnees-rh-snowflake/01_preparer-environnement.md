@@ -1,53 +1,16 @@
-# 01 · Préparer l’environnement
+# 01 · Architecture et responsabilités d’un entrepôt RH
 
-**Objectif.** Mettre en place le calcul, les couches de données et un rôle de traitement dont les droits peuvent être vérifiés.
+**Objectif.** Distinguer stockage, calcul, couches de données et responsabilités d’accès.
 
-| Schéma | Responsabilité |
-| --- | --- |
-| RAW | Fichiers chargés et provenance |
-| STAGING | Vues de préparation |
-| MARTS | Dimension salarié, agrégat mensuel et catalogue publié |
-| OPS | Métadonnées de gouvernance, procédures et journal qualité |
+Dans Snowflake, les schémas regroupent les objets. Le warehouse fournit la capacité de calcul. La séparation des couches aide à définir la fonction de chaque objet et les rôles qui peuvent l’utiliser. [Architecture Snowflake](https://docs.snowflake.com/en/user-guide/intro-key-concepts)
 
-## Atelier · provisionner la base
+| Couche | Fonction | Périmètre illustratif |
+| --- | --- | --- |
+| RAW | Conserver les lignes reçues et leur provenance | Accès réservé aux traitements et à l’administration |
+| STAGING | Normaliser les champs et préparer les jointures | Accès réservé aux transformations |
+| MARTS | Exposer les données publiées selon des grains et des règles d’accès | Accès selon la mission métier |
+| OPS | Conserver les règles de contrôle, le catalogue technique et le journal qualité | Accès selon les responsabilités d’exploitation ou de gouvernance |
 
-Un administrateur habilité exécute ce DDL dans Snowsight. Le rôle `SYSADMIN` possède les objets installés dans le cours. L’utilisateur de pratique reçoit `HR_PIPELINE` pour le chargement et les tâches. Le rôle technique reçoit ses droits sur les objets au chapitre qui les crée.
+Une **identité** désigne un utilisateur ou un service. Un **rôle** regroupe les privilèges nécessaires à une responsabilité. Le rôle d’ingestion peut écrire dans RAW, tandis qu’un rôle métier peut lire un objet publié. Le fait de partager un warehouse ne donne aucun droit de lecture sur ces objets. Cette séparation rend les droits effectifs plus faciles à expliquer et à contrôler. [Contrôle d’accès Snowflake](https://docs.snowflake.com/en/user-guide/security-access-control-overview)
 
-```sql
-USE ROLE USERADMIN;
-CREATE ROLE IF NOT EXISTS HR_PIPELINE;
-CREATE ROLE IF NOT EXISTS HR_PAYROLL;
-CREATE ROLE IF NOT EXISTS HR_MANAGER_NORTH;
-CREATE ROLE IF NOT EXISTS HR_ANALYST;
-
-USE ROLE SECURITYADMIN;
-GRANT ROLE HR_PIPELINE TO ROLE SYSADMIN;
-GRANT ROLE HR_PIPELINE TO USER <UTILISATEUR_DE_TP>;
-GRANT ROLE HR_PAYROLL TO USER <UTILISATEUR_DE_TP>;
-GRANT ROLE HR_MANAGER_NORTH TO USER <UTILISATEUR_DE_TP>;
-GRANT ROLE HR_ANALYST TO USER <UTILISATEUR_DE_TP>;
-
-USE ROLE SYSADMIN;
-CREATE WAREHOUSE IF NOT EXISTS HR_LAB_WH
-  WAREHOUSE_SIZE = XSMALL AUTO_SUSPEND = 60 AUTO_RESUME = TRUE
-  INITIALLY_SUSPENDED = TRUE;
-CREATE DATABASE IF NOT EXISTS HR_LAB;
-CREATE SCHEMA IF NOT EXISTS HR_LAB.RAW;
-CREATE SCHEMA IF NOT EXISTS HR_LAB.STAGING;
-CREATE SCHEMA IF NOT EXISTS HR_LAB.MARTS;
-CREATE SCHEMA IF NOT EXISTS HR_LAB.OPS;
-
-GRANT USAGE ON WAREHOUSE HR_LAB_WH TO ROLE HR_PIPELINE;
-GRANT USAGE ON DATABASE HR_LAB TO ROLE HR_PIPELINE;
-GRANT USAGE ON SCHEMA HR_LAB.RAW TO ROLE HR_PIPELINE;
-GRANT USAGE ON SCHEMA HR_LAB.OPS TO ROLE HR_PIPELINE;
-GRANT CREATE TASK ON SCHEMA HR_LAB.OPS TO ROLE HR_PIPELINE;
-```
-
-## Exercice corrigé · lire le contexte
-
-Sous `HR_PIPELINE`, exécutez `USE SECONDARY ROLES NONE;`, `USE WAREHOUSE HR_LAB_WH;`, `USE SCHEMA HR_LAB.RAW;`, puis `SELECT CURRENT_ROLE(), CURRENT_WAREHOUSE(), CURRENT_DATABASE(), CURRENT_SCHEMA();`.
-
-**Attendu.** La session affiche `HR_PIPELINE`, `HR_LAB_WH`, `HR_LAB` et `RAW`. Le droit d’utiliser le warehouse permet de consommer du calcul. Les droits sur les objets chargés sont accordés séparément. [Contrôle d’accès Snowflake](https://docs.snowflake.com/en/user-guide/security-access-control-overview)
-
-[Plan](00_plan.md) · [Suite · Veille](02_veille-reglementaire.md)
+[Plan](00_plan.md) · [Suite](02_veille-reglementaire.md)

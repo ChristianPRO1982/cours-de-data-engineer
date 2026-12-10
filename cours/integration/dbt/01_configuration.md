@@ -1,76 +1,35 @@
-# Configurer un projet dbt
+# Configuration d’un projet dbt et cibles d’exécution
 
-**Objectif.** Associer un projet à un profil de connexion et choisir la cible d’exécution. Tu as réussi si `dbt debug` confirme la connexion dans les deux cibles de l’atelier.
+**Objectif.** Distinguer les règles communes du projet, les paramètres de connexion et la cible active.
 
-## Le projet et sa connexion
+## Rôle des deux fichiers
 
-`dbt_project.yml` décrit le projet. Il indique notamment où trouver le SQL et le nom du profil à utiliser. Il est versionné avec les transformations.
+`dbt_project.yml` nomme le projet, indique où trouver les modèles et sélectionne un profil. Dans dbt Core, `profiles.yml` décrit les connexions de ce profil. Une **cible** désigne une configuration particulière. Elle détermine par exemple le schéma par défaut et les droits associés à l’identité de connexion.
 
-`profiles.yml` décrit les connexions de dbt Core. Un profil peut proposer plusieurs **cibles**. Chacune précise l’adaptateur et les paramètres de connexion, par exemple la base et le schéma par défaut. Le même projet peut ainsi être exécuté par une personne en développement et par un pipeline d’intégration continue. Sur une plateforme distante, injecte les identifiants via des variables d’environnement et réserve à chaque cible les droits dont elle a besoin.
-
-## Lire l’arborescence
-
-Les fichiers de configuration et les transformations constituent les entrées de dbt. En plus de `models/`, un projet peut contenir `macros/` pour le SQL réutilisable, `tests/` pour les tests SQL, `seeds/` pour les petits CSV et `snapshots/` pour les définitions de snapshots. `analyses/` accueille des requêtes à compiler et à exécuter à part. `packages.yml` déclare les dépendances éventuelles.
-
-Après exécution, `target/compiled/` contient le SQL compilé et `target/manifest.json` décrit les ressources et leurs dépendances. Les commandes qui exécutent des ressources peuvent produire `target/run_results.json`. La génération de la documentation produit aussi un catalogue. `logs/` contient les journaux et `dbt_packages/` contient les dépendances installées. Ces répertoires sont générés. On peut conserver les artefacts utiles pour diagnostiquer une exécution ou comparer deux états en CI.
-
-
-## Mettre en place l’atelier local
-
-Dans un dossier de travail neuf, hors du dépôt de cours, lance les commandes suivantes depuis un terminal Bash ou Zsh. Il faut Python 3.12 avec `venv` et `pip`, ainsi qu’un accès à un index de paquets Python. Les versions utilisées ici servent de référence commune pour les exercices.
-
-```bash
-mkdir -p ~/atelier-dbt
-cd ~/atelier-dbt
-python3.12 -m venv .venv
-source .venv/bin/activate
-python -m pip install 'dbt-core>=1.11,<1.12' 'dbt-duckdb>=1.10,<1.11'
-mkdir -p models
-```
-
-Crée `dbt_project.yml` à la racine de l’atelier.
+Les deux fragments suivants montrent le lien par le nom `commandes`. Le premier appartient à la configuration du projet. Le second montre seulement la cible par défaut du profil correspondant.
 
 ```yaml
-name: formation_dbt
-version: '1.0.0'
-config-version: 2
-profile: formation_dbt
-model-paths: [models]
+name: commandes
+profile: commandes
 ```
 
-Crée `profiles.yml` au même endroit. DuckDB utilise ici des fichiers locaux et ne demande aucun serveur.
-
 ```yaml
-formation_dbt:
+commandes:
   target: dev
-  outputs:
-    dev:
-      type: duckdb
-      path: formation.duckdb
-      schema: main
-    ci:
-      type: duckdb
-      path: validation.duckdb
-      schema: main
 ```
 
-Depuis la racine de l’atelier, indique à dbt où trouver le profil et teste la cible par défaut. À chaque nouveau terminal, réactive l’environnement virtuel et redéfinis `DBT_PROFILES_DIR` depuis cette racine.
+| Cible illustrative | Espace d’écriture | Usage |
+| --- | --- | --- |
+| `dev` | Schéma personnel | Développement |
+| `ci` | Schéma isolé pour la validation | Contrôles avant fusion |
+| `prod` | Schéma publié | Données consommées par les équipes |
 
-```bash
-export DBT_PROFILES_DIR="$PWD"
-dbt debug
-```
+**Question de lecture.** Si une validation vise `ci`, le SQL d’un modèle doit-il changer ? **Réponse.** La même logique peut s’appliquer dans un autre espace. La cible choisit la connexion et les valeurs par défaut. Une référence physique codée dans le SQL peut réduire cette portabilité.
 
-Le nom dans `profile:` correspond à la clé racine de `profiles.yml`. Ici, les cibles écrivent dans des fichiers distincts. En équipe, l’isolement peut aussi se faire avec des schémas ou des bases séparés.
+## Fichiers et artefacts
 
-## Exercice
+`models/` regroupe les transformations. `macros/` contient du SQL réutilisable et `tests/` des tests SQL. `seeds/` accueille des petits référentiels CSV et `snapshots/` des définitions d’historisation. Les analyses ponctuelles peuvent figurer dans `analyses/` et les dépendances dans `packages.yml`.
 
-Identifie le réglage qui sélectionne la cible par défaut et teste la connexion à `ci` pour une seule commande. Quel fichier recevrait une construction lancée avec cette cible ?
+Le SQL compilé et le manifeste figurent parmi les artefacts de `target/`. Le manifeste décrit les ressources et leurs liens. Un rapport d’exécution indique l’issue des ressources exécutées. Le catalogue associe des métadonnées physiques à la documentation. Ces éléments aident à diagnostiquer une exécution ou à comparer des états. [Configuration de dbt Core](https://docs.getdbt.com/docs/local/profiles.yml)
 
-### Corrigé
-
-`target: dev` définit la valeur par défaut. Avec `dbt debug --target ci`, la connexion utilise `validation.duckdb`. La commande suivante sans `--target` revient sur `formation.duckdb`. Les chapitres suivants utilisent `dev` jusqu’à l’exercice de CI/CD.
-
-[Configuration officielle de DuckDB pour dbt](https://docs.getdbt.com/docs/local/connect-data-platform/duckdb-setup)
-
-[Plan](00_plan.md) · [Suite · Déclarer une source Bronze](02_sources.md)
+[Plan](00_plan.md) · [Suite](02_sources.md)

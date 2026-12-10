@@ -1,18 +1,16 @@
 # Cours de data engineering
 
-Ce dépôt rassemble des supports de formation en data engineering. Il sert à lire, rédiger et faire évoluer des cours spécialisés au format Markdown. Les requêtes, commandes et extraits de code servent d’exemples pédagogiques. Les manipulations qui nécessitent un environnement technique se font dans un environnement de pratique séparé.
+Ce dépôt rassemble des supports de lecture en data engineering, en complément des cours, TP et briefs d’un cursus. Chaque parcours explique les concepts à partir de cas fictifs, de schémas et de résultats commentés. Les courts extraits de code servent à illustrer une notion. Toute la lecture se fait dans les fichiers Markdown.
 
 ## Choisir un cours
 
 Les parcours sont rangés par thème sous `cours/<thème>/<cours>/`. Commence par `00_plan.md`, puis suis les chapitres numérotés lorsqu’il y en a.
 
 - [Transformer et fiabiliser des données avec dbt](cours/integration/dbt/00_plan.md) couvre les modèles SQL, les tests, la documentation, l’historisation et la CI/CD en 11 étapes.
-- [Snowflake et Airflow · pipeline de commandes](cours/integration/snowflake-airflow/00_plan.md) propose cinq jours de pratique, du chargement des fichiers à l’exploitation des indicateurs.
-- [Gouvernance des données RH dans Snowflake](cours/gouvernance/donnees-rh-snowflake/00_plan.md) propose trois jours de pratique sur le catalogue, les politiques d’accès, la conservation et l’audit.
-- [Chaîne de données · parcours de fin de cycle](cours/projets/chaine-de-donnees-fin-de-cycle/00_plan.md) propose sept séances pour approfondir la modélisation, l’ETL, l’historisation, l’orchestration et l’exploitation, jusqu’à une soutenance blanche.
-
-Les parcours se lisent séparément. Les supports Snowflake et Gouvernance RH contiennent les données fictives et les extraits nécessaires pour préparer leurs TP.
+- [Snowflake et Airflow · pipeline de commandes](cours/integration/snowflake-airflow/00_plan.md) explique le chargement, l’orchestration, la qualité et l’exploitation des indicateurs.
+- [Gouvernance des données RH dans Snowflake](cours/gouvernance/donnees-rh-snowflake/00_plan.md) explique le catalogue, les politiques d’accès, la conservation et les preuves d’audit.
+- [Chaîne de données · parcours de fin de cycle](cours/projets/chaine-de-donnees-fin-de-cycle/00_plan.md) relie la modélisation, l’ETL, l’historisation, l’orchestration et l’exploitation dans un même cas de lecture.
 
 ## Démarrer un cours avec un assistant IA
 
-Choisis un dossier pour le cours. Pour un nouveau cours, tu peux créer un dossier vide. Copie le [prompt de départ](prompt.txt) dans une nouvelle conversation avec un assistant qui a accès au dépôt, comme Codex. Renseigne à la main le chemin relatif du dossier cible, puis précise le sujet, le public et ce que les apprenants doivent savoir faire à la fin.
+Choisis un dossier pour le cours. Pour un nouveau cours, tu peux créer un dossier vide. Copie le [prompt de départ](prompt.txt) dans une nouvelle conversation avec un assistant qui a accès au dépôt, comme Codex. Renseigne à la main le chemin relatif du dossier cible, puis précise le sujet, le public et ce que les apprenants doivent savoir expliquer à la fin.

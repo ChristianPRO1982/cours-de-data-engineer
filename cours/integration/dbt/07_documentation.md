@@ -1,46 +1,17 @@
-# Documenter les modèles et lire le lineage
+# Documentation et traçabilité des modèles
 
-**Objectif.** Documenter le grain d’un modèle et retrouver l’origine de ses données. Tu as réussi si tu peux ouvrir la fiche de `orders_by_status` et remonter jusqu’à la table brute.
+**Objectif.** Lire une fiche de modèle et expliquer l’origine d’un indicateur.
 
-## Documentation et traçabilité
+Une fiche précise ce que représente une ligne, le sens des colonnes et, si nécessaire, les unités et les conventions. Le **lineage** représente les dépendances entre sources et transformations. Il aide à comprendre l’origine d’une donnée et à repérer les usages touchés par une modification.
 
-Une description de modèle indique ce que représente une ligne et à quoi sert le résultat. Une description de colonne précise la signification d’un champ, son unité ou la règle de calcul qui aide à le lire.
+| Champ de la fiche | Extrait commenté |
+| --- | --- |
+| Modèle | `orders_by_status` |
+| Grain | Une ligne par statut normalisé |
+| Métrique | `order_count` compte les lignes du modèle de préparation |
+| Amont direct | `stg_orders` normalise les statuts |
+| Origine | `incoming.orders` représente la table reçue |
 
-Le **lineage** représente les dépendances entre les jeux de données. Le graphe construit à partir de `source()` et de `ref()` permet de répondre à deux questions courantes. D’où vient ce chiffre ? Quels modèles seraient affectés si une colonne amont changeait ?
+Si le résultat contient deux commandes `paid`, la fiche explique ce qui est compté. Le graphe permet ensuite de remonter à la transformation de casse et à la source. Une inspection des jointures et du grain reste utile pour savoir si le nombre de lignes correspond bien au nombre d’entités souhaité. [Documentation dbt](https://docs.getdbt.com/docs/build/documentation)
 
-Dans `models/stg_orders.yml`, ajoute une description au même niveau que `columns:` et conserve les tests existants.
-
-```yaml
-    description: Une ligne par commande, avec un statut normalisé en minuscules.
-```
-
-## Exercice
-
-Documente le grain de `orders_by_status` et la signification de `order_count`. Affiche la documentation, puis identifie le parent direct du modèle et la source qu’il utilise indirectement.
-
-### Corrigé
-
-Crée `models/orders_by_status.yml`.
-
-```yaml
-version: 2
-
-models:
-  - name: orders_by_status
-    description: Une ligne par statut de commande normalisé.
-    columns:
-      - name: order_count
-        description: Nombre de commandes qui ont ce statut.
-```
-
-Reconstruis les modèles pour que leurs relations soient disponibles, puis génère et sers la documentation locale.
-
-```bash
-dbt build --select +orders_by_status
-dbt docs generate
-dbt docs serve --host 127.0.0.1 --port 8080
-```
-
-Dans le navigateur, ouvre `http://127.0.0.1:8080`. La fiche du modèle doit afficher la description de `order_count`. Dans le graphe, remonte de `orders_by_status` à `stg_orders`, puis à `incoming.orders`. Si le port est déjà utilisé, choisis-en un autre et ouvre l’adresse correspondante. Arrête le serveur avec `Ctrl+C` avant de poursuivre dans le terminal. [Commandes de documentation dbt](https://docs.getdbt.com/reference/commands/cmd-docs)
-
-[Précédent](06_tests.md) · [Plan](00_plan.md) · [Suite · Réutiliser du SQL avec une macro](08_macros.md)
+[Précédent](06_tests.md) · [Plan](00_plan.md) · [Suite](08_macros.md)

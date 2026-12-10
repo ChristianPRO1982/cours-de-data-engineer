@@ -1,48 +1,26 @@
 # Choisir une matérialisation
 
-**Objectif.** Choisir comment dbt construit un modèle selon le coût de la requête et la manière dont le résultat est utilisé. Tu as réussi si tu sais passer d’une vue à une table et constater la différence dans la base.
+**Objectif.** Relier la forme d’un modèle à ses usages, au coût de lecture et au coût d’actualisation.
 
-Le SQL d’un modèle décrit le résultat attendu. La **matérialisation** indique comment dbt met ce résultat à disposition.
+La **matérialisation** indique comment dbt met à disposition le résultat décrit par le SQL.
 
-| Matérialisation | Effet | Quand l’envisager |
+| Forme | Où se fait le travail | Usage |
 | --- | --- | --- |
-| `view` | Crée une vue. La base utilise sa requête lorsqu’un consommateur la lit. | Transformation simple et peu coûteuse, à lire sur les données courantes. |
-| `table` | Construit une table avec le résultat complet du calcul. | Résultat consulté souvent et dont le coût de reconstruction est acceptable. |
-| `incremental` | Construit le modèle puis traite un sous-ensemble des données lors des exécutions suivantes, selon le SQL et la stratégie configurés. | Gros volumes, quand on sait identifier correctement les lignes nouvelles ou modifiées. |
-| `ephemeral` | Intègre le SQL du modèle dans les requêtes des modèles qui le référencent. | Étape intermédiaire légère utilisée uniquement dans dbt. |
+| `view` | La base exécute la requête lors de la lecture | Transformation simple et besoin de lire les données à jour |
+| `table` | Le calcul complet produit une table | Résultat lu souvent et coût de reconstruction acceptable |
+| `incremental` | Après la première construction, le modèle traite un sous-ensemble selon sa logique et sa stratégie | Gros volumes et changements identifiables |
+| `ephemeral` | Le SQL est intégré à celui des modèles qui le référencent | Étape intermédiaire légère utilisée dans dbt |
 
-Une vue matérialisée est une autre possibilité qui dépend de la plateforme. Pour choisir une stratégie incrémentale, vérifie aussi le traitement des modifications tardives et des relances. Une reconstruction complète peut être nécessaire si la logique change pour des lignes déjà traitées.
+Une vue matérialisée dépend de la plateforme. Pour un modèle incrémental, les arrivées tardives, les corrections et les suppressions demandent des règles explicites. Une évolution du SQL peut aussi nécessiter de reconstruire les données déjà publiées.
 
-## Choisir la portée de la configuration
+## Exemple · deux réglages pour un même modèle
 
-Pour un même modèle, le bloc Jinja `config()` dans le SQL prime sur la propriété `config:` du modèle en YAML, puis sur la configuration héritée de `dbt_project.yml`. Utilise le fichier de projet pour un réglage partagé et un réglage local pour une exception. Les clés placées sous `models:` suivent le nom du projet puis les éventuels sous-dossiers. [Priorité des configurations dbt](https://docs.getdbt.com/reference/define-configs)
-
-Par exemple, la configuration suivante fixe la matérialisation par défaut pour les modèles de l’atelier. L’ajout de `config(materialized='table')` dans le SQL de l’exercice doit produire une table.
-
-```yaml
-models:
-  formation_dbt:
-    +materialized: view
-```
-
-## Exercice
-
-Le modèle `stg_orders` est une vue par défaut. Transforme-le en table sans changer son `select`. Vérifie que le type de relation change et que le contenu reste identique sur les trois données de départ.
-
-### Corrigé
-
-Ajoute cette ligne en tête de `models/stg_orders.sql`.
+Le projet fixe une vue par défaut. Le modèle `stg_orders` porte un réglage plus spécifique.
 
 ```sql
 {{ config(materialized='table') }}
 ```
 
-```bash
-dbt run --select stg_orders
-dbt show --inline "select table_type from information_schema.tables where table_schema = 'main' and table_name = 'stg_orders'"
-dbt show --inline 'select order_id, status, amount from main.stg_orders order by order_id'
-```
+Dans cet exemple, le catalogue indique une table. L’échantillon contient toujours les trois mêmes commandes. Pour un modèle SQL, `config()` l’emporte sur le réglage YAML du modèle et sur celui du projet. [Priorité des configurations dbt](https://docs.getdbt.com/reference/define-configs)
 
-Le type attendu dans DuckDB est `BASE TABLE`. Pour retrouver la vue de départ, retire la ligne de configuration et relance `dbt run --select stg_orders`. Le catalogue indique alors `VIEW`.
-
-[Précédent](03_premier-modele.md) · [Plan](00_plan.md) · [Suite · Déclarer les dépendances](05_dependances.md)
+[Précédent](03_premier-modele.md) · [Plan](00_plan.md) · [Suite](05_dependances.md)

@@ -1,34 +1,15 @@
-# 10 · Auditer le chargement et l’exploitation
+# 10 · Lire les preuves d’exploitation
 
-**Objectif.** Relier un run Airflow aux preuves de chargement, d’accès et de consommation Snowflake.
+**Objectif.** Distinguer une trace d’exécution, une preuve de chargement, un contrôle d’accès et une mesure de calcul.
 
-## Rapprocher les preuves
+| Source de preuve | Relevé fictif | Ce que le relevé permet d’affirmer |
+| --- | --- | --- |
+| Journal Airflow | Exécution `fevrier_rejeu`, mois associé février 2025, tâches réussies | Le traitement a sélectionné le mois attendu |
+| Historique de copie et compteurs RAW | Deux lignes lors du premier chargement, zéro ajout au rejeu | Deux lignes de février restent présentes après le rejeu |
+| Résultat publié | Trois commandes, total de 70 € | Le mart expose les commandes retenues pour les deux mois |
+| Contrôle d’accès | Lecture du mart autorisée pour le rôle d’analyse, lecture d’un schéma privé refusée | Le rôle respecte le périmètre testé |
+| Consommation du warehouse | Une mesure horaire agrégée | La valeur décrit l’activité d’un warehouse pendant une fenêtre |
 
-Relève l’identifiant du run, sa fenêtre UTC, le fichier, le statut de copie et les compteurs. Interroge l’historique sous le rôle propriétaire de la table et un rôle doté du privilège global `MONITOR USAGE` ou `ACCOUNTADMIN` pour mesurer la consommation.
-
-```sql
-SELECT file_name, last_load_time, row_count, row_parsed, status
-FROM TABLE(ORDERS_LAB.INFORMATION_SCHEMA.COPY_HISTORY(
-  TABLE_NAME => 'ORDERS_LAB.RAW.ORDERS',
-  START_TIME => DATEADD('day', -1, CURRENT_TIMESTAMP())
-))
-ORDER BY last_load_time DESC;
-
-SELECT start_time, end_time, credits_used_compute, credits_used_cloud_services
-FROM TABLE(ORDERS_LAB.INFORMATION_SCHEMA.WAREHOUSE_METERING_HISTORY(
-  DATE_RANGE_START => DATEADD('day', -1, CURRENT_TIMESTAMP()),
-  DATE_RANGE_END => CURRENT_TIMESTAMP(),
-  WAREHOUSE_NAME => 'ORDERS_LAB_WH'
-))
-ORDER BY start_time DESC;
-```
-
-Élargis la fenêtre selon la date réelle du chargement et les limites de l’historique. Une copie ignorée lors d’un rejeu se vérifie avec le journal client et les compteurs RAW. Une consommation horaire peut inclure plusieurs requêtes et arriver avec un délai. Indique la fenêtre et le warehouse dans ta preuve. [Historique de copie](https://docs.snowflake.com/en/sql-reference/functions/copy_history) · [Mesure de la consommation](https://docs.snowflake.com/en/sql-reference/functions/warehouse_metering_history)
-
-## Exercice · restituer un chargement vérifiable
-
-Avec l’identité de service, vérifie que la lecture de `ORDERS_LAB.MARTS.FCT_ORDERS` réussit et que la lecture de `ORDERS_LAB.PRIVATE.ACCESS_PROBE` échoue. Dans Snowsight, utilise le rôle d’installation pour exécuter une agrégation sur la table de faits, puis ouvre son profil. Identifie la lecture et, si la requête est calculée, les étapes de filtrage et d’agrégation.
-
-**Corrigé.** Présente le dernier chargement effectif et un rejeu, les trois lignes publiées et le total de 70 €, puis les deux essais d’accès. Associe la mesure de calcul à sa fenêtre horaire. Si le profil correspond à un résultat réutilisé, relève cette information et recommence dans la session de TP après `ALTER SESSION SET USE_CACHED_RESULT = FALSE;`.
+Le nom du fichier, la période et les compteurs relient les traces de l’orchestrateur à l’historique de chargement. Un résultat ignoré au rejeu se lit avec le statut de copie et le volume conservé. Une mesure horaire peut inclure plusieurs requêtes. Un profil de requête éclaire une exécution particulière, par exemple la part de lecture et d’agrégation, ou indique la réutilisation d’un résultat. [Historique de copie](https://docs.snowflake.com/en/sql-reference/functions/copy_history) · [Mesure du calcul](https://docs.snowflake.com/en/sql-reference/functions/warehouse_metering_history)
 
 [Précédent](09_analyse-metier-sql.md) · [Plan](00_plan.md)

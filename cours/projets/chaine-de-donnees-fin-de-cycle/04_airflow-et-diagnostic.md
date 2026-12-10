@@ -1,6 +1,6 @@
 # 04 · Airflow et diagnostic
 
-**Objectif.** Comprendre l’ordre des tâches, identifier la cause d’un échec et reprendre un lot.
+**Objectif.** Expliquer l’ordre des tâches et identifier les preuves d’un échec et d’une reprise.
 
 ## Les notions
 
@@ -32,25 +32,25 @@ Après le lot 2, l’équipe dépose une copie destinée à vérifier la reprise
 | Canal d’alerte de test | Message contenant `pipeline_ventes`, `charger_oltp` et `test_reprise_1`. |
 | Dépôt | `.ready` présent, `.done` absent. |
 
-À partir de ces traces, identifie la première étape en échec et propose les actions de reprise. Après avoir déposé les fichiers manquants de la copie, l’équipe rejoue les mêmes données que celles du lot 2.
+Quelle trace permet d’identifier la première étape en échec ? Quels indices indiqueraient que le second passage a réussi ?
 
 <details>
 <summary>Corrigé</summary>
 
-`charger_oltp` échoue parce qu’un fichier obligatoire manque. L’étape de copie est bloquée par dépendance. Complète le dépôt, vérifie que le lot est prêt, puis déclenche une nouvelle exécution. La reprise réussie se constate dans l’état `success` et le marqueur `.done`. Les ventes `V101` et `V102` restent les deux seules ventes chargées.
+`charger_oltp` échoue parce qu’un fichier obligatoire manque. L’étape de copie est bloquée par dépendance. Dans le scénario, le fichier manquant est rétabli avant le rejeu. Le second relevé montre l’état `success` et le marqueur `.done`. Les ventes `V101` et `V102` restent les deux seules ventes chargées. Ces traces distinguent la réussite de la seconde tentative de l’échec initial.
 
 </details>
 
 ## Questions d’oral
 
 1. Pourquoi vérifier l’état de l’exécution et le marqueur ?
-2. Que faire si l’OLTP a réussi et qu’une tâche OLAP a échoué ensuite ?
+2. Que faut-il savoir sur l’état des deux bases si l’OLTP a réussi et qu’une tâche OLAP a échoué ensuite ?
 
 <details>
 <summary>Réponses</summary>
 
 1. L’état retrace le déroulement des tâches. Le marqueur indique ce que la chaîne a publié comme état du lot dans le dépôt.
-2. Vérifier jusqu’où les écritures ont abouti, corriger la cause et rejouer le lot. Ici, l’identifiant unique des ventes et l’absence de nouvelle version sans changement métier permettent de reprendre sans créer de doublons.
+2. Il faut savoir quelles écritures ont été validées avant l’échec. Ici, l’identifiant unique des ventes et l’absence de nouvelle version sans changement métier expliquent pourquoi la reprise ne crée pas de doublons.
 
 </details>
 

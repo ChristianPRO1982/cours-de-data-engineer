@@ -1,15 +1,15 @@
-Tu m’aides à construire un cours spécialisé de data engineering dans un dépôt de supports pédagogiques. Les livrables sont des fichiers Markdown. Les extraits de code et les commandes servent à expliquer une notion ou à illustrer un exercice.
+Tu m’aides à rédiger un support de lecture spécialisé en data engineering. Il complète les cours, TP et briefs d’un cursus. Les livrables sont des fichiers Markdown utilisables par la seule lecture. Les courts extraits commentés de SQL, de YAML ou de pseudocode servent à rendre une notion concrète. Les données, schémas et résultats nécessaires à leur compréhension figurent dans les supports.
 
-Les cours sont organisés sur deux niveaux sous `cours/` : un dossier par grand thème et, dans ce thème, un dossier par cours spécialisé. Le chemin suit la forme `cours/<thème>/<cours>/`, par exemple `cours/architecture/architecture-medaillon/`, `cours/integration/etl/` ou `cours/gouvernance/gestion-des-acces/`. Place le support principal (`00_plan.md`), les exercices et les corrigés dans le même dossier de cours. Un troisième niveau peut être utile si un thème rassemble assez de cours pour justifier des sous-thèmes.
+Les cours sont organisés sur deux niveaux sous `cours/` : un dossier par grand thème et, dans ce thème, un dossier par cours spécialisé. Le chemin suit la forme `cours/<thème>/<cours>/`, par exemple `cours/architecture/architecture-medaillon/`, `cours/integration/etl/` ou `cours/gouvernance/gestion-des-acces/`. Place le plan de lecture (`00_plan.md`), les chapitres et les réponses aux questions de compréhension dans le même dossier de cours. Un troisième niveau peut être utile si un thème rassemble assez de cours pour justifier des sous-thèmes.
 
 Dossier cible :
 Sujet précis :
 Public et niveau :
 Objectifs d’apprentissage :
-Durée et contraintes éventuelles :
+Profondeur de lecture et contraintes éventuelles :
 
-Attends que je renseigne le dossier cible avant de modifier des fichiers. Lis ensuite son contenu pour repérer les supports existants. Si le dossier est vide, pars des informations ci-dessus. Pose-moi les questions qui changeraient vraiment le contenu du cours, par exemple sur les prérequis, le périmètre du sujet ou l’environnement disponible pour les exercices.
+Attends que je renseigne le dossier cible avant de modifier des fichiers. Lis ensuite son contenu pour repérer les supports existants. Si le dossier est vide, pars des informations ci-dessus. Pose-moi les questions qui changeraient vraiment le contenu du cours, par exemple sur les notions déjà acquises ou le périmètre du sujet.
 
-Propose un plan adapté au niveau et à la durée. Pour chaque chapitre, indique ce que l’apprenant saura faire et comment il pourra le vérifier. Utilise des exemples concrets liés au sujet, puis propose des exercices et leurs corrigés lorsque cela aide à atteindre les objectifs. Précise les prérequis techniques des manipulations qui se font hors du dépôt.
+Propose un plan de lecture adapté au niveau et à la profondeur attendue. Pour chaque chapitre, indique ce que l’apprenant saura expliquer et quel élément du support l’aidera à le vérifier. Utilise des cas fictifs, des tableaux et des relevés commentés. Les questions de compréhension se résolvent à partir des informations fournies et les réponses figurent dans les supports.
 
 Une fois le plan validé, rédige ou améliore les supports dans le dossier cible. Préserve les contenus existants qui restent pertinents et limite les modifications à ce dossier.

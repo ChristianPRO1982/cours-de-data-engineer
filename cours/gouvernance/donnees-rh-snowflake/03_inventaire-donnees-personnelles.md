@@ -1,33 +1,27 @@
-# 03 · Inventorier les données personnelles
+# 03 · Inventaire des données personnelles et de leurs copies
 
-**Objectif.** Identifier les données qui se rapportent à une personne et retrouver leurs copies jusqu’aux sorties du pipeline.
+**Objectif.** Repérer les informations relatives à une personne et suivre leurs copies jusqu’aux sorties du flux.
 
-## Préparer les données fictives
+## Données fictives de départ
 
-Copiez ces deux blocs dans des fichiers UTF-8 dans le dossier de pratique. Le premier grain est une ligne par salarié et le second une ligne par service effectué. Le domaine `example.invalid` est réservé aux exemples.
+Le premier tableau a pour grain un salarié. Le second a pour grain un service effectué.
 
-`employees.csv`
+| Salarié | Site | Nom affiché | Courriel | Date de départ |
+| --- | --- | --- | --- | --- |
+| E01 | NORTH | Salarié 01 | e01@example.invalid | — |
+| E02 | SOUTH | Salarié 02 | e02@example.invalid | 15 janvier 2020 |
+| E03 | NORTH | Salarié 03 | e03@example.invalid | 14 janvier 2020 |
 
-```csv
-employee_id,site_code,display_name,email,end_date
-E01,NORTH,Salarié 01,e01@example.invalid,
-E02,SOUTH,Salarié 02,e02@example.invalid,2020-01-15
-E03,NORTH,Salarié 03,e03@example.invalid,2020-01-14
-```
+| Service | Salarié | Date | Heures |
+| --- | --- | --- | ---: |
+| S01 | E01 | 3 janvier 2025 | 8 |
+| S02 | E02 | 10 janvier 2020 | 7 |
+| S03 | E03 | 10 janvier 2020 | 6 |
 
-`shifts.csv`
+## Lire la carte des données
 
-```csv
-shift_id,employee_id,shift_date,hours_worked
-S01,E01,2025-01-03,8
-S02,E02,2020-01-10,7
-S03,E03,2020-01-10,6
-```
+Le nom et le courriel sont des attributs directement identifiants. `employee_id`, l’identifiant du salarié, rattache les services et l’agrégat mensuel à la fiche salarié. Cet identifiant reste donc pertinent pour l’inventaire même lorsque le courriel est masqué. Le site sert au filtrage des accès et la date de départ au calcul de conservation. [Définitions du RGPD, article 4](https://eur-lex.europa.eu/eli/reg/2016/679/oj)
 
-## Exercice · suivre l’identité et les copies
+L’inventaire relie chaque champ à sa finalité, à ses lecteurs et à ses copies. Dans cet exemple, les fichiers de départ transitent par un stage, alimentent RAW, puis sont représentés dans les vues STAGING et les tables MARTS. Les exports et sauvegardes peuvent prolonger le trajet. L’agrégation des heures par salarié et par mois conserve un lien avec une personne.
 
-Pour chaque champ, relevez le sens, le type, la finalité, le caractère personnel, le rôle autorisé et la destination. Ajoutez le chemin temporaire du fichier sur le poste, le stage, les tables RAW, les vues STAGING et les tables MARTS. Repérez aussi les colonnes utilisées pour joindre, filtrer ou purger.
-
-**Corrigé.** Le nom et le courriel sont des attributs directement identifiants. `employee_id` permet de rapprocher les services et la dimension avec la fiche salarié. Son affichage mérite un contrôle même lorsque le courriel est masqué. `hours_worked` décrit une personne dans le fichier de services et dans un total mensuel par salarié. `site_code` sert au filtrage par site. `end_date` déclenche le calcul de conservation. Les noms de fichiers du jeu sont techniques. Si un nom de fichier ou un export contient une identité, ajoutez-le à l’inventaire. [Définitions du RGPD, article 4](https://eur-lex.europa.eu/eli/reg/2016/679/oj)
-
-[Précédent](02_veille-reglementaire.md) · [Plan](00_plan.md) · [Suite · Chargement](04_chargement-et-transformations.md)
+[Précédent](02_veille-reglementaire.md) · [Plan](00_plan.md) · [Suite](04_chargement-et-transformations.md)
