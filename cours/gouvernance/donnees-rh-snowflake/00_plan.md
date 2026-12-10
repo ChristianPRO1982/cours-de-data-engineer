@@ -18,3 +18,5 @@ Ce parcours explique comment un entrepôt de données RH limite l’exposition d
 [Première étape · Architecture et responsabilités](01_preparer-environnement.md)
 
 [Catalogue des cours](../../../README.md#choisir-un-cours)
+
+[Faire le quiz](../../../quiz/gouvernance/donnees-rh-snowflake/00_plan_quiz_01.md)

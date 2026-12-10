@@ -14,3 +14,5 @@ Dans Snowflake, les schémas regroupent les objets. Le warehouse fournit la capa
 Une **identité** désigne un utilisateur ou un service. Un **rôle** regroupe les privilèges nécessaires à une responsabilité. Le rôle d’ingestion peut écrire dans RAW, tandis qu’un rôle métier peut lire un objet publié. Le fait de partager un warehouse ne donne aucun droit de lecture sur ces objets. Cette séparation rend les droits effectifs plus faciles à expliquer et à contrôler. [Contrôle d’accès Snowflake](https://docs.snowflake.com/en/user-guide/security-access-control-overview)
 
 [Plan](00_plan.md) · [Suite](02_veille-reglementaire.md)
+
+[Faire le quiz](../../../quiz/gouvernance/donnees-rh-snowflake/01_preparer-environnement_quiz_01.md)

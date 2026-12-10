@@ -23,3 +23,5 @@ La suppression couvre la fiche E03, le service S03 et leurs copies publiées. Un
 Pour les objets concernés, Snowflake distingue Time Travel et Fail-safe. La disparition d’une ligne dans l’état courant ne clôt pas à elle seule le suivi des autres copies. Un nouvel import intégral des fichiers d’origine peut aussi réintroduire des salariés expirés. L’inventaire et l’application de la règle aux données susceptibles d’être republiées répondent à ce risque. [Time Travel](https://docs.snowflake.com/en/user-guide/data-time-travel) · [Fail-safe](https://docs.snowflake.com/en/user-guide/data-failsafe)
 
 [Précédent](06_roles-politiques-et-tests.md) · [Plan](00_plan.md) · [Suite](08_qualite-et-taches.md)
+
+[Faire le quiz](../../../quiz/gouvernance/donnees-rh-snowflake/07_conservation-et-purge_quiz_01.md)

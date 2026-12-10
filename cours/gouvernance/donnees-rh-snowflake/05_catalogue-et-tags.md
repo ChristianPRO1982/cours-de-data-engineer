@@ -14,3 +14,5 @@ Un **catalogue** rend les données repérables. Il peut préciser le grain, les 
 **Question de lecture.** Le tag CONTACT suffit-il à prouver que le courriel est masqué ? **Réponse.** Le tag décrit la catégorie. Une politique peut s’appuyer sur cette catégorie, et un contrôle d’accès permet d’observer le résultat pour un rôle donné. Le catalogue informe sur la structure sans exposer les valeurs des salariés.
 
 [Précédent](04_chargement-et-transformations.md) · [Plan](00_plan.md) · [Suite](06_roles-politiques-et-tests.md)
+
+[Faire le quiz](../../../quiz/gouvernance/donnees-rh-snowflake/05_catalogue-et-tags_quiz_01.md)

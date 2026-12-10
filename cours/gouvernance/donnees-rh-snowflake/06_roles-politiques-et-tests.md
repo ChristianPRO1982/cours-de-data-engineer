@@ -19,3 +19,5 @@ La ligne E02 est absente pour le responsable de site car elle appartient à SOUT
 Une actualisation des lignes dans une table existante garde ses politiques attachées. Une reconstruction qui remplace l’objet demande de vérifier les politiques et les privilèges du nouvel objet. La même matrice peut servir à comparer les résultats avant et après.
 
 [Précédent](05_catalogue-et-tags.md) · [Plan](00_plan.md) · [Suite](07_conservation-et-purge.md)
+
+[Faire le quiz](../../../quiz/gouvernance/donnees-rh-snowflake/06_roles-politiques-et-tests_quiz_01.md)

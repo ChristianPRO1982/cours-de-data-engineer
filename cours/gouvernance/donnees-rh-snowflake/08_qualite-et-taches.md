@@ -13,3 +13,5 @@ Un contrôle de qualité vérifie par exemple l’unicité des clés, la présen
 Le journal de qualité et l’historique des tâches apportent des preuves complémentaires. Le compteur explique la règle violée, tandis que l’état des tâches indique où le traitement s’est arrêté. Dans ce scénario, le contrôle et la publication portent sur le même état des données candidates.
 
 [Précédent](07_conservation-et-purge.md) · [Plan](00_plan.md) · [Suite](09_audit-et-registre.md)
+
+[Faire le quiz](../../../quiz/gouvernance/donnees-rh-snowflake/08_qualite-et-taches_quiz_01.md)

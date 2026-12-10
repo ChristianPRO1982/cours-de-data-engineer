@@ -13,3 +13,5 @@
 **Question de révision.** Un relevé prouve que E03 a disparu de la dimension. Quelle preuve manque pour conclure sur l’ensemble des copies ? **Réponse.** Il faut un inventaire des autres emplacements, avec leur état et leur cycle de conservation. L’ancienne version peut encore exister dans un état historique récupérable, un export ou une archive.
 
 [Précédent](09_audit-et-registre.md) · [Plan](00_plan.md)
+
+[Faire le quiz](../../../quiz/gouvernance/donnees-rh-snowflake/10_restitution-et-revision_quiz_01.md)

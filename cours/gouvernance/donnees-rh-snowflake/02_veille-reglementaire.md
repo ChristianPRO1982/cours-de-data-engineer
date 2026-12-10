@@ -18,3 +18,5 @@ Une fiche de veille rattache la décision au fait pertinent et à sa source. Ell
 Le cas de lecture fixe cinq ans après le départ pour illustrer un calcul de conservation. Dans un traitement réel, la durée dépend des données, de la finalité, du point de départ et des obligations applicables. Une exception, comme un contentieux, peut aussi changer la décision. Le contrôle technique démontre que le calcul applique la règle retenue. La fiche de veille explique pourquoi cette règle s’applique au traitement étudié. [RGPD, articles 5, 17, 30 et 32](https://eur-lex.europa.eu/eli/reg/2016/679/oj)
 
 [Précédent](01_preparer-environnement.md) · [Plan](00_plan.md) · [Suite](03_inventaire-donnees-personnelles.md)
+
+[Faire le quiz](../../../quiz/gouvernance/donnees-rh-snowflake/02_veille-reglementaire_quiz_01.md)

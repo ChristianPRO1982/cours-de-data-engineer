@@ -23,3 +23,5 @@ flowchart LR
 La clé salarié relie les deux entrées. Le résultat mensuel compte les services et additionne leurs heures. Un salarié sans service reste dans la dimension, tandis que cet agrégat ne contient aucune ligne pour lui. Dans ce cas, le rejeu du même fichier laisse les compteurs inchangés. Un export renouvelé demande une règle distincte pour éviter les doublons ou la réapparition de données expirées.
 
 [Précédent](03_inventaire-donnees-personnelles.md) · [Plan](00_plan.md) · [Suite](05_catalogue-et-tags.md)
+
+[Faire le quiz](../../../quiz/gouvernance/donnees-rh-snowflake/04_chargement-et-transformations_quiz_01.md)
