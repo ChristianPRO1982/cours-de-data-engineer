@@ -13,16 +13,18 @@
 ## 03 · Thésaurus
 
 1. « code » correspond au `skos:altLabel` de `C-CODE`. Le moteur retrouve `DOC-CODE` parce que cette fiche est indexée avec ce concept. Si l’expansion est activée, le moteur suit `skos:related` de `C-CODE` à `C-PRATIQUE`, puis propose `DOC-PRATIQUE`, indexée avec `C-PRATIQUE`.
-2. Le lien de `C-CODE` vers `C-EX-CONDUITE` est `skos:broader`. L’association entre `C-CODE` et `C-PRATIQUE`, suivie d’une association entre `C-PRATIQUE` et `C-TITRE`, ne suffit pas pour déduire une association entre `C-CODE` et `C-TITRE`. La symétrie permet de lire chaque association dans les deux sens. La transitivité serait nécessaire pour déduire ce troisième lien. [Revoir le thésaurus](03_thesaurus.md)
+2. Le lien de `C-CODE` vers `C-EX-CONDUITE` est `skos:broader`. Le moteur atteint `C-TITRE` après deux sauts RT, via `C-PRATIQUE`. Ce parcours utilise les deux liens éditoriaux existants. Pour conclure à un lien RT direct à partir de ces deux liens, il faudrait une relation transitive. [Revoir le thésaurus](03_thesaurus.md)
 
 ## 04 · Ontologie
 
 1. L’extrait déclare `Code` de type `EpreuveTheorique` et `EpreuveTheorique` comme sous-classe de `EpreuveReference`. Ces deux énoncés suffisent pour déduire le type `EpreuveReference` de `Code`. La propriété de prérequis n’intervient pas dans cette déduction.
-2. B présente un justificatif de réussite daté après le passage pratique. Dans ce contrôle fictif, ses pièces conduisent au verdict « non conforme ». Pour C, le dossier ne fournit aucune date de réussite à comparer, d’où « indéterminé ». À dates égales, la condition de stricte antériorité échoue et le contrôle donne « non conforme ». [Revoir l’ontologie](04_ontologie.md)
+2. B présente un justificatif de réussite daté après le passage pratique. Dans ce contrôle fictif, ses pièces conduisent au verdict « non conforme ». La possibilité d’une réussite antérieure reste ouverte en dehors du relevé. Pour C, le dossier ne fournit aucune date de réussite à comparer, d’où « indéterminé ». À dates égales, la condition de stricte antériorité échoue et le contrôle donne « non conforme ».
+3. Vérifier que les sources parlent du même passage et que les deux dates désignent le même événement. Le 6 mars pourrait désigner le chargement du résultat. Dans le scénario, une pièce de l’émetteur habilité peut attester le résultat après vérification de son origine et de son contenu. [Revoir l’ontologie](04_ontologie.md)
 
 ## 05 · Graphe de connaissances
 
 1. La requête sélectionne les réussites au code accompagnées d’une pièce, puis renvoie leurs dates. Le passage `CODE-B` satisfait ces critères. Le triplet `ex:CODE-B ex:justifiePar ex:PIECE-CODE-B` mène au justificatif. La date de la pratique de B, nécessaire au verdict, figure ailleurs dans le graphe sur `PR-B`.
-2. `PR-C` documente un passage pratique de C le 20 mars 2026 avec la pièce `PIECE-PR-C`. L’absence de C dans le résultat indique qu’aucune réussite documentée au code ne correspond à la requête dans ce jeu de données. Le résultat du code de C reste inconnu. Avec une seconde pièce distincte reliée à `CODE-A` par `ex:justifiePar`, la requête renverrait deux lignes pour A, avec deux valeurs différentes dans la colonne `piece`. [Revoir le graphe de connaissances](05_graphe-de-connaissances.md)
+2. `PR-C` documente un passage pratique de C le 20 mars 2026 avec la pièce `PIECE-PR-C`. L’absence de C dans le résultat indique qu’aucune réussite documentée au code ne correspond à la requête dans ce jeu de données. Le résultat du code de C reste inconnu. Avec une seconde pièce distincte reliée à `CODE-A` par `ex:justifiePar`, la requête renverrait deux lignes pour A, avec deux valeurs différentes dans la colonne `piece`.
+3. Le 5 mars est la date du passage `CODE-A`. Le 6 est sa date d’enregistrement dans l’export. En suivant `prov:wasGeneratedBy` jusqu’à l’activité puis `prov:used` jusqu’aux entrées, on retrouve le type déclaré `TypeCode-v1` et l’axiome `AxiomeTypes-v1`. Il faut réévaluer la conclusion avec les versions applicables de ces prémisses. [Revoir le graphe de connaissances](05_graphe-de-connaissances.md)
 
 [Plan de lecture](00_plan.md)

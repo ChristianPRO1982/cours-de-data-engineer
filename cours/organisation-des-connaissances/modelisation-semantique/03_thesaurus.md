@@ -13,6 +13,8 @@ Un thésaurus documentaire est un vocabulaire contrôlé qui combine les libell�
 
 Une variante de libellé est attachée à un concept. Une association relie deux concepts distincts. L’association entre les épreuves se lit dans les deux sens et n’exprime aucun ordre de passage. Elle n’est pas déclarée transitive. Si l’épreuve pratique est aussi associée au titre de conduite, il faut une justification documentaire distincte pour ajouter une association entre le code et le titre. Pour le parcours hiérarchique sur plusieurs niveaux, SKOS fournit `skos:broaderTransitive` en complément de `skos:broader`. [Référence SKOS, sections sur les libellés et les relations sémantiques](https://www.w3.org/TR/skos-reference/)
 
+Un parent commun explique la proximité dans le classement. Pour ajouter une relation RT, l’équipe documente un usage précis. Ici, depuis une fiche de préparation au code, proposer la fiche de préparation à l’épreuve pratique aide à découvrir l’autre partie du parcours fictif. Le moteur peut ainsi justifier sa suggestion par un lien éditorial explicite.
+
 ## Lire un extrait SKOS
 
 Turtle est une syntaxe textuelle pour lire et écrire des données RDF. Un préfixe comme `ex:` abrège un identifiant. Dans l’extrait, `a` indique le type de la ressource, `; ` poursuit la description du même sujet et `@fr` indique un libellé en français. `skos:ConceptScheme` représente ici le référentiel dans lequel les concepts sont publiés.
@@ -60,6 +62,8 @@ Le moteur fictif compare exactement « code » aux libellés de concepts et retr
 
 Le thésaurus donne au moteur les liens utilisables. Le choix de les suivre, la distance parcourue et l’affichage comme suggestion relèvent de la politique de recherche.
 
+Supposons que l’équipe publie aussi l’association `C-PRATIQUE ↔ C-TITRE` pour orienter le lecteur vers des documents sur le titre. À partir de `C-CODE`, une profondeur de **un saut RT** rend `C-PRATIQUE` accessible. À **deux sauts RT**, le chemin passe par `C-PRATIQUE` et atteint aussi `C-TITRE`. Cette exploration suit deux liens publiés. Le thésaurus contient toujours les deux associations d’origine et aucun lien RT direct entre le code et le titre. Le moteur mémorise les concepts déjà visités pour éviter les allers-retours sur les liens symétriques.
+
 ## Infographie
 
 ![Fiche 3 sur le thésaurus](KOS%20-%20fiche%203.png)
@@ -67,6 +71,6 @@ Le thésaurus donne au moteur les liens utilisables. Le choix de les suivre, la 
 ## Questions de compréhension
 
 1. Par quel chemin la recherche « code » retrouve-t-elle `DOC-CODE`, puis propose-t-elle `DOC-PRATIQUE` ?
-2. Quel lien SKOS décrit `C-EX-CONDUITE` depuis `C-CODE` ? Si `C-PRATIQUE` est associé à `C-TITRE`, peut-on en déduire une association entre `C-CODE` et `C-TITRE` ?
+2. Quel lien SKOS décrit `C-EX-CONDUITE` depuis `C-CODE` ? Si `C-PRATIQUE` est associé à `C-TITRE`, à quelle profondeur RT peut-on atteindre `C-TITRE` depuis `C-CODE` ? Ce chemin implique-t-il une association directe ?
 
 [Plan de lecture](00_plan.md) · [Chapitre suivant](04_ontologie.md) · [Corrigé](06_corriges.md#03--thésaurus)

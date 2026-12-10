@@ -39,6 +39,8 @@ L’équipe envisage un accès direct à **Examens liés à la conduite** depuis
 
 Le concept `C-EX-CONDUITE` possède alors deux parents. On peut atteindre `C-CODE` par **Examens → Examens liés à la conduite → Épreuve du code** et par **Démarches de conduite → Examens liés à la conduite → Épreuve du code**. Il s’agit d’une **polyhiérarchie**. Les deux chemins partagent les mêmes identifiants de concepts et les mêmes documents indexés. Le thésaurus du chapitre suivant reprend le classement initial pour garder l’exemple court.
 
+La deuxième branche exprime un choix de navigation documentaire. Depuis « Démarches de conduite », le catalogue oriente le lecteur vers les documents utiles sur les examens. Une relation de sous-classe porterait sur les entités du domaine et signifierait que chaque examen lié à la conduite est une démarche. C’est une affirmation distincte du choix de ranger les fiches à cet endroit.
+
 En data engineering, une table de concepts et une table de liens acceptent naturellement plusieurs parents. Pour cette navigation, on contrôle que parent et enfant existent, que chaque paire est unique et que les liens restent sans cycle. Ajouter `C-CODE` comme parent de `C-EXAMENS` créerait par exemple le cycle `C-EXAMENS → C-EX-CONDUITE → C-CODE → C-EXAMENS`.
 
 ## Infographie

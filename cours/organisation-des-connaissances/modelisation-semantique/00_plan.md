@@ -14,13 +14,13 @@ En suivant le même exemple, tu sauras choisir une représentation selon la ques
 
 | Chapitre | Ce que tu sauras expliquer | Ce que tu pourras vérifier dans le support |
 | --- | --- | --- |
-| [01 · Glossaire et vocabulaire contrôlé](01_glossaire.md) | La différence entre terme, concept et définition, et le rôle d’un identifiant stable | Deux sens de « permis » dans la table des concepts et un renommage qui conserve l’identifiant |
-| [02 · Taxonomie](02_taxonomie.md) | Comment naviguer du général au spécifique et ce qu’implique une polyhiérarchie | Le chemin vers le code à partir d’une table parent-enfant et deux chemins vers un même concept |
-| [03 · Thésaurus](03_thesaurus.md) | Comment distinguer une variante de libellé, un lien hiérarchique et une association | Les relations d’un extrait SKOS et les résultats d’une recherche avant et après expansion |
-| [04 · Ontologie](04_ontologie.md) | Comment distinguer classe, individu, propriété et axiome, puis lire une inférence et un contrôle de dates | Le type déduit pour l’épreuve du code et les trois verdicts du contrôle fictif |
-| [05 · Graphe de connaissances](05_graphe-de-connaissances.md) | Comment lire des triplets et retrouver les résultats d’examen et leurs sources | Les deux lignes renvoyées par la requête et les pièces qui justifient chaque ligne |
+| [01 · Glossaire et vocabulaire contrôlé](01_glossaire.md) | La différence entre terme, concept et définition, et le rôle d’un identifiant stable | Deux sens de « permis » et deux définitions d’un même concept |
+| [02 · Taxonomie](02_taxonomie.md) | Comment naviguer dans une hiérarchie documentaire et ce qu’implique une polyhiérarchie | Deux chemins vers le même concept de l’épreuve du code |
+| [03 · Thésaurus](03_thesaurus.md) | Comment distinguer les relations d’un thésaurus et limiter la profondeur de recherche | Les relations SKOS et les concepts accessibles à un ou deux sauts |
+| [04 · Ontologie](04_ontologie.md) | Comment distinguer une assertion, une preuve, une inférence et une décision métier | Un type déduit, trois verdicts sur pièces et des exemples de conflits documentaires |
+| [05 · Graphe de connaissances](05_graphe-de-connaissances.md) | Comment interroger les passages, retrouver leurs sources et retracer une inférence | Les résultats SPARQL, un relevé de dates et les prémisses reliées à une inférence avec PROV-O |
 
-Deux questions terminent chaque chapitre. Après ta lecture, tu peux confronter tes réponses aux [corrigés commentés](06_corriges.md).
+Chaque chapitre se termine par des questions. Après ta lecture, tu peux confronter tes réponses aux [corrigés commentés](06_corriges.md).
 
 ## Repères pour la synthèse
 

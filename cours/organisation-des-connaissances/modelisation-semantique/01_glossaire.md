@@ -14,6 +14,17 @@ Le mot « permis » apparaît dans deux emplois. Pour indexer « fiche de prépa
 
 Une **note de portée** précise quand employer un concept. Pour `C-CODE`, la note peut indiquer « Utiliser pour les documents directement consacrés à l’épreuve théorique du scénario. » La définition explique ce que désigne le concept. La note guide une décision d’indexation.
 
+## Conserver plusieurs définitions
+
+Un même concept peut avoir une définition courte pour la recherche et une définition plus précise pour l’indexation. Dans le catalogue fictif, les deux textes suivants couvrent la même épreuve et partagent l’identifiant `C-CODE`.
+
+| Source de la définition | Public | Définition |
+| --- | --- | --- |
+| Fiche de préparation `DOC-CODE` | Lecteurs du catalogue | Épreuve théorique du parcours de conduite |
+| Guide d’indexation du catalogue | Équipe qui classe les documents | Épreuve de référence du volet théorique, à laquelle le catalogue rattache les passages datés et leurs résultats |
+
+Une table de définitions peut conserver une ligne par texte avec l’identifiant du concept, la langue, la source et le public. Le catalogue choisit ensuite le texte à afficher. Si deux définitions semblent couvrir des réalités différentes, l’équipe vérifie leur périmètre avant de confirmer l’identifiant partagé.
+
 ## Suivre un renommage
 
 L’équipe renomme « Épreuve pratique du permis » en « Épreuve de conduite » pour un test éditorial. Le sens et le périmètre de l’entrée restent les mêmes pendant ce test.
