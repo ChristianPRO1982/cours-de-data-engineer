@@ -24,3 +24,5 @@ Le projet fixe une vue par défaut. Le modèle `stg_orders` porte un réglage pl
 Dans cet exemple, le catalogue indique une table. L’échantillon contient toujours les trois mêmes commandes. Pour un modèle SQL, `config()` l’emporte sur le réglage YAML du modèle et sur celui du projet. [Priorité des configurations dbt](https://docs.getdbt.com/reference/define-configs)
 
 [Précédent](03_premier-modele.md) · [Plan](00_plan.md) · [Suite](05_dependances.md)
+
+[Faire le quiz](../../../quiz/integration/dbt/04_materialisations_quiz_01.md)

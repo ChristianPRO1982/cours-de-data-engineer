@@ -44,3 +44,5 @@ La validation a bien terminé et les deux ventes conformes sont en base. Le reje
 </details>
 
 [Précédent](01_architecture-et-modelisation.md) · [Plan](00_plan.md) · [Suite](03_dbt-et-historisation.md)
+
+[Faire le quiz](../../../quiz/projets/chaine-de-donnees-fin-de-cycle/02_etl-et-qualite_quiz_01.md)

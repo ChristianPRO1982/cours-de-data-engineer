@@ -13,3 +13,5 @@ Janvier publie 40 € pour deux commandes, soit 20 € en moyenne. Février publ
 Sur le mart agrégé, `SUM(total_amount) / NULLIF(SUM(order_count), 0)` exprime ce calcul. Le numérateur et le dénominateur portent sur le même périmètre. La concordance avec le total de la table de faits aide à déceler un écart de grain ou de périmètre.
 
 [Précédent](08_marts-et-qualite.md) · [Plan](00_plan.md) · [Suite](10_suivi-snowflake-et-restitution.md)
+
+[Faire le quiz](../../../quiz/integration/snowflake-airflow/09_analyse-metier-sql_quiz_01.md)

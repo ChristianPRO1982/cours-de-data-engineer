@@ -20,3 +20,5 @@ La cible de validation évite qu’une proposition modifie des données publiée
 Le journal relie le résultat à une version du code et à un jeu de validation. Un passage réussi sur cet échantillon prouve le respect des contrôles couverts. Les données de production peuvent présenter d’autres cas, d’où l’intérêt de contrôles lors des exécutions régulières.
 
 [Précédent](10_snapshots.md) · [Plan](00_plan.md)
+
+[Faire le quiz](../../../quiz/integration/dbt/11_ci-cd_quiz_01.md)

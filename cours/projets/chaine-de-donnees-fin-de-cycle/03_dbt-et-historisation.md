@@ -47,3 +47,5 @@ Au lot 2, `V101` est chargée pour `C01` et `V102` pour `C02`. Attribue à chaqu
 </details>
 
 [Précédent](02_etl-et-qualite.md) · [Plan](00_plan.md) · [Suite](04_airflow-et-diagnostic.md)
+
+[Faire le quiz](../../../quiz/projets/chaine-de-donnees-fin-de-cycle/03_dbt-et-historisation_quiz_01.md)

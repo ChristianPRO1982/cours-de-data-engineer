@@ -55,3 +55,5 @@ Quelle trace permet d’identifier la première étape en échec ? Quels indices
 </details>
 
 [Précédent](03_dbt-et-historisation.md) · [Plan](00_plan.md) · [Suite](05_acces-et-gouvernance.md)
+
+[Faire le quiz](../../../quiz/projets/chaine-de-donnees-fin-de-cycle/04_airflow-et-diagnostic_quiz_01.md)

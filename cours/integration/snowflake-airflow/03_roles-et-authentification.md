@@ -16,3 +16,5 @@ L’**authentification** identifie la personne ou le service qui se connecte. Av
 Le relevé simulé du service d’ingestion montre une connexion réussie, un chargement autorisé et une lecture refusée dans un schéma privé. Ces résultats illustrent trois propriétés distinctes. L’identité est reconnue, le rôle permet l’action prévue et l’accès hors périmètre est bloqué. Disposer du droit d’utiliser un warehouse ne suffit pas à lire une table. Les droits sur les objets et leurs conteneurs entrent aussi en jeu.
 
 [Précédent](02_architecture-snowflake.md) · [Plan](00_plan.md) · [Suite](04_raw-stage-et-copy.md)
+
+[Faire le quiz](../../../quiz/integration/snowflake-airflow/03_roles-et-authentification_quiz_01.md)

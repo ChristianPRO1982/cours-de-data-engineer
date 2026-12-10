@@ -77,3 +77,5 @@ L’équipe d’ingénierie gère les objets de la chaîne. Le compte de chargem
 Le journal alimente les mesures de réussite, de rejet et de durée. Comparer les ventes entre les deux bases mesure séparément la complétude analytique. Une sauvegarde de l’entrepôt se vérifie en comparant le contenu restauré à l’état attendu dans une base de test isolée.
 
 [Plan](00_plan.md) · [Suite](01_architecture-et-modelisation.md)
+
+[Faire le quiz](../../../quiz/projets/chaine-de-donnees-fin-de-cycle/architecture-et-flux_quiz_01.md)

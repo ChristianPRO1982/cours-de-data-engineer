@@ -15,3 +15,5 @@ L’**idempotence** signifie ici que le même chargement, rejoué dans les condi
 Dans Snowflake, l’historique de chargement est lié à une table et sa disponibilité est limitée dans le temps. Un suivi durable peut consigner l’identité du lot, son empreinte et son statut. Un fichier corrigé mérite une règle explicite, notamment lorsque son nom est réutilisé. [Métadonnées de chargement Snowflake](https://docs.snowflake.com/en/sql-reference/sql/copy-into-table)
 
 [Précédent](04_raw-stage-et-copy.md) · [Plan](00_plan.md) · [Suite](06_airflow-et-calendrier.md)
+
+[Faire le quiz](../../../quiz/integration/snowflake-airflow/05_ingestion-python-et-rejeu_quiz_01.md)

@@ -26,3 +26,5 @@ group by status
 **Question de lecture.** Pourquoi sélectionner l’agrégat avec ses dépendances amont lors d’une validation ? **Réponse.** La validation inclut alors le modèle de préparation. Une erreur dans la normalisation peut changer les groupes, même si le SQL de l’agrégat est identique.
 
 [Précédent](04_materialisations.md) · [Plan](00_plan.md) · [Suite](06_tests.md)
+
+[Faire le quiz](../../../quiz/integration/dbt/05_dependances_quiz_01.md)

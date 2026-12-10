@@ -20,3 +20,5 @@ from {{ source('incoming', 'orders') }}
 Le **grain** désigne ce que représente une ligne. Ici, le grain visé est une ligne par commande. Cette projection produit une ligne par ligne d’entrée. Si la source répète un identifiant, le résultat le répète aussi. Une règle d’unicité apporte une preuve distincte de la normalisation.
 
 [Précédent](02_sources.md) · [Plan](00_plan.md) · [Suite](04_materialisations.md)
+
+[Faire le quiz](../../../quiz/integration/dbt/03_premier-modele_quiz_01.md)

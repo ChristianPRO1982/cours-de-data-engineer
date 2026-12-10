@@ -33,3 +33,5 @@ commandes:
 Le SQL compilé et le manifeste figurent parmi les artefacts de `target/`. Le manifeste décrit les ressources et leurs liens. Un rapport d’exécution indique l’issue des ressources exécutées. Le catalogue associe des métadonnées physiques à la documentation. Ces éléments aident à diagnostiquer une exécution ou à comparer des états. [Configuration de dbt Core](https://docs.getdbt.com/docs/local/profiles.yml)
 
 [Plan](00_plan.md) · [Suite](02_sources.md)
+
+[Faire le quiz](../../../quiz/integration/dbt/01_configuration_quiz_01.md)

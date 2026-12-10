@@ -15,3 +15,5 @@ Une fiche précise ce que représente une ligne, le sens des colonnes et, si né
 Si le résultat contient deux commandes `paid`, la fiche explique ce qui est compté. Le graphe permet ensuite de remonter à la transformation de casse et à la source. Une inspection des jointures et du grain reste utile pour savoir si le nombre de lignes correspond bien au nombre d’entités souhaité. [Documentation dbt](https://docs.getdbt.com/docs/build/documentation)
 
 [Précédent](06_tests.md) · [Plan](00_plan.md) · [Suite](08_macros.md)
+
+[Faire le quiz](../../../quiz/integration/dbt/07_documentation_quiz_01.md)

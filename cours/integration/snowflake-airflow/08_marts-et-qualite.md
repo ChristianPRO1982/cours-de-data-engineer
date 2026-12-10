@@ -23,3 +23,5 @@ La dernière règle relève du contrat de ce pipeline. D’autres flux acceptent
 Le contrôle porte ici sur les données candidates. Le résultat déjà publié reste disponible lorsque le contrôle échoue. Si une publication doit écrire plusieurs tables ensemble, une transaction permet de les valider ensemble ou de revenir à l’état précédent lors d’un échec d’écriture.
 
 [Précédent](07_transformations-snowflake.md) · [Plan](00_plan.md) · [Suite](09_analyse-metier-sql.md)
+
+[Faire le quiz](../../../quiz/integration/snowflake-airflow/08_marts-et-qualite_quiz_01.md)

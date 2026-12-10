@@ -46,3 +46,5 @@ Le relevé de restauration complète indique deux ventes. Les identifiants `V101
 </details>
 
 [Précédent](05_acces-et-gouvernance.md) · [Plan](00_plan.md) · [Suite](07_sla-et-soutenance.md)
+
+[Faire le quiz](../../../quiz/projets/chaine-de-donnees-fin-de-cycle/06_sauvegarde-et-restauration_quiz_01.md)

@@ -56,3 +56,5 @@ La lecture de la table de faits est autorisée car elle est publiée dans `mart`
 </details>
 
 [Précédent](04_airflow-et-diagnostic.md) · [Plan](00_plan.md) · [Suite](06_sauvegarde-et-restauration.md)
+
+[Faire le quiz](../../../quiz/projets/chaine-de-donnees-fin-de-cycle/05_acces-et-gouvernance_quiz_01.md)

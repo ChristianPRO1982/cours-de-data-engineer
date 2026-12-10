@@ -64,3 +64,5 @@ La catégorie `K01` porte le libellé « Accessoires ». Retrouve la catégorie 
 </details>
 
 [Précédent](architecture-et-flux.md) · [Plan](00_plan.md) · [Suite](02_etl-et-qualite.md)
+
+[Faire le quiz](../../../quiz/projets/chaine-de-donnees-fin-de-cycle/01_architecture-et-modelisation_quiz_01.md)

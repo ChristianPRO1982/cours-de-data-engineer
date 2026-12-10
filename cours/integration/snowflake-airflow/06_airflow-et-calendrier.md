@@ -19,3 +19,5 @@ flowchart LR
 Le début de l’intervalle désigne le mois du lot dans ce cas. Une exécution retardée ou une relance peut donc traiter janvier en février ou plus tard. Le journal d’exécution distingue la période des données, le fichier retenu, le statut de chaque tâche et l’heure de traitement. Un fichier absent fait échouer le chargement. Avec des dépendances sur succès, la publication ne se déclenche pas pour ce passage.
 
 [Précédent](05_ingestion-python-et-rejeu.md) · [Plan](00_plan.md) · [Suite](07_transformations-snowflake.md)
+
+[Faire le quiz](../../../quiz/integration/snowflake-airflow/06_airflow-et-calendrier_quiz_01.md)

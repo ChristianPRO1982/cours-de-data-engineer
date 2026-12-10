@@ -15,3 +15,5 @@ Le Parquet du cas associe les valeurs à des colonnes nommées et typées. Pour 
 Les valeurs métier anormales restent visibles dans cet exemple RAW parce que le fichier peut être lu et que les champs correspondent aux types attendus. Une erreur de lecture peut au contraire bloquer le chargement selon la politique choisie.
 
 [Précédent](03_roles-et-authentification.md) · [Plan](00_plan.md) · [Suite](05_ingestion-python-et-rejeu.md)
+
+[Faire le quiz](../../../quiz/integration/snowflake-airflow/04_raw-stage-et-copy_quiz_01.md)

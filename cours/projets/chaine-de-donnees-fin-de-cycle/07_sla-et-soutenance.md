@@ -47,3 +47,5 @@ Le taux de réussite est de 18 sur 20, soit 90 %. Il est inférieur à la cible 
 </details>
 
 [Précédent](06_sauvegarde-et-restauration.md) · [Plan](00_plan.md)
+
+[Faire le quiz](../../../quiz/projets/chaine-de-donnees-fin-de-cycle/07_sla-et-soutenance_quiz_01.md)

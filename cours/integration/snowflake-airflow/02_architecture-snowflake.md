@@ -15,3 +15,5 @@ Une application transactionnelle enregistre les commandes. Dans une chaîne ELT,
 Les deux versions de `101` coexistent dans RAW et STAGING. INTERMEDIATE explique laquelle est retenue. La table de faits expose la version de 24 €. La sélection d’un autre warehouse change le calcul disponible pour la session. Le droit de lire la table dépend toujours des privilèges sur les données.
 
 [Précédent](01_audit-des-sources.md) · [Plan](00_plan.md) · [Suite](03_roles-et-authentification.md)
+
+[Faire le quiz](../../../quiz/integration/snowflake-airflow/02_architecture-snowflake_quiz_01.md)

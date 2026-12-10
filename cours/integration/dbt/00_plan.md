@@ -19,3 +19,5 @@ Trois commandes fictives servent de fil conducteur. Les chapitres fournissent le
 | [11 · CI/CD](11_ci-cd.md) | Le rôle distinct de la validation, du déploiement et des exécutions régulières |
 
 [Catalogue des cours](../../../README.md#choisir-un-cours)
+
+[Faire le quiz](../../../quiz/integration/dbt/00_plan_quiz_01.md)

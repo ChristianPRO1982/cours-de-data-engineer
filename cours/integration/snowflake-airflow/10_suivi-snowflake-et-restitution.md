@@ -13,3 +13,5 @@
 Le nom du fichier, la période et les compteurs relient les traces de l’orchestrateur à l’historique de chargement. Un résultat ignoré au rejeu se lit avec le statut de copie et le volume conservé. Une mesure horaire peut inclure plusieurs requêtes. Un profil de requête éclaire une exécution particulière, par exemple la part de lecture et d’agrégation, ou indique la réutilisation d’un résultat. [Historique de copie](https://docs.snowflake.com/en/sql-reference/functions/copy_history) · [Mesure du calcul](https://docs.snowflake.com/en/sql-reference/functions/warehouse_metering_history)
 
 [Précédent](09_analyse-metier-sql.md) · [Plan](00_plan.md)
+
+[Faire le quiz](../../../quiz/integration/snowflake-airflow/10_suivi-snowflake-et-restitution_quiz_01.md)

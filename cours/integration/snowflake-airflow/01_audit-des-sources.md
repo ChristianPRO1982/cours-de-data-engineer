@@ -20,3 +20,5 @@ Le référentiel définit `WEB` pour « En ligne » et `STORE` pour « En magasi
 Janvier compte quatre lignes pour trois identifiants. Février compte deux lignes pour deux identifiants. La répétition de `101` correspond à deux états observés. `103` porte un montant négatif et le code de `202` est absent du référentiel. La date de commande et le mois déclaré concordent dans les six lignes. Ils expriment deux informations distinctes. Une commande de février dans un fichier nommé pour janvier violerait le contrat de ce flux.
 
 [Plan](00_plan.md) · [Suite](02_architecture-snowflake.md)
+
+[Faire le quiz](../../../quiz/integration/snowflake-airflow/01_audit-des-sources_quiz_01.md)

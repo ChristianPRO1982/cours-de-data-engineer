@@ -18,3 +18,5 @@ Snowflake stocke et transforme les données d’exemple. Airflow représente le 
 [Première étape · Contrat et audit des sources](01_audit-des-sources.md)
 
 [Catalogue des cours](../../../README.md#choisir-un-cours)
+
+[Faire le quiz](../../../quiz/integration/snowflake-airflow/00_plan_quiz_01.md)

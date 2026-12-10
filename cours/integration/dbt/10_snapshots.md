@@ -21,3 +21,5 @@ Plusieurs événements entre deux observations peuvent être absents du snapshot
 Le grain est une ligne par version. Dans cet exemple, la borne de début est incluse et la borne de fin est exclue. À midi le 2 janvier, la commande est donc `paid`. La fin nulle indique la version active avec la convention illustrée.
 
 [Précédent](09_seeds.md) · [Plan](00_plan.md) · [Suite](11_ci-cd.md)
+
+[Faire le quiz](../../../quiz/integration/dbt/10_snapshots_quiz_01.md)

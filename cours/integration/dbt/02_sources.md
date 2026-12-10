@@ -27,3 +27,5 @@ Une ligne de cet extrait représente une commande. Les guillemets délimitent le
 L’exemple contient trois identifiants distincts. La déclaration de source référence ces lignes telles qu’elles sont. Le modèle de préparation du chapitre suivant normalise les valeurs.
 
 [Précédent](01_configuration.md) · [Plan](00_plan.md) · [Suite](03_premier-modele.md)
+
+[Faire le quiz](../../../quiz/integration/dbt/02_sources_quiz_01.md)

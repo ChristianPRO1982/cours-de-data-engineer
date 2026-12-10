@@ -12,3 +12,5 @@ Un **seed** dbt représente un petit fichier CSV versionné dont les valeurs son
 Dans une jointure gauche depuis les commandes, l’absence d’un code dans le référentiel laisse la commande visible avec un libellé nul. Si `paid` apparaît deux fois dans le référentiel, les deux commandes correspondantes produisent chacune deux lignes. Un contrôle d’unicité sur le code prévient cet écart de grain. [Seeds dbt](https://docs.getdbt.com/docs/build/seeds)
 
 [Précédent](08_macros.md) · [Plan](00_plan.md) · [Suite](10_snapshots.md)
+
+[Faire le quiz](../../../quiz/integration/dbt/09_seeds_quiz_01.md)
