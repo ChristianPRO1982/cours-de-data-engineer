@@ -18,6 +18,8 @@ Trois commandes fictives servent de fil conducteur. Les chapitres fournissent le
 | [10 · Snapshots](10_snapshots.md) | Le grain d’un historique et la signification des bornes de validité |
 | [11 · CI/CD](11_ci-cd.md) | Le rôle distinct de la validation, du déploiement et des exécutions régulières |
 
+Commence par la [configuration d’un projet dbt et ses cibles d’exécution](01_configuration.md) pour distinguer les règles du projet des paramètres de connexion avant de déclarer les sources.
+
 [Catalogue des cours](../../../README.md#choisir-un-cours)
 
 [Faire le quiz](../../../quiz/integration/dbt/00_plan_quiz_01.md)

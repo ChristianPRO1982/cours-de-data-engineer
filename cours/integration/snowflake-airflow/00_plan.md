@@ -15,7 +15,7 @@ Snowflake stocke et transforme les données d’exemple. Airflow représente le 
 | [09 · Indicateurs](09_analyse-metier-sql.md) | L’effet du grain sur les totaux et les moyennes |
 | [10 · Exploitation](10_suivi-snowflake-et-restitution.md) | Ce que prouvent les journaux, les essais de droits et les mesures de calcul |
 
-[Première étape · Contrat et audit des sources](01_audit-des-sources.md)
+Commence par le [contrat et l’audit des sources](01_audit-des-sources.md) pour repérer ce que représente chaque ligne du fichier de commandes avant de suivre son chargement.
 
 [Catalogue des cours](../../../README.md#choisir-un-cours)
 

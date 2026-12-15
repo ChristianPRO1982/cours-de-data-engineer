@@ -15,7 +15,7 @@ Ce parcours explique comment un entrepôt de données RH limite l’exposition d
 | [09 · Audit et registre](09_audit-et-registre.md) | La différence entre trace d’accès, test fonctionnel et registre |
 | [10 · Synthèse des preuves](10_restitution-et-revision.md) | La portée d’une preuve et le lien avec l’exigence initiale |
 
-[Première étape · Architecture et responsabilités](01_preparer-environnement.md)
+Commence par l’[architecture et les responsabilités de l’entrepôt RH](01_preparer-environnement.md) pour repérer où circulent les données et quels rôles interviennent à chaque étape.
 
 [Catalogue des cours](../../../README.md#choisir-un-cours)
 
