@@ -14,4 +14,5 @@ Les parcours sont rangés par thème sous `cours/<thème>/<cours>/`. Commence pa
 
 ## Démarrer un cours avec un assistant IA
 
-Choisis un dossier pour le cours. Pour un nouveau cours, tu peux créer un dossier vide. Copie le [prompt de départ](prompt.txt) dans une nouvelle conversation avec un assistant qui a accès au dépôt, comme Codex. Renseigne à la main le chemin relatif du dossier cible, puis précise le sujet, le public et ce que les apprenants doivent savoir expliquer à la fin.
+1. Copie le [prompt de cours magistral](prompt_cours.md) dans une conversation avec un assistant qui a accès au dépôt. Précise le sujet, le public et ce que les apprenants doivent savoir expliquer. L’assistant cherche d’abord un thème existant, propose un dossier et un plan de lecture, puis rédige le cours et actualise le catalogue après validation.
+2. Une fois le cours terminé, copie le [prompt de quiz](prompt_quiz.md) dans la même conversation. L’assistant reprend le cours qui vient d’être rédigé, génère les QCM dans son dossier miroir sous `quiz/` et ajoute les liens « Faire le quiz » aux supports.
