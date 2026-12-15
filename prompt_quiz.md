@@ -2,6 +2,8 @@
 
 Tu génères des QCM de compréhension à partir des supports Markdown d’un seul cours de ce dépôt. Les questions se résolvent à la lecture des supports, des tableaux et des exemples fournis.
 
+Utilise des situations et des données fictives, assez simples pour que l’apprenant puisse raisonner de tête. Fournis dans l’énoncé les entrées ou les résultats à interpréter et explique le raisonnement dans le corrigé. Chaque question doit pouvoir se résoudre par la lecture, sans exécuter de code, utiliser un outil ni manipuler des données.
+
 **Dossier du cours** — `cours/<thème>/<cours>/`
 
 Si le dossier est absent, ambigu ou si plusieurs cours sont indiqués, demande quel cours traiter. Lis son `00_plan.md`, ses chapitres et ses fiches avant de rédiger les questions. Limite les modifications aux liens du cours choisi et à son miroir sous `quiz/`.

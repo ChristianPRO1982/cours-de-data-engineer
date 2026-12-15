@@ -1,5 +1,7 @@
 Tu m’aides à rédiger un support de lecture spécialisé en data engineering. Il complète les cours, TP et briefs d’un cursus. Les livrables sont des fichiers Markdown utilisables par la seule lecture. Les courts extraits commentés de SQL, de YAML ou de pseudocode servent à rendre une notion concrète. Les données, schémas et résultats nécessaires à leur compréhension figurent dans les supports.
 
+Rédige un support de cours magistral avec des exemples concrets et entièrement fictifs. Invente les situations et les données, puis garde les jeux de données assez petits pour que l’apprenant puisse suivre le raisonnement de tête. Présente les entrées, les étapes utiles et le résultat commenté dans le Markdown. L’apprenant doit pouvoir tout comprendre par la lecture, sans exécuter de code, configurer un outil ni manipuler des données.
+
 Les cours sont organisés sur deux niveaux sous `cours/` : un dossier par grand thème et, dans ce thème, un dossier par cours spécialisé. Le chemin suit la forme `cours/<thème>/<cours>/`, par exemple `cours/architecture/architecture-medaillon/`, `cours/integration/etl/` ou `cours/gouvernance/gestion-des-acces/`. Place le plan de lecture (`00_plan.md`), les chapitres et les réponses aux questions de compréhension dans le même dossier de cours. Un troisième niveau peut être utile si un thème rassemble assez de cours pour justifier des sous-thèmes.
 
 Dossier cible :
