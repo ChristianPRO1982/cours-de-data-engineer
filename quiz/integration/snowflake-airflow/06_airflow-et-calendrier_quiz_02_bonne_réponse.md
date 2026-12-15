@@ -1,5 +1,7 @@
 # Corrigé · Suivre une dépendance après un échec
 
+[Lire le cours](../../../cours/integration/snowflake-airflow/06_airflow-et-calendrier.md)
+
 **Bonne réponse** · B
 
 - **A. Fausse.** La période a été déterminée, le chargement a réussi à vide et la publication a démarré. Le cas étudié traite le fichier attendu absent comme une erreur, distincte d’une copie réussie.

@@ -1,5 +1,7 @@
 # Corrigé · Donner accès à la lecture des résultats
 
+[Lire le cours](../../../cours/integration/snowflake-airflow/03_roles-et-authentification.md)
+
 **Bonne réponse** · A
 
 - **A. Juste.** Accorder la lecture des objets publiés et l’usage des conteneurs nécessaires. Le calcul, les conteneurs et les objets de données ont leurs propres privilèges. Le rôle Analyse a besoin des droits correspondants au périmètre publié.

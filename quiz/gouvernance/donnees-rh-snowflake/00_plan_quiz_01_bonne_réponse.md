@@ -1,5 +1,7 @@
 # Corrigé · De la classification à la preuve
 
+[Lire le cours](../../../cours/gouvernance/donnees-rh-snowflake/00_plan.md)
+
 **Bonnes réponses** · C, D
 
 - **A. Fausse.** L’historique des accès répertorie une lecture de la dimension par le rôle Analyse. La trace établit la consultation de l’objet. La valeur renvoyée se vérifie dans un résultat de lecture.

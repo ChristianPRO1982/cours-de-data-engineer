@@ -1,5 +1,7 @@
 # Corrigé · Compter par statut
 
+[Lire le cours](../../../cours/integration/dbt/05_dependances.md)
+
 **Bonne réponse** · C
 
 - **A. Fausse.** Trois lignes, avec un compte de 1 pour chacune des commandes. Ce résultat correspondrait à un regroupement par identifiant de commande. Le SQL groupe seulement par statut.

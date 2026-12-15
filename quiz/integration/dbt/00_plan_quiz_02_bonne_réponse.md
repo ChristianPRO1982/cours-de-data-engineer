@@ -1,5 +1,7 @@
 # Corrigé · Trois contrôles avant publication
 
+[Lire le cours](../../../cours/integration/dbt/00_plan.md)
+
 **Bonnes réponses** · A, C, D
 
 - **A. Juste.** Un graphe des dépendances qui montre les modèles situés en aval de la transformation. Les liens en aval permettent de repérer les modèles qui consomment son résultat.

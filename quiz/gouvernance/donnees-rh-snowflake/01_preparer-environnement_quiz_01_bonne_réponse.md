@@ -1,5 +1,7 @@
 # Corrigé · Les responsabilités des couches
 
+[Lire le cours](../../../cours/gouvernance/donnees-rh-snowflake/01_preparer-environnement.md)
+
 **Bonnes réponses** · A, D
 
 - **A. Juste.** RAW conserve les codes reçus et la provenance du fichier. RAW sert à conserver les lignes telles qu’elles ont été reçues et à retrouver leur origine.

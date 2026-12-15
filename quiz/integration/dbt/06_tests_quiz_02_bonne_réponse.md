@@ -1,5 +1,7 @@
 # Corrigé · Vérifier la normalisation sur une entrée fictive
 
+[Lire le cours](../../../cours/integration/dbt/06_tests.md)
+
 **Bonne réponse** · A
 
 - **A. Juste.** Construire un test unitaire qui compare le statut obtenu pour cette entrée au statut attendu paid. Un test unitaire vérifie la logique avec une entrée et une sortie attendue définies.

@@ -1,5 +1,7 @@
 # Corrigé · La première tâche en échec
 
+[Lire le cours](../../../cours/projets/chaine-de-donnees-fin-de-cycle/04_airflow-et-diagnostic.md)
+
 **Bonne réponse** · D
 
 - **A. Fausse.** La copie échoue d’abord et empêche le chargement de se terminer. L’ordre des dépendances va du chargement vers la copie.

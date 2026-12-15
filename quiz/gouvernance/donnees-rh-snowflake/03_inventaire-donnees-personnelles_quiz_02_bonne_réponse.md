@@ -1,5 +1,7 @@
 # Corrigé · Le trajet des copies
 
+[Lire le cours](../../../cours/gouvernance/donnees-rh-snowflake/03_inventaire-donnees-personnelles.md)
+
 **Bonnes réponses** · A, D
 
 - **A. Juste.** Le stage où le fichier salarié a transité. Le stage fait partie du trajet des fichiers RH et permet de repérer une copie à suivre.

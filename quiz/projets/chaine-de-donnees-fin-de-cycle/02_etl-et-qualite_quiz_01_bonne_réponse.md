@@ -1,5 +1,7 @@
 # Corrigé · Rejet de ligne et échec du lot
 
+[Lire le cours](../../../cours/projets/chaine-de-donnees-fin-de-cycle/02_etl-et-qualite.md)
+
 **Bonne réponse** · D
 
 - **A. Fausse.** Premier passage en `ok` avec deux ventes acceptées, puis tentative en `ok` avec chargement des ventes disponibles. Le fichier client est obligatoire. Sa présence fait partie des conditions de chargement du lot.

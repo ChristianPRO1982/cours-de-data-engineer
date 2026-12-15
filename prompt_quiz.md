@@ -22,7 +22,7 @@ Par exemple, la première question de `cours/integration/dbt/06_tests.md` donne 
 | Fichier | Contenu et destination des liens |
 | --- | --- |
 | `06_tests_quiz_01.md` | Sous le titre, place `[Lire le cours](../../../cours/integration/dbt/06_tests.md)`. Après l’énoncé, présente les propositions avec leurs lettres. Chaque proposition juste ouvre le même corrigé. Chaque proposition fausse ouvre la même page d’erreur. Affiche uniquement le texte de la proposition dans son lien. |
-| `06_tests_quiz_01_bonne_réponse.md` | Identifie toutes les bonnes réponses et explique chacune des propositions dans l’ordre affiché. Pour chaque erreur, explique quelle distinction du cours permet de l’écarter. Termine par le lien de navigation défini ci-dessous selon la position de la question dans la série. |
+| `06_tests_quiz_01_bonne_réponse.md` | Sous le titre, reprends le même lien « Lire le cours » que dans la page de question. Identifie toutes les bonnes réponses et explique chacune des propositions dans l’ordre affiché. Pour chaque erreur, explique quelle distinction du cours permet de l’écarter. Termine par le lien de navigation défini ci-dessous selon la position de la question dans la série. |
 | `06_tests_quiz_01_mauvaise_réponse.md` | Indique que le choix est incorrect. Tu peux rappeler la notion à relire sans donner la solution. Termine par `[Réessayer](06_tests_quiz_01.md)`. |
 
 Ajoute à la fin de chaque fichier source un lien « Faire le quiz » vers la question `01` qui lui correspond. Pour l’exemple, le lien est `[Faire le quiz](../../../quiz/integration/dbt/06_tests_quiz_01.md)`. Si ce lien est déjà présent, actualise-le à cet emplacement. Conserve le contenu et la navigation existants du support.

@@ -1,5 +1,7 @@
 # Corrigé · Ce que le relevé de purge permet de conclure
 
+[Lire le cours](../../../cours/gouvernance/donnees-rh-snowflake/10_restitution-et-revision.md)
+
 **Bonne réponse** · B
 
 - **A. Fausse.** Le relevé prouve le même résultat dans l’historique et les exports du flux. Le suivi de l’historique et des exports demande un inventaire et un relevé de leur état. Le périmètre donné couvre les tables courantes.

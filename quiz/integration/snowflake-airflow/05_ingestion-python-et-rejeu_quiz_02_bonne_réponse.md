@@ -1,5 +1,7 @@
 # Corrigé · Traiter un fichier corrigé
 
+[Lire le cours](../../../cours/integration/snowflake-airflow/05_ingestion-python-et-rejeu.md)
+
 **Bonne réponse** · A
 
 - **A. Juste.** L’identité du lot, l’empreinte du contenu et une règle de traitement des corrections. L’empreinte aide à détecter un contenu différent sous le même nom. La règle précise l’effet attendu sur les données.

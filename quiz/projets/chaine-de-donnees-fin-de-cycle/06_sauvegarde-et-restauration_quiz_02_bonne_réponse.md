@@ -1,5 +1,7 @@
 # Corrigé · De la présence des lignes à leur identité
 
+[Lire le cours](../../../cours/projets/chaine-de-donnees-fin-de-cycle/06_sauvegarde-et-restauration.md)
+
 **Bonnes réponses** · A, C
 
 - **A. Juste.** Comparer les clés, adresses et bornes de validité des versions client avec la référence. Ces champs permettent de vérifier les anciennes et les nouvelles versions, au-delà de leur nombre.

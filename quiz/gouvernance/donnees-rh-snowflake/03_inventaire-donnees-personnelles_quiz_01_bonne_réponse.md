@@ -1,5 +1,7 @@
 # Corrigé · Le lien avec une personne après agrégation
 
+[Lire le cours](../../../cours/gouvernance/donnees-rh-snowflake/03_inventaire-donnees-personnelles.md)
+
 **Bonne réponse** · C
 
 - **A. Fausse.** Le courriel masqué reste la clé de rapprochement avec la personne. Dans ce flux, c’est E01 qui relie les tables. Le masquage du courriel ne change pas cette clé.

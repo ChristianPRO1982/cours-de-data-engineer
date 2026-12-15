@@ -1,5 +1,7 @@
 # Corrigé · Interpréter le résultat d’un test de données
 
+[Lire le cours](../../../cours/integration/dbt/06_tests.md)
+
 **Bonne réponse** · B
 
 - **A. Fausse.** Les commandes 101 et 102. Zéro est accepté puisque le seuil est strictement inférieur à zéro. Le montant NULL satisfait la deuxième condition.

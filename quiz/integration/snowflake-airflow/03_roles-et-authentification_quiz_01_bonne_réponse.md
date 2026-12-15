@@ -1,5 +1,7 @@
 # Corrigé · Interpréter un essai d’accès
 
+[Lire le cours](../../../cours/integration/snowflake-airflow/03_roles-et-authentification.md)
+
 **Bonnes réponses** · C, D
 
 - **A. Fausse.** Le service est propriétaire des tables RAW qu’il charge. Le chargement demande des privilèges d’usage et d’écriture. La propriété relève de l’administration de l’objet.

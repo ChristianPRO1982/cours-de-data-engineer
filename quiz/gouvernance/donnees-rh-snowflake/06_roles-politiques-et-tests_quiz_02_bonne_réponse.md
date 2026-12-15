@@ -1,5 +1,7 @@
 # Corrigé · Le refus de lecture
 
+[Lire le cours](../../../cours/gouvernance/donnees-rh-snowflake/06_roles-politiques-et-tests.md)
+
 **Bonne réponse** · D
 
 - **A. Fausse.** La classification du courriel dans le catalogue technique. Le tag fournit une catégorie. Un refus de lecture d’objet relève de ses privilèges.

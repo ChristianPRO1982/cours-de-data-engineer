@@ -1,5 +1,7 @@
 # Corrigé · Garder le même filtre pour un indicateur
 
+[Lire le cours](../../../cours/integration/snowflake-airflow/09_analyse-metier-sql.md)
+
 **Bonne réponse** · B
 
 - **A. Fausse.** Additionner 24 € et 30 €, puis diviser par les trois commandes, soit 18 €. Le numérateur est filtré sur WEB mais le dénominateur inclut STORE.

@@ -1,5 +1,7 @@
 # Corrigé · Lire une borne de validité
 
+[Lire le cours](../../../cours/integration/dbt/10_snapshots.md)
+
 **Bonne réponse** · C
 
 - **A. Fausse.** La version pending seule. Cette interprétation inverse la convention des bornes. La fin de pending est exclue.

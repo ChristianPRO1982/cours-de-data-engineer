@@ -1,5 +1,7 @@
 # Corrigé · Normaliser sans perdre le sens
 
+[Lire le cours](../../../cours/projets/chaine-de-donnees-fin-de-cycle/02_etl-et-qualite.md)
+
 **Bonnes réponses** · B, C
 
 - **A. Fausse.** Convertir `06000` en entier et représenter le téléphone par une chaîne vide. La conversion en entier perd le zéro initial. Le chargeur représente l’absence de téléphone avec `NULL`.

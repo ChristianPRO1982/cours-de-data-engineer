@@ -1,5 +1,7 @@
 # Corrigé · Choisir le contenu d’un seed
 
+[Lire le cours](../../../cours/integration/dbt/09_seeds.md)
+
 **Bonne réponse** · B
 
 - **A. Fausse.** Un CSV auquel on ajoute chaque jour toutes les nouvelles commandes de la boutique. Le volume et l’alimentation continue en font des données opérationnelles, même si le format est CSV.

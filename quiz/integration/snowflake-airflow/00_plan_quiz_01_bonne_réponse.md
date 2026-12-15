@@ -1,5 +1,7 @@
 # Corrigé · Le rôle de chaque outil
 
+[Lire le cours](../../../cours/integration/snowflake-airflow/00_plan.md)
+
 **Bonne réponse** · D
 
 - **A. Fausse.** Snowflake choisit le lot d’après l’heure de démarrage, et Airflow calcule les indicateurs après la copie. Le chapitre sur Airflow associe le lot à l’intervalle de données. Le calcul des indicateurs se fait dans Snowflake.

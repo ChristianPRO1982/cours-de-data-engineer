@@ -1,5 +1,7 @@
 # Corrigé · Justifier le choix d’un délai
 
+[Lire le cours](../../../cours/gouvernance/donnees-rh-snowflake/02_veille-reglementaire.md)
+
 **Bonne réponse** · D
 
 - **A. Fausse.** Un relevé de purge listant les lignes supprimées et leur date de départ. Le relevé aide à vérifier l’exécution de la règle. La fiche de veille en justifie le choix.

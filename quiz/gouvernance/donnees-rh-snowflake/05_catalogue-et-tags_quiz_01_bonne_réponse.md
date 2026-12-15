@@ -1,5 +1,7 @@
 # Corrigé · Ce que le tag CONTACT établit
 
+[Lire le cours](../../../cours/gouvernance/donnees-rh-snowflake/05_catalogue-et-tags.md)
+
 **Bonne réponse** · B
 
 - **A. Fausse.** Le courriel apparaît masqué quand le rôle Analyse lit la dimension. L’affichage dépend de la politique et du contexte de lecture. Un test sous Analyse permet d’observer le résultat.

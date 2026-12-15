@@ -1,5 +1,7 @@
 # Corrigé · Donner la bonne portée à un résultat de CI
 
+[Lire le cours](../../../cours/integration/dbt/11_ci-cd.md)
+
 **Bonne réponse** · C
 
 - **A. Fausse.** Le contrôle de montant passera sur toutes les lignes de production pour cette version. Les lignes de production peuvent contenir des cas différents ou absents de l’échantillon.

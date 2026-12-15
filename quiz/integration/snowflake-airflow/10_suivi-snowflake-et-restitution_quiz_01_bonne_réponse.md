@@ -1,5 +1,7 @@
 # Corrigé · Vérifier le résultat d’un rejeu
 
+[Lire le cours](../../../cours/integration/snowflake-airflow/10_suivi-snowflake-et-restitution.md)
+
 **Bonnes réponses** · A, D
 
 - **A. Juste.** Le relevé de copie du rejeu indique que zéro ligne a été ajoutée pour le fichier de février. Le relevé renseigne sur l’effet de la copie pendant le rejeu. Le volume restant se vérifie en RAW.

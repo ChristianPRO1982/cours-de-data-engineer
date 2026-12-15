@@ -1,5 +1,7 @@
 # Corrigé · Associer une règle au bon contrôle
 
+[Lire le cours](../../../cours/integration/dbt/06_tests.md)
+
 **Bonnes réponses** · B, D
 
 - **A. Fausse.** Appliquer not_null à order_id pour repérer les identifiants répétés. Un identifiant peut être renseigné sur plusieurs lignes. not_null vérifie sa présence.

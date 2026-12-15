@@ -1,5 +1,7 @@
 # Corrigé · Choisir la preuve pour une requête
 
+[Lire le cours](../../../cours/integration/snowflake-airflow/10_suivi-snowflake-et-restitution.md)
+
 **Bonne réponse** · C
 
 - **A. Fausse.** L’historique de copie, qui donne le volume chargé dans les tables RAW. Le volume chargé renseigne sur l’ingestion. Le profil présente les opérations de calcul de la requête étudiée.

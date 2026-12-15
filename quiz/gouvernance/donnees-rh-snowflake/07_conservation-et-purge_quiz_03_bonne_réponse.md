@@ -1,5 +1,7 @@
 # Corrigé · La purge et le nouvel import
 
+[Lire le cours](../../../cours/gouvernance/donnees-rh-snowflake/07_conservation-et-purge.md)
+
 **Bonne réponse** · D
 
 - **A. Fausse.** Masquer le courriel de tous les salariés dans la dimension reconstruite. Le masquage agit sur une valeur visible. La ligne de E03 et le service associé peuvent toujours réapparaître.

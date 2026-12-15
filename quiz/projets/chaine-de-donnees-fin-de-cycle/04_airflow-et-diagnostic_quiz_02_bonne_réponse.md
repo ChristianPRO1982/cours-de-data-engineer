@@ -1,5 +1,7 @@
 # Corrigé · De la relance à la preuve de reprise
 
+[Lire le cours](../../../cours/projets/chaine-de-donnees-fin-de-cycle/04_airflow-et-diagnostic.md)
+
 **Bonne réponse** · D
 
 - **A. Fausse.** Le rejeu est en `running` et `.ready` est présent. Le DAG est encore en cours et le dépôt indique que le lot est prêt. Ce relevé ne confirme aucune des deux conditions de fin.

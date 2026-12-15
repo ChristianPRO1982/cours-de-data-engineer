@@ -1,5 +1,7 @@
 # Corrigé · Les preuves d’une consultation
 
+[Lire le cours](../../../cours/gouvernance/donnees-rh-snowflake/09_audit-et-registre.md)
+
 **Bonnes réponses** · A, D
 
 - **A. Juste.** La dimension salarié est un objet consulté par Q17. L’historique des accès relie la requête à l’objet consulté.

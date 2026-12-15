@@ -1,5 +1,7 @@
 # Corrigé · Mesure, cible et engagement
 
+[Lire le cours](../../../cours/projets/chaine-de-donnees-fin-de-cycle/07_sla-et-soutenance.md)
+
 **Bonnes réponses** · A, C, D
 
 - **A. Juste.** L’engagement qui précise le périmètre, la période et les suites en cas d’écart est le SLA. Le SLA formalise l’engagement de service avec ses conditions d’application.

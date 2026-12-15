@@ -1,5 +1,7 @@
 # Corrigé · De l’état source à l’historique
 
+[Lire le cours](../../../cours/projets/chaine-de-donnees-fin-de-cycle/00_plan.md)
+
 **Bonne réponse** · B
 
 - **A. Fausse.** Charger le lot 1, puis prendre le premier snapshot avant de copier la base opérationnelle. Le snapshot lit la copie de travail. Celle-ci doit recevoir A avant le premier passage.

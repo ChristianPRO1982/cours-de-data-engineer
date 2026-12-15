@@ -1,5 +1,7 @@
 # Corrigé · Compter les lignes et les commandes
 
+[Lire le cours](../../../cours/integration/snowflake-airflow/01_audit-des-sources.md)
+
 **Bonne réponse** · C
 
 - **A. Fausse.** Trois lignes et trois identifiants de commande distincts. Ce décompte ramène déjà les deux versions de 101 à une seule ligne.

@@ -1,5 +1,7 @@
 # Corrigé · Retrouver la décision sur une version
 
+[Lire le cours](../../../cours/integration/snowflake-airflow/02_architecture-snowflake.md)
+
 **Bonne réponse** · D
 
 - **A. Fausse.** `RAW.ORDERS`, qui conserve les enregistrements et leur provenance. RAW permet de retrouver les deux versions sources. Les décisions sont produites dans la couche intermédiaire.

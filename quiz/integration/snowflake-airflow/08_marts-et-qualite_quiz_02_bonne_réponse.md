@@ -1,5 +1,7 @@
 # Corrigé · Détecter un risque de multiplication des lignes
 
+[Lire le cours](../../../cours/integration/snowflake-airflow/08_marts-et-qualite.md)
+
 **Bonne réponse** · D
 
 - **A. Fausse.** Exiger au moins une commande valide dans le lot avant la publication. Ce contrôle détecte un lot vide selon le contrat. Il peut réussir malgré une clé dupliquée dans la dimension.

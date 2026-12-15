@@ -1,5 +1,7 @@
 # Corrigé · Calculer un P95 de durée
 
+[Lire le cours](../../../cours/projets/chaine-de-donnees-fin-de-cycle/07_sla-et-soutenance.md)
+
 **Bonne réponse** · D
 
 - **A. Fausse.** 5 minutes, la durée du rang central dans la série triée. Le rang central fournit la médiane de ces cinq lots. Le P95 utilise le rang obtenu par le calcul donné.

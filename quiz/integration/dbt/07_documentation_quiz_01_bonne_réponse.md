@@ -1,5 +1,7 @@
 # Corrigé · Retrouver l’origine d’un indicateur
 
+[Lire le cours](../../../cours/integration/dbt/07_documentation.md)
+
 **Bonne réponse** · A
 
 - **A. Juste.** Retrouver les lignes paid dans stg_orders, remonter vers la source et vérifier l’unicité des identifiants parmi ces lignes. La fiche donne le sens du compteur. Le lineage indique où retrouver les lignes et l’examen de leur grain permet de distinguer deux lignes de deux commandes.

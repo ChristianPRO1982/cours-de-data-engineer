@@ -1,5 +1,7 @@
 # Corrigé · Le périmètre d’un relevé de purge
 
+[Lire le cours](../../../cours/gouvernance/donnees-rh-snowflake/00_plan.md)
+
 **Bonne réponse** · D
 
 - **A. Fausse.** Un catalogue des colonnes et des tags de la dimension courante. Le catalogue décrit la structure et la classification des données. Il ne rend pas compte de l’état des copies.

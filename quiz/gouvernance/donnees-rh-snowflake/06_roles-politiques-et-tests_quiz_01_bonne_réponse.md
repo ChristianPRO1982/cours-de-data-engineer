@@ -1,5 +1,7 @@
 # Corrigé · Le résultat pour deux rôles
 
+[Lire le cours](../../../cours/gouvernance/donnees-rh-snowflake/06_roles-politiques-et-tests.md)
+
 **Bonne réponse** · B
 
 - **A. Fausse.** Les deux rôles reçoivent E02 avec le courriel masqué. Le masquage détermine la valeur du courriel si la ligne est visible. Le filtre de site retire E02 du résultat de Responsable NORTH.

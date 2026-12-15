@@ -1,5 +1,7 @@
 # Corrigé · Associer les déclencheurs aux phases
 
+[Lire le cours](../../../cours/integration/dbt/11_ci-cd.md)
+
 **Bonne réponse** · A
 
 - **A. Juste.** Intégration continue, déploiement, exécution régulière. La proposition déclenche la validation, la version fusionnée est mise à disposition et l’arrivée des données déclenche l’actualisation.

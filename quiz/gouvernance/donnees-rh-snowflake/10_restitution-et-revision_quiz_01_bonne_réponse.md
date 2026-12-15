@@ -1,5 +1,7 @@
 # Corrigé · La portée d’une preuve d’accès
 
+[Lire le cours](../../../cours/gouvernance/donnees-rh-snowflake/10_restitution-et-revision.md)
+
 **Bonne réponse** · D
 
 - **A. Fausse.** Le rôle Analyse reçoit toutes les colonnes identifiantes masquées dans la dimension. Le relevé porte sur le courriel. La visibilité des autres colonnes demande ses propres observations.

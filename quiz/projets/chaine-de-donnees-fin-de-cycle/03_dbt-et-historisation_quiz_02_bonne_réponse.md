@@ -1,5 +1,7 @@
 # Corrigé · Une vente reçue en retard
 
+[Lire le cours](../../../cours/projets/chaine-de-donnees-fin-de-cycle/03_dbt-et-historisation.md)
+
 **Bonnes réponses** · A, D
 
 - **A. Juste.** La vente reçoit la clé CL201. CL201 est courante au premier chargement. La règle utilise cet état pour attribuer la clé.

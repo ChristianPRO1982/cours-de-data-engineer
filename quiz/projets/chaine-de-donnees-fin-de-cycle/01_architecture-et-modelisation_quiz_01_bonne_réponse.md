@@ -1,5 +1,7 @@
 # Corrigé · Une jointure au grain de la vente
 
+[Lire le cours](../../../cours/projets/chaine-de-donnees-fin-de-cycle/01_architecture-et-modelisation.md)
+
 **Bonne réponse** · C
 
 - **A. Fausse.** 24 € avec P10, puis 48 € avec PR201. L’identifiant métier est partagé par les deux versions. La clé de version est celle qui restreint la jointure.

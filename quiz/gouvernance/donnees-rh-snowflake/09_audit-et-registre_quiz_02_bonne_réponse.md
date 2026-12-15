@@ -1,5 +1,7 @@
 # Corrigé · Le rôle du registre du traitement
 
+[Lire le cours](../../../cours/gouvernance/donnees-rh-snowflake/09_audit-et-registre.md)
+
 **Bonne réponse** · A
 
 - **A. Juste.** L’entrée du registre du traitement consacrée au flux RH. Le registre documente les finalités, les destinataires et les délais de suppression du traitement.

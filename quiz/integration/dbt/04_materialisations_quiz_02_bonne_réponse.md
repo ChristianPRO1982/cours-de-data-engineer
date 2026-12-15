@@ -1,5 +1,7 @@
 # Corrigé · Une vue par défaut, une table pour un modèle
 
+[Lire le cours](../../../cours/integration/dbt/04_materialisations.md)
+
 **Bonne réponse** · C
 
 - **A. Fausse.** Une table contenant une ligne par statut distinct. La matérialisation définit la forme de mise à disposition. Un agrégat ou une opération de dédoublonnage changerait le grain.

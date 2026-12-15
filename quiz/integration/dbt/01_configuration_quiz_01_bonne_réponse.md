@@ -1,5 +1,7 @@
 # Corrigé · Un modèle dans deux environnements
 
+[Lire le cours](../../../cours/integration/dbt/01_configuration.md)
+
 **Bonne réponse** · A
 
 - **A. Juste.** Choisir la cible ci du profil commandes pour l’exécution de validation. La cible active fournit la connexion et les valeurs par défaut de cet environnement.

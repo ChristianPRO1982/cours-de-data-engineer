@@ -1,5 +1,7 @@
 # Corrigé · Lire les traces d’une exécution
 
+[Lire le cours](../../../cours/integration/dbt/01_configuration.md)
+
 **Bonnes réponses** · B, C
 
 - **A. Fausse.** Le SQL compilé pour retrouver les statuts de réussite des modèles exécutés. Le SQL compilé montre la requête produite. Le rapport donne l’issue de son exécution.

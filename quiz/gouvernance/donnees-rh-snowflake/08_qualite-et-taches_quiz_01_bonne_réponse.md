@@ -1,5 +1,7 @@
 # Corrigé · Un contrôle bloquant avant la publication
 
+[Lire le cours](../../../cours/gouvernance/donnees-rh-snowflake/08_qualite-et-taches.md)
+
 **Bonne réponse** · A
 
 - **A. Juste.** La version précédente, avec 8 heures pour E01. La publication attend un contrôle réussi. L’échec laisse visible la version précédemment publiée.

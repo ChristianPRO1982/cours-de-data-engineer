@@ -1,5 +1,7 @@
 # Corrigé · Retrouver une ligne rejetée
 
+[Lire le cours](../../../cours/integration/snowflake-airflow/04_raw-stage-et-copy.md)
+
 **Bonne réponse** · C
 
 - **A. Fausse.** Le nom du fichier source et le nombre total de lignes copiées. Le compteur décrit le fichier chargé. Il ne repère aucune ligne en particulier.

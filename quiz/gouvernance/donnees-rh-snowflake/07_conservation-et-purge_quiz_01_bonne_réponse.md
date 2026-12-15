@@ -1,5 +1,7 @@
 # Corrigé · Le jour de la date limite
 
+[Lire le cours](../../../cours/gouvernance/donnees-rh-snowflake/07_conservation-et-purge.md)
+
 **Bonne réponse** · D
 
 - **A. Fausse.** Aucun salarié, car les deux anniversaires tombent en janvier 2025. La règle compare des dates au jour près. Elle conduit à des décisions différentes dans le même mois.

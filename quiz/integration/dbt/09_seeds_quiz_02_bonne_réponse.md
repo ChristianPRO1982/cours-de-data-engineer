@@ -1,5 +1,7 @@
 # Corrigé · Lire une jointure vers un référentiel
 
+[Lire le cours](../../../cours/integration/dbt/09_seeds.md)
+
 **Bonne réponse** · C
 
 - **A. Fausse.** Cinq lignes, dont deux pour 101, deux pour 103 et une pour 102 avec le libellé « Payée ». Le décompte est correct, mais la jointure associe le libellé par égalité des codes. Le code pending est absent du référentiel.

@@ -1,5 +1,7 @@
 # Corrigé · Des statuts bruts aux statuts normalisés
 
+[Lire le cours](../../../cours/integration/dbt/03_premier-modele.md)
+
 **Bonne réponse** · D
 
 - **A. Fausse.** La sortie contient deux lignes, une pour paid et une pour pending. Une projection applique l’expression à chaque ligne. Un agrégat par statut produirait une ligne par statut.

@@ -1,5 +1,7 @@
 # Corrigé · Calculer une moyenne par commande
 
+[Lire le cours](../../../cours/integration/snowflake-airflow/09_analyse-metier-sql.md)
+
 **Bonne réponse** · D
 
 - **A. Fausse.** Diviser le montant de janvier de 40 € par les trois commandes, soit 13,33 €. Le numérateur ne couvre que janvier et le dénominateur couvre les deux mois. Le périmètre doit être commun.

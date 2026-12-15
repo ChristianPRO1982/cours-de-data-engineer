@@ -1,5 +1,7 @@
 # Corrigé · L’ordre des transformations
 
+[Lire le cours](../../../cours/integration/dbt/05_dependances.md)
+
 **Bonne réponse** · B
 
 - **A. Fausse.** Lire la source déjà chargée, construire orders_by_status, puis construire stg_orders. La dépendance va de stg_orders vers son consommateur orders_by_status, qui utilise son résultat.

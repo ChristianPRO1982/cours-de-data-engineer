@@ -1,5 +1,7 @@
 # Corrigé · Rejouer un fichier déjà chargé
 
+[Lire le cours](../../../cours/integration/snowflake-airflow/05_ingestion-python-et-rejeu.md)
+
 **Bonne réponse** · C
 
 - **A. Fausse.** Quatre lignes de janvier et zéro de février, avec les deux versions de 101. Le scénario ignore une nouvelle copie. Les lignes issues du premier chargement de février restent présentes.

@@ -1,5 +1,7 @@
 # Corrigé · La portée d’un rejeu
 
+[Lire le cours](../../../cours/gouvernance/donnees-rh-snowflake/04_chargement-et-transformations.md)
+
 **Bonne réponse** · C
 
 - **A. Fausse.** Les salariés expirés resteront exclus après un import intégral des fichiers d’origine. La comparaison a lieu avant la purge. Éviter la réintroduction suppose d’appliquer la règle de conservation lors d’un nouvel import.

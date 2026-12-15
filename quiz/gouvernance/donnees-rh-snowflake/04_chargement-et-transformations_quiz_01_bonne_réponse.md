@@ -1,5 +1,7 @@
 # Corrigé · Du service à l’activité mensuelle
 
+[Lire le cours](../../../cours/gouvernance/donnees-rh-snowflake/04_chargement-et-transformations.md)
+
 **Bonne réponse** · C
 
 - **A. Fausse.** Trois lignes pour E01, avec un total d’heures par service. Ce résultat reprend le grain des services. L’agrégat réunit les deux services de janvier.

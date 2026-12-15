@@ -1,5 +1,7 @@
 # Corrigé · Vérifier le grain annoncé
 
+[Lire le cours](../../../cours/integration/dbt/03_premier-modele.md)
+
 **Bonnes réponses** · A, C
 
 - **A. Juste.** La projection produit trois lignes, dont deux pour 102. La projection conserve chaque ligne source, y compris les occurrences répétées d’une même clé.

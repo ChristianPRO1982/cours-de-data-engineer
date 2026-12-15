@@ -1,5 +1,7 @@
 # Corrigé · Sélectionner le fichier en cas de retard
 
+[Lire le cours](../../../cours/integration/snowflake-airflow/06_airflow-et-calendrier.md)
+
 **Bonne réponse** · A
 
 - **A. Juste.** `orders_2025-01.parquet`, car l’intervalle commence en janvier. Dans ce DAG mensuel, le début de l’intervalle désigne le mois du lot.

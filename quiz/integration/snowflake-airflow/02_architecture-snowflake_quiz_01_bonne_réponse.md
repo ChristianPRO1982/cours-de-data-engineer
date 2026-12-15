@@ -1,5 +1,7 @@
 # Corrigé · Effet de la suspension du calcul
 
+[Lire le cours](../../../cours/integration/snowflake-airflow/02_architecture-snowflake.md)
+
 **Bonne réponse** · C
 
 - **A. Fausse.** Les données deviennent lisibles par tout rôle pouvant utiliser un autre warehouse actif. Le droit d’utiliser le calcul ne donne pas les privilèges de lecture sur la table.

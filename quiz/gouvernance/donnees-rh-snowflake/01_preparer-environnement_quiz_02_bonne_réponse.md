@@ -1,5 +1,7 @@
 # Corrigé · Le calcul et les droits de lecture
 
+[Lire le cours](../../../cours/gouvernance/donnees-rh-snowflake/01_preparer-environnement.md)
+
 **Bonne réponse** · C
 
 - **A. Fausse.** Elle découle de l’utilisation du même warehouse que le rôle Ingestion. Partager une capacité de calcul ne transmet aucun droit de lecture sur RAW.

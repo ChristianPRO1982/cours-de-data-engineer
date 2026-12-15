@@ -1,5 +1,7 @@
 # Corrigé · Où s’effectue le calcul ?
 
+[Lire le cours](../../../cours/integration/dbt/04_materialisations.md)
+
 **Bonne réponse** · A
 
 - **A. Juste.** Une table calcule le résultat lors de sa reconstruction et le stocke pour les lectures. La matérialisation table exécute le calcul complet à la construction et met la table obtenue à disposition.

@@ -1,5 +1,7 @@
 # Corrigé · Choisir la dernière version valide
 
+[Lire le cours](../../../cours/integration/snowflake-airflow/07_transformations-snowflake.md)
+
 **Bonne réponse** · C
 
 - **A. Fausse.** Écarter la version de 10 h comme doublon et rejeter celle de 11 h pour son montant. Ce résultat ferait primer le classement avant la validation. La version de 11 h est exclue avant de comparer les versions.

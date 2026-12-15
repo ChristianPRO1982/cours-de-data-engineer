@@ -1,5 +1,7 @@
 # Corrigé · Le résultat du second lot
 
+[Lire le cours](../../../cours/projets/chaine-de-donnees-fin-de-cycle/architecture-et-flux.md)
+
 **Bonne réponse** · B
 
 - **A. Fausse.** Quatre ventes publiées, pour un total de 80 €. Ce total compterait V101 et V102 à chaque passage. Le chargement reconnaît les ventes déjà présentes.

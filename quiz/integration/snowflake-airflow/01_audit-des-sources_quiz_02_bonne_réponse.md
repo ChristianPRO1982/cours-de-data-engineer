@@ -1,5 +1,7 @@
 # Corrigé · Vérifier la période du lot
 
+[Lire le cours](../../../cours/integration/snowflake-airflow/01_audit-des-sources.md)
+
 **Bonne réponse** · B
 
 - **A. Fausse.** Classer la ligne en janvier puisque le nom du fichier fixe aussi la date métier. Le mois déclaré et la date de commande sont deux informations distinctes. Le nom du fichier sert à vérifier la concordance.

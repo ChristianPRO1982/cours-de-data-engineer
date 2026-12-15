@@ -1,5 +1,7 @@
 # Corrigé · Du Jinja au résultat
 
+[Lire le cours](../../../cours/integration/dbt/08_macros.md)
+
 **Bonne réponse** · A
 
 - **A. Juste.** dbt produit l’expression SQL à la compilation, puis la base calcule paid en exécutant le SQL sur la ligne. La macro génère le SQL. trim et lower s’appliquent aux données lors de l’exécution par la base.

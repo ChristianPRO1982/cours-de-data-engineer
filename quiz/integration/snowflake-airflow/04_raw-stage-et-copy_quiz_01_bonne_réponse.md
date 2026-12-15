@@ -1,5 +1,7 @@
 # Corrigé · Du fichier déposé à la table
 
+[Lire le cours](../../../cours/integration/snowflake-airflow/04_raw-stage-et-copy.md)
+
 **Bonne réponse** · A
 
 - **A. Juste.** Exécuter `COPY INTO` vers la table RAW avec le format CSV convenu. La copie lit le fichier selon le format et écrit ses lignes dans la table cible.

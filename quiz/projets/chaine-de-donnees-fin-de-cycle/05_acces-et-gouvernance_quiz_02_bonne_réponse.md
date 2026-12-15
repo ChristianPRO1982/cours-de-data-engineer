@@ -1,5 +1,7 @@
 # Corrigé · Une donnée effacée peut réapparaître
 
+[Lire le cours](../../../cours/projets/chaine-de-donnees-fin-de-cycle/05_acces-et-gouvernance.md)
+
 **Bonnes réponses** · A, D
 
 - **A. Juste.** Réappliquer la décision d’effacement avant de rouvrir une base restaurée. La restauration d’une archive antérieure peut réintroduire les versions de C01.

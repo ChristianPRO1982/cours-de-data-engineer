@@ -1,5 +1,7 @@
 # Corrigé · Une table brute change de schéma
 
+[Lire le cours](../../../cours/integration/dbt/02_sources.md)
+
 **Bonne réponse** · A
 
 - **A. Juste.** Remplacer le schéma raw par landing et conserver les noms déclarés incoming et orders. Le champ schema situe la table, tandis que les arguments de source() utilisent les noms déclarés.

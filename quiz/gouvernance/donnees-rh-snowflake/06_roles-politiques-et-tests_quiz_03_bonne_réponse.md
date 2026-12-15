@@ -1,5 +1,7 @@
 # Corrigé · Les contrôles après remplacement de la dimension
 
+[Lire le cours](../../../cours/gouvernance/donnees-rh-snowflake/06_roles-politiques-et-tests.md)
+
 **Bonnes réponses** · B, D
 
 - **A. Fausse.** Comparer les noms des colonnes avant et après le remplacement. La structure peut rester identique alors que les politiques attachées ou les privilèges diffèrent.

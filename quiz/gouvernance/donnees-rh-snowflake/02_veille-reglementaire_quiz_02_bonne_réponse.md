@@ -1,5 +1,7 @@
 # Corrigé · Les éléments d’une fiche sur les transferts
 
+[Lire le cours](../../../cours/gouvernance/donnees-rh-snowflake/02_veille-reglementaire.md)
+
 **Bonne réponse** · B
 
 - **A. Fausse.** Les rôles métier, les colonnes masquées et les résultats des tests. Ces éléments aident à démontrer la limitation de l’exposition. Ils ne décrivent pas à eux seuls les transferts éventuels.

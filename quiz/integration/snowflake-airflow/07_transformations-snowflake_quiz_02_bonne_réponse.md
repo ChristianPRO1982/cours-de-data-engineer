@@ -1,5 +1,7 @@
 # Corrigé · Réconcilier les décisions et les lignes
 
+[Lire le cours](../../../cours/integration/snowflake-airflow/07_transformations-snowflake.md)
+
 **Bonne réponse** · A
 
 - **A. Juste.** Trois acceptées, deux rejets métier et un doublon écarté. Les trois catégories reconstituent le volume brut et distinguent la non-conformité de la sélection entre versions.

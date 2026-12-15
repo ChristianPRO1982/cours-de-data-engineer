@@ -1,5 +1,7 @@
 # Corrigé · Les copies encore récupérables
 
+[Lire le cours](../../../cours/gouvernance/donnees-rh-snowflake/07_conservation-et-purge.md)
+
 **Bonnes réponses** · A, C
 
 - **A. Juste.** Il faut examiner séparément l’export et son cycle de conservation. Un export a son propre cycle. Le relevé de purge des tables courantes ne couvre pas cet emplacement.

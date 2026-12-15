@@ -1,5 +1,7 @@
 # Corrigé · Le relevé d’un échec
 
+[Lire le cours](../../../cours/gouvernance/donnees-rh-snowflake/08_qualite-et-taches.md)
+
 **Bonne réponse** · A
 
 - **A. Juste.** Le journal caractérise l’écart et l’historique situe l’arrêt avant la publication. Le compteur décrit l’écart à la règle. L’état des tâches montre jusqu’où le traitement est allé.

@@ -1,5 +1,7 @@
 # Corrigé · Bloquer un lot sans commande valide
 
+[Lire le cours](../../../cours/integration/snowflake-airflow/08_marts-et-qualite.md)
+
 **Bonne réponse** · B
 
 - **A. Fausse.** Deux commandes pour 40 €, puisque le contrôle retire le lot de février du résultat publié. Ce résultat supposerait une publication partielle. L’échec du contrôle bloque la publication du passage.

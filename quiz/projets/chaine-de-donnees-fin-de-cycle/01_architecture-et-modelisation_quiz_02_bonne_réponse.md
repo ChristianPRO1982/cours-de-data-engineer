@@ -1,5 +1,7 @@
 # Corrigé · Du fait au libellé de catégorie
 
+[Lire le cours](../../../cours/projets/chaine-de-donnees-fin-de-cycle/01_architecture-et-modelisation.md)
+
 **Bonne réponse** · C
 
 - **A. Fausse.** Joindre la version du produit, puis lire le libellé dans cette même dimension. Le schéma en flocon place le libellé dans la dimension catégorie distincte.

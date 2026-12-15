@@ -1,5 +1,7 @@
 # Corrigé · Observer un changement de statut
 
+[Lire le cours](../../../cours/integration/dbt/10_snapshots.md)
+
 **Bonne réponse** · D
 
 - **A. Fausse.** La version paid seule, car l’état courant remplace l’état précédent dans le snapshot. La source présente l’état courant. Le snapshot garde la version pending observée auparavant et enregistre la nouvelle version.

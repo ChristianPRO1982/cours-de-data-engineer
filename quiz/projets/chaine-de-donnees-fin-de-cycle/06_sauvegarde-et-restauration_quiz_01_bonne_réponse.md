@@ -1,5 +1,7 @@
 # Corrigé · Ce que contient une archive
 
+[Lire le cours](../../../cours/projets/chaine-de-donnees-fin-de-cycle/06_sauvegarde-et-restauration.md)
+
 **Bonne réponse** · B
 
 - **A. Fausse.** Les snapshots et la table de faits sont dans les deux bases. L’export du schéma `snapshots` ne contient pas les tables du mart.

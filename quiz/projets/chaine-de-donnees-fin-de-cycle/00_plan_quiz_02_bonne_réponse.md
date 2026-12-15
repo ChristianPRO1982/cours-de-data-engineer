@@ -1,5 +1,7 @@
 # Corrigé · Du contrôle du lot au contrôle du service
 
+[Lire le cours](../../../cours/projets/chaine-de-donnees-fin-de-cycle/00_plan.md)
+
 **Bonnes réponses** · A, C
 
 - **A. Juste.** La couverture finale des ventes acceptées est de 100 %. Les deux identifiants présents dans la base opérationnelle figurent dans l’entrepôt.

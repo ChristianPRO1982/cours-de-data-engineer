@@ -1,5 +1,7 @@
 # Corrigé · De la copie de travail à l’analyse
 
+[Lire le cours](../../../cours/projets/chaine-de-donnees-fin-de-cycle/architecture-et-flux.md)
+
 **Bonne réponse** · B
 
 - **A. Fausse.** Dans `staging`, qui publie la table des faits dès la copie. La copie alimente les transformations. Elle représente l’état opérationnel de travail.

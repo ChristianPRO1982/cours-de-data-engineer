@@ -1,5 +1,7 @@
 # Corrigé · Vérifier le périmètre du rôle analyste
 
+[Lire le cours](../../../cours/projets/chaine-de-donnees-fin-de-cycle/05_acces-et-gouvernance.md)
+
 **Bonnes réponses** · C, D
 
 - **A. Fausse.** La modification de `mart.dim_categorie` est autorisée. Le rôle a des droits de lecture sur le mart. Modifier une catégorie demande un droit d’écriture.
