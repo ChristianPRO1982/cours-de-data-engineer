@@ -43,8 +43,12 @@ Ajoute une ligne par support dans l’ordre de lecture. Si une fiche de départ 
 
 <Explique les étapes qui mènent au résultat. Présente la sortie et indique ce qu’elle permet de comprendre.>
 
-[Parcours de lecture](00_plan.md)
+[<Titre du support précédent>](<fichier-précédent>.md) - [PLAN](00_plan.md) - [<Titre du support suivant>](<fichier-suivant>.md)
+
+[Faire le quiz](../../../quiz/<thème>/<cours>/01_<nom-du-chapitre>_quiz_01.md)
 ```
+
+Les liens précédent et suivant reprennent les titres et les fichiers des supports voisins dans l’ordre du plan. Au premier ou au dernier support, omets le lien qui n’a pas de voisin et son séparateur. Garde toujours le lien « PLAN ». Si le quiz existe, place « Faire le quiz » sur la dernière ligne, après une ligne vide. La seconde étape ajoute ce lien lorsque le quiz est créé.
 
 Ajoute les sections nécessaires selon le sujet. Un tableau, un schéma ou un court extrait commenté peut remplacer le tableau d’exemple si cela facilite la lecture. Chaque exemple va jusqu’au résultat. Si une section s’ouvre sur une question pédagogique, son explication apporte la réponse sur la même page.
 
