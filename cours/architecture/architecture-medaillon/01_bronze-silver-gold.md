@@ -46,3 +46,5 @@ Une ligne Gold représente un **jour**. Le résultat sert au suivi de l’activi
 2. La responsable voit 100 € le 6 juin. Quels relevés permettent d’expliquer l’écart et quel montant faut-il publier selon la règle du cas ?
 
 [Parcours de lecture](00_plan.md) · [Réponses](07_reponses.md#01--bronze-silver-et-gold)
+
+[Faire le quiz](../../../quiz/architecture/architecture-medaillon/01_bronze-silver-gold_quiz_01.md)

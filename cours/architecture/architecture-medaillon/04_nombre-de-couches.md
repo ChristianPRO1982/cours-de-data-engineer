@@ -32,3 +32,5 @@ Compter les produits et compter les couches répondent à deux questions différ
 2. Pourquoi le référentiel client du tableau peut-il justifier une couche propre alors que le projet de suivi des colis présente deux sorties dans une même couche ?
 
 [Parcours de lecture](00_plan.md) · [Réponses](07_reponses.md#04--nombre-de-couches)
+
+[Faire le quiz](../../../quiz/architecture/architecture-medaillon/04_nombre-de-couches_quiz_01.md)

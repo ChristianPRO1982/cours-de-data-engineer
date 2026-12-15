@@ -17,3 +17,5 @@ Ce parcours s’adresse aux data engineers qui veulent expliquer et défendre un
 Commence par [les trois couches dans un cas de vente](01_bronze-silver-gold.md) pour repérer ce que chaque couche fournit et à qui, avant de comparer d’autres découpages.
 
 [Catalogue des cours](../../../README.md#choisir-un-cours)
+
+[Faire le quiz](../../../quiz/architecture/architecture-medaillon/00_plan_quiz_01.md)

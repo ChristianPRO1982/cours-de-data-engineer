@@ -56,3 +56,5 @@ Dans les deux projets, on peut retrouver la donnée reçue, s’accorder sur un 
 2. Quelle capture permet d’affirmer que la révision se fait sur rendez-vous ? Que peut afficher l’interface du graphe à partir de la seule relation concernant L1 ?
 
 [Parcours de lecture](00_plan.md) · [Réponses](07_reponses.md#06--rag-et-graphe-de-connaissances)
+
+[Faire le quiz](../../../quiz/architecture/architecture-medaillon/06_rag-et-graphe-de-connaissances_quiz_01.md)

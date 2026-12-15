@@ -45,3 +45,5 @@ Dans ce projet, le commerce consulte une vue actualisée chaque matin. La financ
 2. L’équipe finance doit expliquer les 160 € d’avril. Quelles pièces peut-elle retrouver dans le socle ? Que prévoit le projet si une facture d’avril arrive après la validation du tableau ?
 
 [Parcours de lecture](00_plan.md) · [Réponses](07_reponses.md#03--bi-et-décisions-métier)
+
+[Faire le quiz](../../../quiz/architecture/architecture-medaillon/03_bi-et-decisions-metier_quiz_01.md)

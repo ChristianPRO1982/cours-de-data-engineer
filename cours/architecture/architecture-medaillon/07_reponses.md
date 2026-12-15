@@ -31,3 +31,5 @@
 2. La capture P1, à l’origine du document D1, indique « sur rendez-vous ». La relation du graphe permet d’afficher que L1 propose la révision de vélos. Pour afficher la condition, l’interface doit consulter le document qui l’étaye ou le graphe doit être enrichi avec cette information.
 
 [Parcours de lecture](00_plan.md)
+
+[Faire le quiz](../../../quiz/architecture/architecture-medaillon/07_reponses_quiz_01.md)

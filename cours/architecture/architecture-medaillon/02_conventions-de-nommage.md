@@ -43,3 +43,5 @@ En arrivant dans un projet, demande un exemple de donnée publiée, le nom de so
 2. Si un deuxième produit doit reprendre la même règle de regroupement des canaux et le même détail réuni, quel point doit clarifier l’équipe B ?
 
 [Parcours de lecture](00_plan.md) · [Réponses](07_reponses.md#02--conventions-de-nommage)
+
+[Faire le quiz](../../../quiz/architecture/architecture-medaillon/02_conventions-de-nommage_quiz_01.md)

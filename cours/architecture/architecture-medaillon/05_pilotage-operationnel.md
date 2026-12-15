@@ -44,3 +44,5 @@ La liste opérationnelle et le bilan ont chacun leur rythme de publication, leur
 2. Quel résultat la responsable régionale lirait-elle pour le dépôt Nord si le bilan utilisait l’heure de réception comme heure de livraison ? Quelle règle l’équipe a-t-elle retenue à la place ?
 
 [Parcours de lecture](00_plan.md) · [Réponses](07_reponses.md#05--pilotage-opérationnel)
+
+[Faire le quiz](../../../quiz/architecture/architecture-medaillon/05_pilotage-operationnel_quiz_01.md)
