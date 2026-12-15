@@ -114,10 +114,6 @@ La fiche illustre le prérequis dans un autre domaine. Dans les deux exemples, l
 
 ![Fiche 4 sur l’ontologie](KOS%20-%20fiche%204.png)
 
-## Questions de compréhension
+[Plan de lecture](00_plan.md) · [Chapitre suivant](05_graphe-de-connaissances.md)
 
-1. Quels deux énoncés permettent de déduire que `Code` est une `EpreuveReference` ? Cette déduction utilise-t-elle la propriété `exigeReussitePrealable` ?
-2. Pourquoi le contrôle fictif donne-t-il deux verdicts différents pour B et C ? Que donnerait-il pour une réussite documentée le même jour que le passage pratique ?
-3. Le candidat A déclare une réussite le 5 mars et l’export affiche le 6 mars. Que faut-il vérifier avant de conclure à un conflit sur la date du passage ? Quelle source peut attester le résultat dans le scénario ?
-
-[Plan de lecture](00_plan.md) · [Chapitre suivant](05_graphe-de-connaissances.md) · [Corrigé](06_corriges.md#04--ontologie)
+[Faire le quiz](../../../quiz/organisation-des-connaissances/modelisation-semantique/04_ontologie_quiz_01.md)

@@ -42,9 +42,6 @@ Dans une intégration de données, on peut stocker une ligne par concept et, dan
 
 ![Fiche 1 sur le glossaire et le vocabulaire contrôlé](KOS%20-%20fiche%201.png)
 
-## Questions de compréhension
+[Plan de lecture](00_plan.md) · [Chapitre suivant](02_taxonomie.md)
 
-1. Quel concept faut-il attribuer à « présenter son permis » dans le catalogue ? Que faire si la source fournit seulement « permis » ?
-2. Pendant le test de renommage, quelle valeur reste dans la liaison entre `DOC-PRATIQUE` et le concept ? À quoi servirait une note de portée pour `C-CODE` ?
-
-[Plan de lecture](00_plan.md) · [Chapitre suivant](02_taxonomie.md) · [Corrigé](06_corriges.md#01--glossaire-et-vocabulaire-contrôlé)
+[Faire le quiz](../../../quiz/organisation-des-connaissances/modelisation-semantique/01_glossaire_quiz_01.md)

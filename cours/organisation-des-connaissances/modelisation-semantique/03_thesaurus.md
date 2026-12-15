@@ -68,9 +68,6 @@ Supposons que l’équipe publie aussi l’association `C-PRATIQUE ↔ C-TITRE` 
 
 ![Fiche 3 sur le thésaurus](KOS%20-%20fiche%203.png)
 
-## Questions de compréhension
+[Plan de lecture](00_plan.md) · [Chapitre suivant](04_ontologie.md)
 
-1. Par quel chemin la recherche « code » retrouve-t-elle `DOC-CODE`, puis propose-t-elle `DOC-PRATIQUE` ?
-2. Quel lien SKOS décrit `C-EX-CONDUITE` depuis `C-CODE` ? Si `C-PRATIQUE` est associé à `C-TITRE`, à quelle profondeur RT peut-on atteindre `C-TITRE` depuis `C-CODE` ? Ce chemin implique-t-il une association directe ?
-
-[Plan de lecture](00_plan.md) · [Chapitre suivant](04_ontologie.md) · [Corrigé](06_corriges.md#03--thésaurus)
+[Faire le quiz](../../../quiz/organisation-des-connaissances/modelisation-semantique/03_thesaurus_quiz_01.md)

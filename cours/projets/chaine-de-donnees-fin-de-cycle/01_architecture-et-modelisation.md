@@ -26,7 +26,7 @@ erDiagram
     DIM_CATEGORIE ||--o{ DIM_PRODUIT : categorie_id
 ```
 
-## Étude de cas · suivre une vente
+## Exemple commenté · suivre une vente
 
 Après le lot 2, l’entrepôt contient ces extraits. Dans la table de faits, les clés de version ont été attribuées lors du chargement.
 
@@ -41,27 +41,9 @@ Après le lot 2, l’entrepôt contient ces extraits. Dans la table de faits, le
 | `PR201` | `P10` | `K01` |
 | `PR102` | `P20` | `K01` |
 
-La catégorie `K01` porte le libellé « Accessoires ». Retrouve la catégorie de `V101`. Explique pourquoi une jointure sur le seul identifiant métier `P10` pourrait transformer un montant de 24 € en 48 € si tu agrèges les lignes obtenues.
-
-<details>
-<summary>Corrigé</summary>
+La catégorie `K01` porte le libellé « Accessoires ».
 
 `V101` désigne la version `PR201`, rattachée à `K01`. Une jointure sur `P10` rencontrerait deux versions produit et produirait deux lignes de 24 €. La jointure sur `produit_sk` garde une seule ligne au grain de la vente.
-
-</details>
-
-## Questions d’oral
-
-1. Pourquoi une jointure entre les faits et la dimension client sur `client_id` risque-t-elle de multiplier les lignes ?
-2. Où lire le libellé de catégorie d’une vente ?
-
-<details>
-<summary>Réponses</summary>
-
-1. Un `client_id` peut correspondre à plusieurs versions. La clé `client_sk` de la vente sélectionne une version précise.
-2. Partir de la vente, joindre la version du produit, puis la catégorie par `categorie_id`.
-
-</details>
 
 [Précédent](architecture-et-flux.md) · [Plan](00_plan.md) · [Suite](02_etl-et-qualite.md)
 

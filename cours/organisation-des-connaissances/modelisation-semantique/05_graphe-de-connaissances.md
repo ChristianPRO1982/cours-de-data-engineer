@@ -85,7 +85,7 @@ ORDER BY ?candidat
 
 B apparaît parce que sa réussite au code est documentée. La requête ne compare pas sa date à celle du passage pratique. Pour appliquer la convention fictive du chapitre précédent, il faut aussi retrouver le passage pratique du même candidat et comparer les dates. Pour C, le graphe documente le passage pratique avec `PIECE-PR-C`. Aucun passage du code ne correspond au motif de la requête. Le résultat laisse la réussite au code de C indéterminée.
 
-La requête produit une ligne par correspondance du motif et affiche seulement le candidat, la date et la pièce. Sur ce jeu, chaque réussite a une seule pièce. Avec des passages répétés ou plusieurs pièces par résultat, un candidat peut apparaître plusieurs fois. Deux passages distincts peuvent même produire deux lignes identiques si les trois colonnes affichées ont les mêmes valeurs.
+La requête produit une ligne par correspondance du motif et affiche seulement le candidat, la date et la pièce. Sur ce jeu, chaque réussite a une seule pièce. Si une deuxième pièce distincte est reliée à `CODE-A` par `justifiePar`, la requête renvoie deux lignes pour A, avec deux valeurs différentes dans la colonne `piece`. Deux passages distincts peuvent aussi produire deux lignes identiques si les trois colonnes affichées ont les mêmes valeurs.
 
 ## Suivre les dates et la provenance
 
@@ -114,7 +114,7 @@ ex:TypeDeduitCode-v1 a prov:Entity ;  # Code est une EpreuveReference
     prov:wasGeneratedBy ex:CalculTypes-v1 .
 ```
 
-Le chemin du résultat vers l’activité et ses entrées permet de désigner les conclusions à réévaluer si le type déclaré ou l’axiome change. Par exemple, si une version de l’ontologie retire l’axiome de sous-classe, cette justification disparaît. Il faut recalculer la conclusion à partir des prémisses encore valides. Une autre prémisse pourrait éventuellement justifier le même type.
+Depuis `TypeDeduitCode-v1`, `prov:wasGeneratedBy` mène à l’activité de calcul. En suivant `prov:used`, on retrouve les deux prémisses versionnées, `TypeCode-v1` et `AxiomeTypes-v1`. Si une version de l’ontologie retire l’axiome de sous-classe, cette justification disparaît. Il faut recalculer la conclusion à partir des prémisses encore valides. Une autre prémisse pourrait éventuellement justifier le même type.
 
 ## Piloter l’exploration du graphe
 
@@ -138,10 +138,6 @@ Lorsqu’une inférence est souvent demandée, on peut la **matérialiser**, c�
 
 ![Fiche 5 sur le graphe de connaissances](KOS%20-%20fiche%205.png)
 
-## Questions de compréhension
+[Plan de lecture](00_plan.md)
 
-1. Pourquoi le candidat B figure-t-il dans le résultat SPARQL malgré son verdict au chapitre précédent ? Quel triplet permet de retrouver sa pièce de réussite au code ?
-2. Que peut-on établir sur C à partir du graphe et du résultat de la requête ? Si une deuxième pièce justifiait `CODE-A`, combien de lignes la requête renverrait-elle pour A ?
-3. Le relevé donne deux dates pour le résultat de A, le 5 et le 6 mars. À quoi correspondent-elles ? Quelles entrées faut-il retrouver pour réévaluer le type inféré de `Code` si l’axiome change ?
-
-[Plan de lecture](00_plan.md) · [Corrigé](06_corriges.md#05--graphe-de-connaissances)
+[Faire le quiz](../../../quiz/organisation-des-connaissances/modelisation-semantique/05_graphe-de-connaissances_quiz_01.md)

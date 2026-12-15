@@ -1,4 +1,4 @@
-i# Un socle pour deux décisions
+# Un socle pour deux décisions
 
 [Lire le cours](../../../cours/architecture/architecture-medaillon/00_plan.md)
 

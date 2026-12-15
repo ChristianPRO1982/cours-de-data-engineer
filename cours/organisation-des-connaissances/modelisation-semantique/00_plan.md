@@ -1,6 +1,6 @@
 # Glossaire, taxonomie, thésaurus, ontologie et graphe de connaissances
 
-Ce cours complète un cursus de data engineering. Il suppose de savoir lire des tables, des clés et des jointures. Prévois 60 à 90 minutes pour lire les cinq chapitres et répondre aux questions. Les données, les schémas et les résultats commentés figurent dans les chapitres.
+Ce cours complète un cursus de data engineering. Il suppose de savoir lire des tables, des clés et des jointures. Prévois 60 à 90 minutes pour lire les cinq chapitres. Les données, les schémas et les résultats commentés figurent dans les chapitres.
 
 ## Le catalogue fictif
 
@@ -20,7 +20,7 @@ En suivant le même exemple, tu sauras choisir une représentation selon la ques
 | [04 · Ontologie](04_ontologie.md) | Comment distinguer une assertion, une preuve, une inférence et une décision métier | Un type déduit, trois verdicts sur pièces et des exemples de conflits documentaires |
 | [05 · Graphe de connaissances](05_graphe-de-connaissances.md) | Comment interroger les passages, retrouver leurs sources et retracer une inférence | Les résultats SPARQL, un relevé de dates et les prémisses reliées à une inférence avec PROV-O |
 
-Chaque chapitre se termine par des questions. Après ta lecture, tu peux confronter tes réponses aux [corrigés commentés](06_corriges.md).
+Commence par le [glossaire et le vocabulaire contrôlé](01_glossaire.md) pour distinguer un terme, son sens dans le catalogue et l’identifiant qui le représente.
 
 ## Repères pour la synthèse
 
@@ -29,3 +29,7 @@ L’infographie présente les cinq notions dans un ordre de découverte. Dans un
 ![Synthèse des cinq formes d’organisation des connaissances](KOS%20-%20summary.png)
 
 Le cours s’appuie sur quatre recommandations du W3C. SKOS fournit un vocabulaire pour représenter des systèmes d’organisation des connaissances comme les taxonomies et les thésaurus. RDF définit le modèle de triplets utilisé dans les exemples. OWL 2 donne un sens formel aux axiomes du domaine, et SPARQL sert à interroger les données RDF. [Référence SKOS](https://www.w3.org/TR/skos-reference/) · [Concepts RDF 1.1](https://www.w3.org/TR/rdf11-concepts/) · [Présentation d’OWL 2](https://www.w3.org/TR/owl-overview/) · [Langage de requête SPARQL 1.1](https://www.w3.org/TR/sparql11-query/)
+
+[Catalogue des cours](../../../README.md#choisir-un-cours)
+
+[Faire le quiz](../../../quiz/organisation-des-connaissances/modelisation-semantique/00_plan_quiz_01.md)

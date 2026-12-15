@@ -16,4 +16,6 @@ Commence par la [synthèse du cas et les données de départ](architecture-et-fl
 
 [Catalogue des cours](../../../README.md#choisir-un-cours)
 
+[Préparer la soutenance](../../../quiz/projets/chaine-de-donnees-fin-de-cycle/preparation-soutenance.md)
+
 [Faire le quiz](../../../quiz/projets/chaine-de-donnees-fin-de-cycle/00_plan_quiz_01.md)

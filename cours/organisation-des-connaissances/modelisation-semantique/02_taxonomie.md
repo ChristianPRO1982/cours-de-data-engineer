@@ -25,7 +25,7 @@ Documents français [collection]
 | `C-EX-CONDUITE` | `C-PRATIQUE` |
 | `C-DEM-CONDUITE` | `C-TITRE` |
 
-Dans cette table, une ligne stocke une relation directe. Pour retrouver les enfants directs de `C-EXAMENS`, prends les lignes dont il est le parent. Pour trouver ses descendants, suis chaque branche jusqu’à son extrémité. `C-CODE` apparaît après deux liens. À l’inverse, remonter de `C-CODE` à `C-EXAMENS` donne un fil d’Ariane qui permet de situer l’épreuve.
+Dans cette table, une ligne stocke une relation directe. Les lignes dont le parent est `C-EXAMENS` donnent ses deux enfants directs, `C-EX-CONDUITE` et `C-EX-LANGUE`. En suivant la première branche, on atteint `C-CODE` après deux liens. À l’inverse, remonter de `C-CODE` à `C-EXAMENS` donne un fil d’Ariane qui permet de situer l’épreuve.
 
 La lecture des liens dépend de la convention adoptée. Une hiérarchie générique peut exprimer « est une sorte de », comme une épreuve de langue parmi les examens. D’autres classements organisent des parties d’un ensemble, comme une annexe au sein d’un dossier. Le catalogue du cours emploie la relation plus générale « rubrique spécialisée de ». Les deux épreuves y sont voisines. Un ordre de passage demanderait une autre relation.
 
@@ -47,9 +47,6 @@ En data engineering, une table de concepts et une table de liens acceptent natur
 
 ![Fiche 2 sur la taxonomie](KOS%20-%20fiche%202.png)
 
-## Questions de compréhension
+[Plan de lecture](00_plan.md) · [Chapitre suivant](03_thesaurus.md)
 
-1. Quels sont les enfants directs de `C-EXAMENS` ? Par quel chemin `C-CODE` est-il accessible depuis cette rubrique ?
-2. Quel chemin la ligne supplémentaire ouvre-t-elle vers `C-CODE` ? Combien d’identifiants faut-il pour représenter l’épreuve du code dans cette variante ?
-
-[Plan de lecture](00_plan.md) · [Chapitre suivant](03_thesaurus.md) · [Corrigé](06_corriges.md#02--taxonomie)
+[Faire le quiz](../../../quiz/organisation-des-connaissances/modelisation-semantique/02_taxonomie_quiz_01.md)
