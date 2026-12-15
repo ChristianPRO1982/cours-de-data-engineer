@@ -7,4 +7,4 @@
 - **C. Juste.** Joindre la version du produit, puis la catégorie par `categorie_id`. La vente désigne une version précise, qui porte la clé de sa catégorie. Le libellé est dans la dimension catégorie.
 - **D. Fausse.** Joindre la catégorie directement par `produit_sk`, puis lire son libellé. Cette clé identifie une version produit. La relation vers la catégorie utilise `categorie_id`.
 
-[Question suivante](02_etl-et-qualite_quiz_01.md)
+[Lire la suite du cours](../../../cours/projets/chaine-de-donnees-fin-de-cycle/02_etl-et-qualite.md)

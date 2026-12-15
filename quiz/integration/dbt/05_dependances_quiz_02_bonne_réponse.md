@@ -7,4 +7,4 @@
 - **C. Juste.** Deux lignes, avec un compte de 2 pour paid et de 1 pour pending. Le regroupement forme un groupe par statut et count(*) compte les lignes de chaque groupe.
 - **D. Fausse.** Une ligne, avec un compte total de 3 tous statuts confondus. Ce serait un décompte global. group by status sépare paid de pending.
 
-[Question suivante](06_tests_quiz_01.md)
+[Lire la suite du cours](../../../cours/integration/dbt/06_tests.md)

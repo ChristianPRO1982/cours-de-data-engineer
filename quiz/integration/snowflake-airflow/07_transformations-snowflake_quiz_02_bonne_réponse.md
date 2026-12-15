@@ -7,4 +7,4 @@
 - **C. Fausse.** Trois acceptées, un rejet métier et deux doublons écartés. Les deux violations du contrat relèvent des rejets métier. Une seule ligne est écartée lors du classement des versions.
 - **D. Fausse.** Trois acceptées, trois rejets métier et aucun doublon écarté. L’ancienne version respecte le contrat. Son exclusion vient du classement des versions valides.
 
-[Question suivante](08_marts-et-qualite_quiz_01.md)
+[Lire la suite du cours](../../../cours/integration/snowflake-airflow/08_marts-et-qualite.md)

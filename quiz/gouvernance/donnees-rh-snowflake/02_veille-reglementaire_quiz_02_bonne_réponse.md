@@ -7,4 +7,4 @@
 - **C. Fausse.** Les grains des tables, les jointures et les compteurs du dernier lot. Ces informations expliquent l’organisation du flux technique. La décision sur les transferts demande d’identifier qui reçoit les données ou y accède.
 - **D. Fausse.** Les catégories de documents, les durées retenues et les points de départ. Ces éléments servent à documenter la conservation. Le volet transferts examine les destinataires et les accès.
 
-[Question suivante](03_inventaire-donnees-personnelles_quiz_01.md)
+[Lire la suite du cours](../../../cours/gouvernance/donnees-rh-snowflake/03_inventaire-donnees-personnelles.md)

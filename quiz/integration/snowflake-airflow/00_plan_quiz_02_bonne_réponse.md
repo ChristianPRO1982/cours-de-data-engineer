@@ -7,4 +7,4 @@
 - **C. Fausse.** Le compteur de copie renseigne sur la validité métier de toutes les lignes de février. Zéro ajout décrit l’effet de la seconde copie. La validité du montant ou du canal se vérifie dans les décisions métier.
 - **D. Juste.** Le passage de six lignes à trois commandes s’explique par les décisions de transformation. La transformation accepte trois lignes, rejette deux lignes non conformes et écarte une ancienne version.
 
-[Question suivante](01_audit-des-sources_quiz_01.md)
+[Lire la suite du cours](../../../cours/integration/snowflake-airflow/01_audit-des-sources.md)

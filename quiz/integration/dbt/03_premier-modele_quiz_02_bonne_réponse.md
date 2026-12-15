@@ -7,4 +7,4 @@
 - **C. Juste.** Un contrôle d’unicité sur order_id permet de détecter la répétition de 102. L’unicité vérifie la clé du grain visé sur les données observées.
 - **D. Fausse.** La normalisation combine les deux lignes de 102 si elles obtiennent le même statut. La normalisation change la valeur du statut. La requête ne contient aucune opération qui fusionne les lignes.
 
-[Question suivante](04_materialisations_quiz_01.md)
+[Lire la suite du cours](../../../cours/integration/dbt/04_materialisations.md)

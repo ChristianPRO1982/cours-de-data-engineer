@@ -7,4 +7,4 @@
 - **C. Juste.** Elle dépend des privilèges du rôle Analyse sur les objets concernés. Le warehouse fournit le calcul. Les privilèges des rôles déterminent les actions autorisées sur les objets.
 - **D. Fausse.** Elle découle du droit de lecture sur la dimension issue de RAW. L’autorisation porte sur l’objet publié. Sa provenance ne confère pas d’accès aux objets sources.
 
-[Question suivante](02_veille-reglementaire_quiz_01.md)
+[Lire la suite du cours](../../../cours/gouvernance/donnees-rh-snowflake/02_veille-reglementaire.md)

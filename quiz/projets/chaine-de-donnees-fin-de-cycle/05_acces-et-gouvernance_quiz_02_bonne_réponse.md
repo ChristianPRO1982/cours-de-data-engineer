@@ -7,4 +7,4 @@
 - **C. Fausse.** Marquer l’ancien lot comme traité et le conserver tel quel parmi les fichiers rejouables. Le marqueur décrit l’état du lot. Tant que la ligne figure dans une source rejouable, une relance peut la réintroduire.
 - **D. Juste.** Retirer la ligne de C01 des fichiers qui peuvent être rejoués. Un rejeu peut relire le fichier et réintroduire le client dans la chaîne.
 
-[Question suivante](06_sauvegarde-et-restauration_quiz_01.md)
+[Lire la suite du cours](../../../cours/projets/chaine-de-donnees-fin-de-cycle/06_sauvegarde-et-restauration.md)

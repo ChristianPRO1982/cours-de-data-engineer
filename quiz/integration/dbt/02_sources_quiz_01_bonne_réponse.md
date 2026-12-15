@@ -7,4 +7,4 @@
 - **C. Fausse.** Remplacer le nom déclaré orders par landing et conserver le schéma raw. Le deuxième argument recherche le nom de table déclaré orders. Le déplacement concerne ici le schéma.
 - **D. Fausse.** Conserver la déclaration actuelle et choisir landing comme schéma d’écriture de la cible. Le schéma d’écriture des modèles et le schéma explicite de la source ont des rôles distincts. La déclaration désignerait encore raw.
 
-[Question suivante](03_premier-modele_quiz_01.md)
+[Lire la suite du cours](../../../cours/integration/dbt/03_premier-modele.md)

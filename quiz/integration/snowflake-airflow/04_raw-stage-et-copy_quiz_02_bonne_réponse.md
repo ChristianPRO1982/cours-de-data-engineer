@@ -7,4 +7,4 @@
 - **C. Juste.** Le nom du fichier source et le numéro de ligne dans ce fichier. Le nom désigne le fichier. Le numéro identifie l’emplacement de l’enregistrement dans ce fichier.
 - **D. Fausse.** Le numéro de ligne source et le nom de la table RAW cible. Les deux fichiers alimentent la même table et peuvent avoir le même numéro de ligne.
 
-[Question suivante](05_ingestion-python-et-rejeu_quiz_01.md)
+[Lire la suite du cours](../../../cours/integration/snowflake-airflow/05_ingestion-python-et-rejeu.md)

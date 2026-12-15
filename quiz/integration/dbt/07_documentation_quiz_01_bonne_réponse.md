@@ -7,4 +7,4 @@
 - **C. Fausse.** Vérifier que paid apparaît une seule fois dans orders_by_status et en déduire que les deux commandes sont distinctes. L’unicité du statut décrit le grain de l’agrégat. Deux lignes issues d’une même commande pourraient alimenter ce groupe.
 - **D. Fausse.** Vérifier que la fiche mentionne order_count et prendre cette description comme preuve de l’unicité des commandes. La description précise que le compteur porte sur des lignes. Le contrôle du grain fournit la preuve d’unicité sur ces données.
 
-[Question suivante](08_macros_quiz_01.md)
+[Lire la suite du cours](../../../cours/integration/dbt/08_macros.md)

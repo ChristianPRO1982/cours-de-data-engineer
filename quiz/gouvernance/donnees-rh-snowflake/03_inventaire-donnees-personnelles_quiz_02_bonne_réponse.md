@@ -7,4 +7,4 @@
 - **C. Fausse.** Le warehouse qui fournit le calcul pendant la transformation. Le warehouse fournit le calcul. L’emplacement à inventorier est celui des données ou de leur représentation.
 - **D. Juste.** L’export qui contient des lignes issues de la dimension. Le trajet des données se prolonge au-delà des objets de l’entrepôt quand un export est conservé.
 
-[Question suivante](04_chargement-et-transformations_quiz_01.md)
+[Lire la suite du cours](../../../cours/gouvernance/donnees-rh-snowflake/04_chargement-et-transformations.md)

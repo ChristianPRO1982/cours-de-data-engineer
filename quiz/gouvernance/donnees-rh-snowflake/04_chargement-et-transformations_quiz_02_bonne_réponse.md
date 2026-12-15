@@ -7,4 +7,4 @@
 - **C. Juste.** Les compteurs observés restent stables pour le rejeu de ce fichier. Les mesures avant et après sont identiques dans le scénario. La conclusion porte sur le fichier rejoué et les compteurs relevés.
 - **D. Fausse.** Les compteurs resteront stables pour tout nouvel export des mêmes sources. Un nouvel export peut contenir des changements ou des doublons. Son traitement appelle une règle distincte.
 
-[Question suivante](05_catalogue-et-tags_quiz_01.md)
+[Lire la suite du cours](../../../cours/gouvernance/donnees-rh-snowflake/05_catalogue-et-tags.md)

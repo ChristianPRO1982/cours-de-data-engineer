@@ -7,4 +7,4 @@
 - **C. Fausse.** Le 9 mars donne la date effective du déménagement. Le relevé date l’observation par dbt. Une date effective demanderait une information supplémentaire de la source.
 - **D. Juste.** Le 9 mars indique quand la nouvelle adresse a été observée. Le début de validité retrace le passage du snapshot. La date effective dépend de la source.
 
-[Question suivante](04_airflow-et-diagnostic_quiz_01.md)
+[Lire la suite du cours](../../../cours/projets/chaine-de-donnees-fin-de-cycle/04_airflow-et-diagnostic.md)

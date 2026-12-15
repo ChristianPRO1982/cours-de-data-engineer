@@ -7,4 +7,4 @@
 - **C. Juste.** Comparer V101 et V102 et leurs clés de dimension avec la référence. Les identifiants vérifient quelles ventes ont été retrouvées. Les clés vérifient leurs rattachements.
 - **D. Fausse.** Recompter les ventes et les versions après une seconde restauration. Le décompte peut confirmer la reproductibilité des volumes. Il ne vérifie ni l’identité des lignes ni leurs valeurs.
 
-[Question suivante](07_sla-et-soutenance_quiz_01.md)
+[Lire la suite du cours](../../../cours/projets/chaine-de-donnees-fin-de-cycle/07_sla-et-soutenance.md)

@@ -7,4 +7,4 @@
 - **C. Fausse.** Exiger l’unicité de l’identifiant de commande dans le fait avant la jointure. Le fait contient déjà une seule ligne. La duplication vient des deux correspondances dans la dimension.
 - **D. Juste.** Exiger l’unicité du code canal dans la dimension avant la jointure. L’égalité sur deux lignes du référentiel duplique le fait dans le résultat de jointure. L’unicité évite cette multiplication.
 
-[Question suivante](09_analyse-metier-sql_quiz_01.md)
+[Lire la suite du cours](../../../cours/integration/snowflake-airflow/09_analyse-metier-sql.md)

@@ -7,4 +7,4 @@
 - **C. Juste.** Le rapport d’exécution pour retrouver l’issue des ressources exécutées. Le rapport associe les résultats d’exécution aux ressources traitées.
 - **D. Fausse.** Le catalogue pour retrouver les statuts de réussite des tests exécutés. Le catalogue associe des métadonnées physiques à la documentation. Les statuts d’exécution figurent dans le rapport.
 
-[Question suivante](02_sources_quiz_01.md)
+[Lire la suite du cours](../../../cours/integration/dbt/02_sources.md)

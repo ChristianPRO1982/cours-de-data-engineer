@@ -7,4 +7,4 @@
 - **C. Fausse.** Un relevé des contrôles de qualité exécutés avant la dernière publication. Ce relevé renseigne sur les données candidates et leur publication. Le devenir des copies se vérifie dans l’inventaire.
 - **D. Juste.** Un inventaire des copies historiques, des exports et de leur état de conservation. L’inventaire suit les données au-delà de la dimension courante et permet d’examiner la récupération dans chaque emplacement.
 
-[Question suivante](01_preparer-environnement_quiz_01.md)
+[Lire la suite du cours](../../../cours/gouvernance/donnees-rh-snowflake/01_preparer-environnement.md)

@@ -7,4 +7,4 @@
 - **C. Fausse.** La version pending seule, car la clé 102 reste identique entre les observations. La clé stable permet de rattacher les versions à la même commande. Pour cette stratégie, l’avancement de updated_at déclenche la nouvelle version.
 - **D. Juste.** Les versions pending et paid. Le snapshot voit ces deux états, et updated_at a avancé pour la même clé lors de la seconde observation.
 
-[Question suivante](11_ci-cd_quiz_01.md)
+[Lire la suite du cours](../../../cours/integration/dbt/11_ci-cd.md)

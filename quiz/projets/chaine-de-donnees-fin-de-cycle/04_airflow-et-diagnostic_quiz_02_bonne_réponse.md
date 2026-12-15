@@ -7,4 +7,4 @@
 - **C. Fausse.** La première tentative est en `failed` et `.done` est présent. Le marqueur est celui attendu à la fin. L’état de la première tentative ne renseigne pas sur le résultat du rejeu.
 - **D. Juste.** Le rejeu est en `success` et `.done` est présent. L’état Airflow rend compte de l’exécution. Le marqueur confirme la publication de l’état du lot dans le dépôt.
 
-[Question suivante](05_acces-et-gouvernance_quiz_01.md)
+[Lire la suite du cours](../../../cours/projets/chaine-de-donnees-fin-de-cycle/05_acces-et-gouvernance.md)

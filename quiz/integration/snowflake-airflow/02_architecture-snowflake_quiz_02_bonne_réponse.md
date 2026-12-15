@@ -7,4 +7,4 @@
 - **C. Fausse.** `STAGING.STG_ORDERS`, qui normalise les codes et déduit le mois. Le staging prépare les lignes. Le choix de la version et les motifs figurent dans les décisions.
 - **D. Juste.** `INTERMEDIATE.ORDER_DECISIONS`, qui conserve une décision par ligne brute. Cette couche qualifie les lignes et départage les versions. Son grain permet de suivre le sort de chacune.
 
-[Question suivante](03_roles-et-authentification_quiz_01.md)
+[Lire la suite du cours](../../../cours/integration/snowflake-airflow/03_roles-et-authentification.md)

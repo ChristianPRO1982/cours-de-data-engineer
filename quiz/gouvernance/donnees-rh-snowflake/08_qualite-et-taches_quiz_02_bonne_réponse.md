@@ -7,4 +7,4 @@
 - **C. Fausse.** Les deux traces confirment que la dernière version publiée a été corrigée. Les traces documentent l’échec du lot candidat. Une correction et une nouvelle publication demanderaient des événements supplémentaires.
 - **D. Fausse.** Le journal situe l’arrêt et l’historique identifie la règle sur les heures. Les deux traces ont des rôles complémentaires. Le compteur est associé à la règle et l’historique documente la progression des tâches.
 
-[Question suivante](09_audit-et-registre_quiz_01.md)
+[Lire la suite du cours](../../../cours/gouvernance/donnees-rh-snowflake/09_audit-et-registre.md)

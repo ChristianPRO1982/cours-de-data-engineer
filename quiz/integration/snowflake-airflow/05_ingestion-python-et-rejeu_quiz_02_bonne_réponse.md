@@ -7,4 +7,4 @@
 - **C. Fausse.** Le nombre de lignes, la table de destination et l’horaire du rejeu. Un montant peut changer sans modifier le nombre de lignes. La destination et l’heure décrivent le passage.
 - **D. Fausse.** L’identifiant de la commande corrigée et la seule présence de cet identifiant en RAW. Plusieurs versions peuvent partager un identifiant métier. Sa présence ne permet pas de reconnaître le contenu du lot.
 
-[Question suivante](06_airflow-et-calendrier_quiz_01.md)
+[Lire la suite du cours](../../../cours/integration/snowflake-airflow/06_airflow-et-calendrier.md)

@@ -7,4 +7,4 @@
 - **C. Juste.** Le taux de réussite des traitements est de 90 %, sous la cible. Les deux erreurs restent dans le journal après la reprise. Le ratio est de 18 sur 20.
 - **D. Fausse.** Le taux de réussite repasse à 100 % grâce au dernier rejeu. La réussite du rejeu décrit une tentative. Le taux de la période tient aussi compte des tentatives en erreur.
 
-[Question suivante](architecture-et-flux_quiz_01.md)
+[Lire la suite du cours](../../../cours/projets/chaine-de-donnees-fin-de-cycle/architecture-et-flux.md)

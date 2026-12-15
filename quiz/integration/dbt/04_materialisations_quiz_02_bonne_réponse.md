@@ -7,4 +7,4 @@
 - **C. Juste.** Une table contenant les trois commandes. Le réglage du modèle l’emporte sur celui du projet. La requête continue de produire les trois lignes.
 - **D. Fausse.** Une table contenant seulement les commandes modifiées depuis la dernière construction. Une table est construite en calculant le résultat complet. Le traitement d’un sous-ensemble relève de la logique incrémentale.
 
-[Question suivante](05_dependances_quiz_01.md)
+[Lire la suite du cours](../../../cours/integration/dbt/05_dependances.md)

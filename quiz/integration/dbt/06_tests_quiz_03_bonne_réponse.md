@@ -7,4 +7,4 @@
 - **C. Fausse.** Appliquer unique à status pour repérer les statuts hors liste. Un statut hors liste peut apparaître une seule fois, et un statut autorisé peut se répéter. L’unicité contrôle la fréquence, tandis que la liste définit les valeurs admises.
 - **D. Juste.** Appliquer accepted_values à status avec la liste paid, pending. Le test contrôle les valeurs de statut au regard de la liste déclarée.
 
-[Question suivante](07_documentation_quiz_01.md)
+[Lire la suite du cours](../../../cours/integration/dbt/07_documentation.md)

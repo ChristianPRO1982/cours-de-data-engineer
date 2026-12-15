@@ -7,4 +7,4 @@
 - **C. Fausse.** Comparer le nombre total de salariés avant et après le remplacement. Le compteur renseigne sur les données présentes. Les résultats par rôle peuvent changer même si le total reste stable.
 - **D. Juste.** Vérifier les privilèges du nouvel objet pour les rôles du scénario. Le remplacement impose de contrôler les droits sur le nouvel objet.
 
-[Question suivante](07_conservation-et-purge_quiz_01.md)
+[Lire la suite du cours](../../../cours/gouvernance/donnees-rh-snowflake/07_conservation-et-purge.md)

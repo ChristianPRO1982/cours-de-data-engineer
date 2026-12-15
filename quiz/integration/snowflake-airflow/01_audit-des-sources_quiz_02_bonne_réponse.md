@@ -7,4 +7,4 @@
 - **C. Fausse.** Classer la ligne en février et considérer le fichier conforme puisque la date est renseignée. Une date renseignée permet de faire le contrôle. Ici, sa valeur contredit le mois déclaré.
 - **D. Fausse.** Reporter le contrôle du mois à la vérification du type Parquet de la colonne. Une date peut respecter le type attendu tout en violant une règle métier sur le mois.
 
-[Question suivante](02_architecture-snowflake_quiz_01.md)
+[Lire la suite du cours](../../../cours/integration/snowflake-airflow/02_architecture-snowflake.md)

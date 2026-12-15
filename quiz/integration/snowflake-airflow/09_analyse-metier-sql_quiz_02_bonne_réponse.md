@@ -7,4 +7,4 @@
 - **C. Fausse.** Prendre le total WEB de février et le diviser par deux commandes WEB, soit 15 €. Le numérateur porte uniquement sur février et le dénominateur compte WEB sur les deux mois.
 - **D. Fausse.** Additionner 16 €, 24 € et 30 €, puis diviser par deux commandes WEB, soit 35 €. Le numérateur inclut STORE alors que le dénominateur compte uniquement WEB.
 
-[Question suivante](10_suivi-snowflake-et-restitution_quiz_01.md)
+[Lire la suite du cours](../../../cours/integration/snowflake-airflow/10_suivi-snowflake-et-restitution.md)

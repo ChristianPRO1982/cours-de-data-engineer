@@ -7,4 +7,4 @@
 - **C. Fausse.** Comparer les compteurs du nouvel import avec ceux du premier chargement. Une comparaison de volumes ne vérifie pas quels salariés doivent rester exclus. Le premier chargement contenait E03.
 - **D. Juste.** Appliquer la règle de conservation aux données susceptibles d’être republiées. Le contrôle de conservation écarte du résultat publié les données qui sont toujours échues.
 
-[Question suivante](08_qualite-et-taches_quiz_01.md)
+[Lire la suite du cours](../../../cours/gouvernance/donnees-rh-snowflake/08_qualite-et-taches.md)

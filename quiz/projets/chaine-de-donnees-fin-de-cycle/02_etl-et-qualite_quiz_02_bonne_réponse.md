@@ -7,4 +7,4 @@
 - **C. Juste.** Conserver `06000` comme texte et représenter le téléphone par `NULL`. Le texte préserve le zéro initial et le téléphone vide est converti en `NULL`.
 - **D. Fausse.** Retenir la ligne la plus complète, qui contient déjà un numéro de téléphone. La présence du téléphone ne détermine pas quelle ligne l’ETL conserve. Le critère est l’horodatage source.
 
-[Question suivante](03_dbt-et-historisation_quiz_01.md)
+[Lire la suite du cours](../../../cours/projets/chaine-de-donnees-fin-de-cycle/03_dbt-et-historisation.md)
