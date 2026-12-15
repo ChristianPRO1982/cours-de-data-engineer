@@ -39,6 +39,6 @@ En mars, le commerce voit 140 € de prises, dont 40 € annulés. Il peut deman
 
 Dans ce projet, le commerce consulte une vue actualisée chaque matin. La finance conserve une version datée du tableau validé en clôture. Si une facture d’avril arrive dans la chaîne après validation, l’équipe data la signale à la finance, qui décide si une version corrigée doit être publiée. Le libellé, la période et la version affichés aident les lecteurs à interpréter le résultat. Cette responsabilité de publication peut justifier un produit BI dédié, même lorsque les deux équipes partent du même socle.
 
-[Parcours de lecture](00_plan.md)
+[Conventions de nommage](02_conventions-de-nommage.md) - [PLAN](00_plan.md) - [Nombre de couches](04_nombre-de-couches.md)
 
 [Faire le quiz](../../../quiz/architecture/architecture-medaillon/03_bi-et-decisions-metier_quiz_01.md)

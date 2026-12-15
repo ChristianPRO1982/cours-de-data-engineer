@@ -34,8 +34,8 @@ Le taux de réussite est de 18 sur 20, soit 90 %. Il est inférieur à la cible 
 
 Dans ce cas, les deux indicateurs éclairent des aspects différents de la chaîne. Le taux de réussite inclut les tentatives en erreur. La couverture compare les identifiants présents dans les deux bases après la reprise. Cette comparaison montre que chaque vente acceptée dans l’OLTP a été publiée.
 
-[Précédent](06_sauvegarde-et-restauration.md) · [Plan](00_plan.md)
-
 [Préparer la soutenance](../../../quiz/projets/chaine-de-donnees-fin-de-cycle/preparation-soutenance.md)
+
+[Sauvegarde et restauration](06_sauvegarde-et-restauration.md) - [PLAN](00_plan.md)
 
 [Faire le quiz](../../../quiz/projets/chaine-de-donnees-fin-de-cycle/07_sla-et-soutenance_quiz_01.md)

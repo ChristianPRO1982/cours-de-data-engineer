@@ -24,6 +24,6 @@ Le nom et le courriel sont des attributs directement identifiants. `employee_id`
 
 L’inventaire relie chaque champ à sa finalité, à ses lecteurs et à ses copies. Dans cet exemple, les fichiers de départ transitent par un stage, alimentent RAW, puis sont représentés dans les vues STAGING et les tables MARTS. Les exports et sauvegardes peuvent prolonger le trajet. L’agrégation des heures par salarié et par mois conserve un lien avec une personne.
 
-[Précédent](02_veille-reglementaire.md) · [Plan](00_plan.md) · [Suite](04_chargement-et-transformations.md)
+[Traduire la veille en décisions de gouvernance](02_veille-reglementaire.md) - [PLAN](00_plan.md) - [Flux RH, grains et rejeu](04_chargement-et-transformations.md)
 
 [Faire le quiz](../../../quiz/gouvernance/donnees-rh-snowflake/03_inventaire-donnees-personnelles_quiz_01.md)

@@ -47,6 +47,6 @@ En data engineering, une table de concepts et une table de liens acceptent natur
 
 ![Fiche 2 sur la taxonomie](KOS%20-%20fiche%202.png)
 
-[Plan de lecture](00_plan.md) · [Chapitre suivant](03_thesaurus.md)
+[Glossaire et vocabulaire contrôlé](01_glossaire.md) - [PLAN](00_plan.md) - [Thésaurus](03_thesaurus.md)
 
 [Faire le quiz](../../../quiz/organisation-des-connaissances/modelisation-semantique/02_taxonomie_quiz_01.md)

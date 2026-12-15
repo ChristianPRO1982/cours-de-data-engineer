@@ -26,6 +26,6 @@ Si le projet garde le nom **Gold** pour le socle, le nom **Super Gold** signale 
 
 Compter les produits et compter les couches répondent à deux questions différentes. Deux tableaux de bord peuvent relever de la même couche de publication. Une table peut justifier une couche dédiée si elle porte des règles, une responsabilité ou des conditions d’accès que plusieurs consommateurs partagent. Chaque étage supplémentaire introduit aussi une frontière à expliquer et à maintenir.
 
-[Parcours de lecture](00_plan.md)
+[BI et décisions métier](03_bi-et-decisions-metier.md) - [PLAN](00_plan.md) - [Pilotage opérationnel](05_pilotage-operationnel.md)
 
 [Faire le quiz](../../../quiz/architecture/architecture-medaillon/04_nombre-de-couches_quiz_01.md)

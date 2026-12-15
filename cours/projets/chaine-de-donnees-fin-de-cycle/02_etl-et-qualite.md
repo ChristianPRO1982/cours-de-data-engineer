@@ -23,6 +23,6 @@ Le relevé des rejets indique `V103`, produit `P99`, motif « produit inconnu »
 
 La validation a bien terminé et les deux ventes conformes sont en base. Le rejet est traçable et ne compte pas comme un échec de traitement. Au rejeu, les deux ventes sont déjà présentes et le volume reste à deux. Si un fichier obligatoire manque, le journal indique `error` et aucune vente du lot en échec n’est ajoutée.
 
-[Précédent](01_architecture-et-modelisation.md) · [Plan](00_plan.md) · [Suite](03_dbt-et-historisation.md)
+[Architecture et modélisation](01_architecture-et-modelisation.md) - [PLAN](00_plan.md) - [dbt et historisation](03_dbt-et-historisation.md)
 
 [Faire le quiz](../../../quiz/projets/chaine-de-donnees-fin-de-cycle/02_etl-et-qualite_quiz_01.md)

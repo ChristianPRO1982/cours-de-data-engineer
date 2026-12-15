@@ -68,6 +68,6 @@ Supposons que l’équipe publie aussi l’association `C-PRATIQUE ↔ C-TITRE` 
 
 ![Fiche 3 sur le thésaurus](KOS%20-%20fiche%203.png)
 
-[Plan de lecture](00_plan.md) · [Chapitre suivant](04_ontologie.md)
+[Taxonomie](02_taxonomie.md) - [PLAN](00_plan.md) - [Ontologie](04_ontologie.md)
 
 [Faire le quiz](../../../quiz/organisation-des-connaissances/modelisation-semantique/03_thesaurus_quiz_01.md)

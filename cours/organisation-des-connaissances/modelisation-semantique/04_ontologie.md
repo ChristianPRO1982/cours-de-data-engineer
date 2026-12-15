@@ -114,6 +114,6 @@ La fiche illustre le prérequis dans un autre domaine. Dans les deux exemples, l
 
 ![Fiche 4 sur l’ontologie](KOS%20-%20fiche%204.png)
 
-[Plan de lecture](00_plan.md) · [Chapitre suivant](05_graphe-de-connaissances.md)
+[Thésaurus](03_thesaurus.md) - [PLAN](00_plan.md) - [Graphe de connaissances](05_graphe-de-connaissances.md)
 
 [Faire le quiz](../../../quiz/organisation-des-connaissances/modelisation-semantique/04_ontologie_quiz_01.md)

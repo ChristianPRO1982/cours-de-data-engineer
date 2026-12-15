@@ -35,6 +35,6 @@ Voici le relevé simulé des contrôles avec un compte analyste, après le lot 2
 
 La lecture de la table de faits est autorisée car elle est publiée dans `mart`. L’écriture, l’accès à l’historique brut et la connexion à la base opérationnelle sont hors des droits du rôle. Pour `C01`, inventorier les fichiers entrants et rejouables, les rejets ou journaux qui le mentionnent, l’OLTP, la copie de travail, les snapshots, la dimension, les ventes liées et les archives qui contiennent ces objets. L’identifiant `C01` retrouve les versions `CL101` et `CL201`. La vente `V101` référence `CL201` par `client_sk`.
 
-[Précédent](04_airflow-et-diagnostic.md) · [Plan](00_plan.md) · [Suite](06_sauvegarde-et-restauration.md)
+[Airflow et diagnostic](04_airflow-et-diagnostic.md) - [PLAN](00_plan.md) - [Sauvegarde et restauration](06_sauvegarde-et-restauration.md)
 
 [Faire le quiz](../../../quiz/projets/chaine-de-donnees-fin-de-cycle/05_acces-et-gouvernance_quiz_01.md)

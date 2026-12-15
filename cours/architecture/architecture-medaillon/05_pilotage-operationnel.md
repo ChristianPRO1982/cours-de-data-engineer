@@ -38,6 +38,6 @@ P31 est arrivé à l’heure et P32 est le seul colis livré en retard. Le bilan
 
 La liste opérationnelle et le bilan ont chacun leur rythme de publication, leur niveau de détail et leur règle. Le socle partagé garde les heures nécessaires aux deux lectures.
 
-[Parcours de lecture](00_plan.md)
+[Nombre de couches](04_nombre-de-couches.md) - [PLAN](00_plan.md) - [RAG et graphe de connaissances](06_rag-et-graphe-de-connaissances.md)
 
 [Faire le quiz](../../../quiz/architecture/architecture-medaillon/05_pilotage-operationnel_quiz_01.md)

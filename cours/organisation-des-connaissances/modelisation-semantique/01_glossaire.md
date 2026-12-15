@@ -42,6 +42,6 @@ Dans une intégration de données, on peut stocker une ligne par concept et, dan
 
 ![Fiche 1 sur le glossaire et le vocabulaire contrôlé](KOS%20-%20fiche%201.png)
 
-[Plan de lecture](00_plan.md) · [Chapitre suivant](02_taxonomie.md)
+[PLAN](00_plan.md) - [Taxonomie](02_taxonomie.md)
 
 [Faire le quiz](../../../quiz/organisation-des-connaissances/modelisation-semantique/01_glossaire_quiz_01.md)

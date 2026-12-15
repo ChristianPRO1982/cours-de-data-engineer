@@ -138,6 +138,6 @@ Lorsqu’une inférence est souvent demandée, on peut la **matérialiser**, c�
 
 ![Fiche 5 sur le graphe de connaissances](KOS%20-%20fiche%205.png)
 
-[Plan de lecture](00_plan.md)
+[Ontologie](04_ontologie.md) - [PLAN](00_plan.md)
 
 [Faire le quiz](../../../quiz/organisation-des-connaissances/modelisation-semantique/05_graphe-de-connaissances_quiz_01.md)
