@@ -13,3 +13,7 @@ Attends que je renseigne le dossier cible avant de modifier des fichiers. Lis en
 Propose un plan de lecture adapté au niveau et à la profondeur attendue. Pour chaque chapitre, indique ce que l’apprenant saura expliquer et quel élément du support l’aidera à le vérifier. Utilise des cas fictifs, des tableaux et des relevés commentés. Les questions de compréhension se résolvent à partir des informations fournies et les réponses figurent dans les supports.
 
 Une fois le plan validé, rédige ou améliore les supports dans le dossier cible. Préserve les contenus existants qui restent pertinents et limite les modifications à ce dossier.
+
+Dans `00_plan.md`, présente le parcours et les prérequis, puis donne l’ordre de lecture dans un tableau dont chaque chapitre renvoie à son fichier Markdown. Sous le tableau, ajoute un court paragraphe qui commence par « Commence par… ». Intègre à la phrase le lien relatif vers le premier support à lire et précise ce que sa lecture apporte. Si une fiche de départ précède les chapitres, indique-le dans cette phrase et pointe vers la fiche, comme dans `cours/projets/chaine-de-donnees-fin-de-cycle/00_plan.md`. Sinon, pointe vers le premier chapitre.
+
+Place le paragraphe avant les liens de fin de page. Si le support a déjà un lien « Faire le quiz », conserve-le en fin de page et vérifie qu’il ouvre la question `01` de sa propre série. Avant de livrer, vérifie que les liens du tableau et le lien du paragraphe « Commence par… » ouvrent les supports prévus dans l’ordre de lecture.

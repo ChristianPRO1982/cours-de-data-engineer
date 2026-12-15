@@ -15,23 +15,27 @@ Si le dossier est absent, ambigu ou si plusieurs cours sont indiqués, demande q
 
 ## Écrire les fichiers et leurs liens
 
-Reproduis sous `quiz/` le chemin du fichier source à partir de `cours/`. Reprends son nom sans l’extension et ajoute `_quiz_XX`. Numérote les questions de `01` à `05` sur deux chiffres, en repartant à `01` pour chaque fichier source.
+Reproduis sous `quiz/` le chemin du fichier source à partir de `cours/`. Reprends son nom sans l’extension, préfixe numérique compris, et ajoute `_quiz_XX`. Numérote les questions de `01` à `05` sur deux chiffres, en repartant à `01` pour chaque fichier source. Utilise des liens relatifs calculés depuis le fichier qui les contient.
 
 Par exemple, la première question de `cours/integration/dbt/06_tests.md` donne ces trois fichiers dans `quiz/integration/dbt/` :
 
 | Fichier | Contenu et destination des liens |
 | --- | --- |
 | `06_tests_quiz_01.md` | Sous le titre, place `[Lire le cours](../../../cours/integration/dbt/06_tests.md)`. Après l’énoncé, présente les propositions avec leurs lettres. Chaque proposition juste ouvre le même corrigé. Chaque proposition fausse ouvre la même page d’erreur. Affiche uniquement le texte de la proposition dans son lien. |
-| `06_tests_quiz_01_bonne_réponse.md` | Sous le titre, reprends le même lien « Lire le cours » que dans la page de question. Identifie toutes les bonnes réponses et explique chacune des propositions dans l’ordre affiché. Pour chaque erreur, explique quelle distinction du cours permet de l’écarter. Termine par le lien de navigation défini ci-dessous selon la position de la question dans la série. |
+| `06_tests_quiz_01_bonne_réponse.md` | Juste sous le titre, reprends le même lien `[Lire le cours](../../../cours/integration/dbt/06_tests.md)` que dans la page de question. Identifie toutes les bonnes réponses et explique chacune des propositions dans l’ordre affiché. Pour chaque erreur, explique quelle distinction du cours permet de l’écarter. Termine par le lien de navigation défini ci-dessous selon la position de la question dans la série. |
 | `06_tests_quiz_01_mauvaise_réponse.md` | Indique que le choix est incorrect. Tu peux rappeler la notion à relire sans donner la solution. Termine par `[Réessayer](06_tests_quiz_01.md)`. |
 
 Ajoute à la fin de chaque fichier source un lien « Faire le quiz » vers la question `01` qui lui correspond. Pour l’exemple, le lien est `[Faire le quiz](../../../quiz/integration/dbt/06_tests_quiz_01.md)`. Si ce lien est déjà présent, actualise-le à cet emplacement. Conserve le contenu et la navigation existants du support.
 
-Si la série contient encore une question, le corrigé se termine par « Question suivante », qui ouvre la question de numéro suivant dans la même série. À la dernière question de chaque série, y compris si elle ne contient qu’une question, utilise « Lire la suite du cours » et pointe directement vers le fichier Markdown du support suivant sous `cours/`. Commence le parcours par le quiz du plan, puis suis l’ordre de lecture indiqué dans le plan, y compris les fiches explicitement placées avant les chapitres. Place les éventuels supports sans ordre indiqué après ceux du plan, par chemin alphabétique. Dans le dernier corrigé, utilise « Retour au plan du cours » et pointe vers le `00_plan.md` sous `cours/`.
+Détermine l’ordre des séries à partir de `00_plan.md`. Commence par le plan lui-même, puis suis son ordre de lecture, y compris les fiches indiquées par le paragraphe « Commence par… ». Place les éventuels supports sans ordre indiqué après ceux du plan, par chemin alphabétique.
+
+- Si une autre question existe dans la même série, termine le corrigé par « Question suivante » vers la question du numéro suivant.
+- À la dernière question de la série, même si elle est la seule, termine le corrigé par « Lire la suite du cours » vers le fichier Markdown du support suivant sous `cours/`. Le lecteur pourra lancer le quiz de ce support depuis son lien « Faire le quiz ».
+- Si le parcours est terminé, utilise « Retour au plan du cours » vers son `00_plan.md` sous `cours/`.
 
 ## Vérifier avant de livrer
 
 - Vérifie que chaque fichier source a entre une et cinq questions numérotées sans interruption, avec un corrigé et une page d’erreur pour chacune.
-- Vérifie chaque destination relative depuis le fichier qui porte le lien. Contrôle les liens aller-retour entre le cours et ses quiz, le retour après erreur, la progression entre les questions d’une même série, le passage au support suivant après chaque série et le retour final au plan.
+- Vérifie chaque destination relative depuis le fichier qui porte le lien. Pour chaque question, vérifie que « Lire le cours » apparaît juste sous le titre de la question et du corrigé et mène au même support. Contrôle aussi « Faire le quiz », « Réessayer » et le lien de fin de chaque corrigé, y compris pour les séries à une question et le retour final au plan.
 - Vérifie que le mélange a conservé la correspondance entre lettres, propositions, statut et explications. Chaque choix juste doit mener au corrigé et chaque choix faux à la page d’erreur. Le corrigé doit justifier chaque proposition à partir des supports du cours.
 - Indique le cours traité, le nombre de questions produites et le lien vers la première question du parcours.
