@@ -14,6 +14,6 @@ Pour apprécier la protection, le résultat fonctionnel s’interprète avec la 
 
 Le **registre du traitement** documente les finalités, les catégories de données et de personnes, les destinataires, les éventuels transferts, les délais de suppression et les mesures de sécurité. Les traces d’audit ont leur propre finalité et leur propre durée de conservation. [RGPD, article 30](https://eur-lex.europa.eu/eli/reg/2016/679/oj)
 
-[Contrôles de qualité et dépendances de publication](08_qualite-et-taches.md) - [PLAN](00_plan.md) - [Synthèse des décisions et des preuves de gouvernance](10_restitution-et-revision.md)
+[Contrôles de qualité et dépendances de publication](08_qualite-et-taches.md) **⇐** [PLAN](00_plan.md) **⇒** [Synthèse des décisions et des preuves de gouvernance](10_restitution-et-revision.md)
 
 [Faire le quiz](../../../quiz/gouvernance/donnees-rh-snowflake/09_audit-et-registre_quiz_01.md)

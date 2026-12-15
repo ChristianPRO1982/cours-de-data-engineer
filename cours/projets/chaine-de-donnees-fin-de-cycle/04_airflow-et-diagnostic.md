@@ -34,6 +34,6 @@ Après le lot 2, l’équipe dépose une copie destinée à vérifier la reprise
 
 `charger_oltp` échoue parce qu’un fichier obligatoire manque. L’étape de copie est bloquée par dépendance. Dans le scénario, le fichier manquant est rétabli avant le rejeu. Le second relevé montre l’état `success` et le marqueur `.done`. Les ventes `V101` et `V102` restent les deux seules ventes chargées. Ces traces distinguent la réussite de la seconde tentative de l’échec initial.
 
-[dbt et historisation](03_dbt-et-historisation.md) - [PLAN](00_plan.md) - [Accès et gouvernance](05_acces-et-gouvernance.md)
+[dbt et historisation](03_dbt-et-historisation.md) **⇐** [PLAN](00_plan.md) **⇒** [Accès et gouvernance](05_acces-et-gouvernance.md)
 
 [Faire le quiz](../../../quiz/projets/chaine-de-donnees-fin-de-cycle/04_airflow-et-diagnostic_quiz_01.md)

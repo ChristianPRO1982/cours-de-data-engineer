@@ -28,6 +28,6 @@ Au lot 2, `V101` est chargée pour `C01` et `V102` pour `C02`.
 
 `V101` pointe vers `CL201` et `V102` vers `CL102`. Pour `C01`, l’ancienne version `CL101` a zéro vente et la version courante `CL201` en a une. À la relance, les valeurs métier sont identiques et le nombre de versions client reste à trois. Le prix de `P10` suit le même principe, passant de 10 € à 12 € entre les versions `PR101` et `PR201`.
 
-[ETL et qualité des données](02_etl-et-qualite.md) - [PLAN](00_plan.md) - [Airflow et diagnostic](04_airflow-et-diagnostic.md)
+[ETL et qualité des données](02_etl-et-qualite.md) **⇐** [PLAN](00_plan.md) **⇒** [Airflow et diagnostic](04_airflow-et-diagnostic.md)
 
 [Faire le quiz](../../../quiz/projets/chaine-de-donnees-fin-de-cycle/03_dbt-et-historisation_quiz_01.md)

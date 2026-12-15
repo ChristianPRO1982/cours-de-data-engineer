@@ -50,6 +50,6 @@ L’interface peut afficher « Révision de vélos » lorsqu’on ouvre L1. La c
 
 Dans les deux projets, on peut retrouver la donnée reçue, s’accorder sur un socle commun et publier des sorties adaptées. Dans le cas BI, la préparation permet de rattacher les événements de vente à une commande et la publication calcule des mesures par période. Ici, la préparation permet de relier des formulations à une même entité. La publication livre des passages à citer ou des relations à parcourir. C’est la décision ou la tâche du consommateur qui donne son sens à la dernière couche.
 
-[Pilotage opérationnel](05_pilotage-operationnel.md) - [PLAN](00_plan.md) - [Synthèse des choix d’architecture](07_synthese.md)
+[Pilotage opérationnel](05_pilotage-operationnel.md) **⇐** [PLAN](00_plan.md) **⇒** [Synthèse des choix d’architecture](07_synthese.md)
 
 [Faire le quiz](../../../quiz/architecture/architecture-medaillon/06_rag-et-graphe-de-connaissances_quiz_01.md)

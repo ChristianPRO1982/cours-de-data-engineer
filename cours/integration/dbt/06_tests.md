@@ -19,6 +19,6 @@ where amount < 0 or amount is null
 
 Un **test unitaire** compare une transformation à un résultat attendu sur une entrée fictive. Pour l’entrée `' PAID '`, la sortie attendue est `paid`. Si la transformation se limite à `trim`, la sortie devient `PAID` et le test échoue même avec des données d’entrée valides. Un test de données sur le résultat construit et un test unitaire couvrent ainsi deux types de défauts. [Tests de données dbt](https://docs.getdbt.com/docs/build/data-tests) · [Tests unitaires dbt](https://docs.getdbt.com/docs/build/unit-tests)
 
-[Lire les dépendances entre modèles](05_dependances.md) - [PLAN](00_plan.md) - [Documentation et traçabilité des modèles](07_documentation.md)
+[Lire les dépendances entre modèles](05_dependances.md) **⇐** [PLAN](00_plan.md) **⇒** [Documentation et traçabilité des modèles](07_documentation.md)
 
 [Faire le quiz](../../../quiz/integration/dbt/06_tests_quiz_01.md)

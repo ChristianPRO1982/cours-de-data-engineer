@@ -36,6 +36,6 @@ Dans ce cas, les deux indicateurs éclairent des aspects différents de la chaî
 
 [Préparer la soutenance](../../../quiz/projets/chaine-de-donnees-fin-de-cycle/preparation-soutenance.md)
 
-[Sauvegarde et restauration](06_sauvegarde-et-restauration.md) - [PLAN](00_plan.md)
+[Sauvegarde et restauration](06_sauvegarde-et-restauration.md) **⇐** [PLAN](00_plan.md)
 
 [Faire le quiz](../../../quiz/projets/chaine-de-donnees-fin-de-cycle/07_sla-et-soutenance_quiz_01.md)

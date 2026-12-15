@@ -25,6 +25,6 @@ Pour comparer les périmètres, l’équipe crée les deux archives juste après
 
 Le relevé de restauration complète indique deux ventes. Les identifiants `V101` et `V102`, leurs références aux dimensions et le total de 40 € permettent de vérifier plus précisément le résultat. Pour les snapshots, les versions clôturées de référence correspondent à l’ancienne adresse de `C01` et à l’ancien prix de `P10`. L’absence de la table de ventes dans la restauration partielle correspond au périmètre annoncé.
 
-[Accès et gouvernance](05_acces-et-gouvernance.md) - [PLAN](00_plan.md) - [Indicateurs de service et synthèse des preuves](07_sla-et-soutenance.md)
+[Accès et gouvernance](05_acces-et-gouvernance.md) **⇐** [PLAN](00_plan.md) **⇒** [Indicateurs de service et synthèse des preuves](07_sla-et-soutenance.md)
 
 [Faire le quiz](../../../quiz/projets/chaine-de-donnees-fin-de-cycle/06_sauvegarde-et-restauration_quiz_01.md)

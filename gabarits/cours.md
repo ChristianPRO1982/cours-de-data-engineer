@@ -43,7 +43,7 @@ Ajoute une ligne par support dans l’ordre de lecture. Si une fiche de départ 
 
 <Explique les étapes qui mènent au résultat. Présente la sortie et indique ce qu’elle permet de comprendre.>
 
-[<Titre du support précédent>](<fichier-précédent>.md) - [PLAN](00_plan.md) - [<Titre du support suivant>](<fichier-suivant>.md)
+[<Titre du support précédent>](<fichier-précédent>.md) **⇐** [PLAN](00_plan.md) **⇒** [<Titre du support suivant>](<fichier-suivant>.md)
 
 [Faire le quiz](../../../quiz/<thème>/<cours>/01_<nom-du-chapitre>_quiz_01.md)
 ```

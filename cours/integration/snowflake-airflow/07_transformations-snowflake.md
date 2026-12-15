@@ -15,6 +15,6 @@ Normaliser un code de canal consiste par exemple à retirer les espaces et à un
 
 Le total des catégories réconcilie les six lignes brutes. Trois lignes sont acceptées, deux sont rejetées et une est écartée comme doublon. Une décision par ligne permet d’expliquer l’écart entre le grain de RAW et celui de la table de faits.
 
-[Airflow, intervalles et dépendances](06_airflow-et-calendrier.md) - [PLAN](00_plan.md) - [Marts et contrôles de publication](08_marts-et-qualite.md)
+[Airflow, intervalles et dépendances](06_airflow-et-calendrier.md) **⇐** [PLAN](00_plan.md) **⇒** [Marts et contrôles de publication](08_marts-et-qualite.md)
 
 [Faire le quiz](../../../quiz/integration/snowflake-airflow/07_transformations-snowflake_quiz_01.md)

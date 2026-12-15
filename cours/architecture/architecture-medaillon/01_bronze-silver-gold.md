@@ -40,6 +40,6 @@ La responsable veut suivre les commandes par jour. Pour ce tableau, toutes les c
 
 Une ligne Gold représente un **jour**. Le résultat sert au suivi de l’activité de la boutique. La définition « montant des commandes » annonce précisément ce qui est compté. Une mesure de facturation demanderait de connaître les factures et leur date.
 
-[PLAN](00_plan.md) - [Conventions de nommage](02_conventions-de-nommage.md)
+[PLAN](00_plan.md) **⇒** [Conventions de nommage](02_conventions-de-nommage.md)
 
 [Faire le quiz](../../../quiz/architecture/architecture-medaillon/01_bronze-silver-gold_quiz_01.md)

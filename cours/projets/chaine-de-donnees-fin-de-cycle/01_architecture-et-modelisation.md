@@ -45,6 +45,6 @@ La catégorie `K01` porte le libellé « Accessoires ».
 
 `V101` désigne la version `PR201`, rattachée à `K01`. Une jointure sur `P10` rencontrerait deux versions produit et produirait deux lignes de 24 €. La jointure sur `produit_sk` garde une seule ligne au grain de la vente.
 
-[Architecture, flux et gouvernance d’une chaîne de ventes](architecture-et-flux.md) - [PLAN](00_plan.md) - [ETL et qualité des données](02_etl-et-qualite.md)
+[Architecture, flux et gouvernance d’une chaîne de ventes](architecture-et-flux.md) **⇐** [PLAN](00_plan.md) **⇒** [ETL et qualité des données](02_etl-et-qualite.md)
 
 [Faire le quiz](../../../quiz/projets/chaine-de-donnees-fin-de-cycle/01_architecture-et-modelisation_quiz_01.md)

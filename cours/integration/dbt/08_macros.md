@@ -12,6 +12,6 @@ Une **macro** regroupe un fragment réutilisable. Lors de la compilation, dbt r�
 
 La macro permet de partager la même règle dans plusieurs modèles. Son intérêt dépend de la stabilité de la règle et du nombre d’usages. Si deux systèmes donnent des significations différentes à un statut, leur appliquer une macro commune demande d’abord d’établir une convention métier. [Jinja et macros dbt](https://docs.getdbt.com/docs/build/jinja-macros)
 
-[Documentation et traçabilité des modèles](07_documentation.md) - [PLAN](00_plan.md) - [Référentiels versionnés et seeds](09_seeds.md)
+[Documentation et traçabilité des modèles](07_documentation.md) **⇐** [PLAN](00_plan.md) **⇒** [Référentiels versionnés et seeds](09_seeds.md)
 
 [Faire le quiz](../../../quiz/integration/dbt/08_macros_quiz_01.md)

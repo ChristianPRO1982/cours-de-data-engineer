@@ -37,6 +37,6 @@ Google Cloud présente, dans sa documentation BigQuery, un exemple de lac centra
 
 En arrivant dans un projet, demande un exemple de donnée publiée, le nom de son consommateur et la règle dont l’équipe garantit l’application. Tu pourras alors traduire les conventions d’un projet à l’autre à partir de ce qu’elles recouvrent.
 
-[Bronze, Silver et Gold](01_bronze-silver-gold.md) - [PLAN](00_plan.md) - [BI et décisions métier](03_bi-et-decisions-metier.md)
+[Bronze, Silver et Gold](01_bronze-silver-gold.md) **⇐** [PLAN](00_plan.md) **⇒** [BI et décisions métier](03_bi-et-decisions-metier.md)
 
 [Faire le quiz](../../../quiz/architecture/architecture-medaillon/02_conventions-de-nommage_quiz_01.md)

@@ -35,6 +35,6 @@ Chez Mérande, une commande prise en mars et facturée en avril contribue au sui
 | Colis P31 chez Orvane | Le colis est livré à 9 h 20 pour une échéance de 9 h 30. Sa confirmation arrive à 10 h 10. Il figure donc sur la liste de 10 h et compte comme livré à temps dans le bilan. |
 | Bilan du dépôt Nord | Le bilan compte un retard sur deux colis selon l’heure de remise. Un calcul fondé sur la réception des confirmations afficherait à tort deux retards sur deux. |
 
-[RAG et graphe de connaissances](06_rag-et-graphe-de-connaissances.md) - [PLAN](00_plan.md)
+[RAG et graphe de connaissances](06_rag-et-graphe-de-connaissances.md) **⇐** [PLAN](00_plan.md)
 
 [Faire le quiz](../../../quiz/architecture/architecture-medaillon/07_synthese_quiz_01.md)
