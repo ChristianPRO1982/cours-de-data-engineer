@@ -37,11 +37,6 @@ Google Cloud présente, dans sa documentation BigQuery, un exemple de lac centra
 
 En arrivant dans un projet, demande un exemple de donnée publiée, le nom de son consommateur et la règle dont l’équipe garantit l’application. Tu pourras alors traduire les conventions d’un projet à l’autre à partir de ce qu’elles recouvrent.
 
-## Questions de compréhension
-
-1. Dans quelle couche trouver le détail commun des ventes dans chacune des deux équipes ? Pourquoi les noms Silver et STAGING ne suffisent-ils pas pour le localiser ?
-2. Si un deuxième produit doit reprendre la même règle de regroupement des canaux et le même détail réuni, quel point doit clarifier l’équipe B ?
-
-[Parcours de lecture](00_plan.md) · [Réponses](07_reponses.md#02--conventions-de-nommage)
+[Parcours de lecture](00_plan.md)
 
 [Faire le quiz](../../../quiz/architecture/architecture-medaillon/02_conventions-de-nommage_quiz_01.md)

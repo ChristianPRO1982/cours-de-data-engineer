@@ -38,11 +38,6 @@ P31 est arrivé à l’heure et P32 est le seul colis livré en retard. Le bilan
 
 La liste opérationnelle et le bilan ont chacun leur rythme de publication, leur niveau de détail et leur règle. Le socle partagé garde les heures nécessaires aux deux lectures.
 
-## Questions de compréhension
-
-1. Pourquoi P31 figure-t-il sur la liste de 10 h alors qu’il ne contribue à aucun retard dans le bilan ?
-2. Quel résultat la responsable régionale lirait-elle pour le dépôt Nord si le bilan utilisait l’heure de réception comme heure de livraison ? Quelle règle l’équipe a-t-elle retenue à la place ?
-
-[Parcours de lecture](00_plan.md) · [Réponses](07_reponses.md#05--pilotage-opérationnel)
+[Parcours de lecture](00_plan.md)
 
 [Faire le quiz](../../../quiz/architecture/architecture-medaillon/05_pilotage-operationnel_quiz_01.md)

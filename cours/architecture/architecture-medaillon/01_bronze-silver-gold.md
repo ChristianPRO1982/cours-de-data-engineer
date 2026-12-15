@@ -40,11 +40,6 @@ La responsable veut suivre les commandes par jour. Pour ce tableau, toutes les c
 
 Une ligne Gold représente un **jour**. Le résultat sert au suivi de l’activité de la boutique. La définition « montant des commandes » annonce précisément ce qui est compté. Une mesure de facturation demanderait de connaître les factures et leur date.
 
-## Questions de compréhension
-
-1. Que représentent les quatre lignes de Bronze, les trois lignes de Silver et les deux lignes de Gold ?
-2. La responsable voit 100 € le 6 juin. Quels relevés permettent d’expliquer l’écart et quel montant faut-il publier selon la règle du cas ?
-
-[Parcours de lecture](00_plan.md) · [Réponses](07_reponses.md#01--bronze-silver-et-gold)
+[Parcours de lecture](00_plan.md)
 
 [Faire le quiz](../../../quiz/architecture/architecture-medaillon/01_bronze-silver-gold_quiz_01.md)

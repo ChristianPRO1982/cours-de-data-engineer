@@ -2,4 +2,4 @@
 
 Ce choix est incorrect.
 
-[Réessayer](07_reponses_quiz_01.md)
+[Réessayer](07_synthese_quiz_01.md)

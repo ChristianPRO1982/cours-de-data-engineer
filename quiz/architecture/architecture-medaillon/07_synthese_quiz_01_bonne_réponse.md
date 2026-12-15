@@ -1,6 +1,6 @@
 # Corrigé · Expliquer deux écarts à la revue
 
-[Lire le cours](../../../cours/architecture/architecture-medaillon/07_reponses.md)
+[Lire le cours](../../../cours/architecture/architecture-medaillon/07_synthese.md)
 
 **Bonne réponse** · B
 

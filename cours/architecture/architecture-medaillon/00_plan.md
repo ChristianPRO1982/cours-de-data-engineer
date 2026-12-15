@@ -12,7 +12,7 @@ Ce parcours s’adresse aux data engineers qui veulent expliquer et défendre un
 | [04 · Nombre de couches](04_nombre-de-couches.md) | Quand regrouper des étapes, ajouter un étage ou publier plusieurs sorties. | Un cas « Super Gold » et des variantes à deux, trois et quatre couches. |
 | [05 · Pilotage opérationnel](05_pilotage-operationnel.md) | Comment un même socle peut alimenter une liste d’actions et un bilan hebdomadaire. | Un statut de livraison tardif, deux listes successives et un bilan par dépôt. |
 | [06 · RAG et graphe de connaissances](06_rag-et-graphe-de-connaissances.md) | Comment transposer la logique des couches à des documents et à leurs relations. | Trois pages fictives suivies jusqu’aux passages sourcés et aux relations du graphe. |
-| [07 · Réponses aux questions](07_reponses.md) | Comment justifier une réponse à partir des faits et des choix de chaque cas. | Un corrigé dans l’ordre des chapitres, avec les calculs et les compromis utiles. |
+| [07 · Synthèse des choix d’architecture](07_synthese.md) | Relier la responsabilité d’une couche, les attentes du consommateur et les dates utilisées. | Des comparaisons entre les cas de vente, de livraison et de collecte web. |
 
 Commence par [les trois couches dans un cas de vente](01_bronze-silver-gold.md) pour repérer ce que chaque couche fournit et à qui, avant de comparer d’autres découpages.
 

@@ -50,11 +50,6 @@ L’interface peut afficher « Révision de vélos » lorsqu’on ouvre L1. La c
 
 Dans les deux projets, on peut retrouver la donnée reçue, s’accorder sur un socle commun et publier des sorties adaptées. Dans le cas BI, la préparation permet de rattacher les événements de vente à une commande et la publication calcule des mesures par période. Ici, la préparation permet de relier des formulations à une même entité. La publication livre des passages à citer ou des relations à parcourir. C’est la décision ou la tâche du consommateur qui donne son sens à la dernière couche.
 
-## Questions de compréhension
-
-1. Pourquoi D1 et D2 produisent-ils une seule relation dans le graphe tout en restant deux passages utiles pour le RAG ?
-2. Quelle capture permet d’affirmer que la révision se fait sur rendez-vous ? Que peut afficher l’interface du graphe à partir de la seule relation concernant L1 ?
-
-[Parcours de lecture](00_plan.md) · [Réponses](07_reponses.md#06--rag-et-graphe-de-connaissances)
+[Parcours de lecture](00_plan.md)
 
 [Faire le quiz](../../../quiz/architecture/architecture-medaillon/06_rag-et-graphe-de-connaissances_quiz_01.md)

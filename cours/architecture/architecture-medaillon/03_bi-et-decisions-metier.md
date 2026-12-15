@@ -39,11 +39,6 @@ En mars, le commerce voit 140 € de prises, dont 40 € annulés. Il peut deman
 
 Dans ce projet, le commerce consulte une vue actualisée chaque matin. La finance conserve une version datée du tableau validé en clôture. Si une facture d’avril arrive dans la chaîne après validation, l’équipe data la signale à la finance, qui décide si une version corrigée doit être publiée. Le libellé, la période et la version affichés aident les lecteurs à interpréter le résultat. Cette responsabilité de publication peut justifier un produit BI dédié, même lorsque les deux équipes partent du même socle.
 
-## Questions de compréhension
-
-1. Pourquoi le commerce et la finance affichent-ils respectivement 140 € et 0 € en mars ? Où retrouve-t-on les 100 € de C21 côté finance ?
-2. L’équipe finance doit expliquer les 160 € d’avril. Quelles pièces peut-elle retrouver dans le socle ? Que prévoit le projet si une facture d’avril arrive après la validation du tableau ?
-
-[Parcours de lecture](00_plan.md) · [Réponses](07_reponses.md#03--bi-et-décisions-métier)
+[Parcours de lecture](00_plan.md)
 
 [Faire le quiz](../../../quiz/architecture/architecture-medaillon/03_bi-et-decisions-metier_quiz_01.md)
