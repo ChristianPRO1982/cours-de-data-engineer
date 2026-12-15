@@ -19,7 +19,7 @@ Une seule proposition est juste.
 - **D.** [<Texte de la proposition D>](06_tests_quiz_01_mauvaise_réponse.md)
 ```
 
-Si plusieurs propositions sont justes, écris « Plusieurs propositions sont justes. » et fais pointer chacune vers le même corrigé. Les lettres restent en dehors des liens.
+Si plusieurs propositions sont justes, écris « Plusieurs propositions sont justes. Clique sur l’une d’elles pour accéder au corrigé complet. » Chaque proposition juste ouvre immédiatement le même corrigé, qui explique toutes les propositions. Chaque proposition fausse ouvre la page d’erreur, puis « Réessayer » ramène à la même question. Ce format repose sur un seul clic. Les lettres restent en dehors des liens.
 
 ## Corrigé · `06_tests_quiz_01_bonne_réponse.md`
 
