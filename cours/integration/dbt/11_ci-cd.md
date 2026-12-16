@@ -19,6 +19,40 @@ La cible de validation évite qu’une proposition modifie des données publiée
 
 Le journal relie le résultat à une version du code et à un jeu de validation. Un passage réussi sur cet échantillon prouve le respect des contrôles couverts. Les données de production peuvent présenter d’autres cas, d’où l’intérêt de contrôles lors des exécutions régulières.
 
+## Distinguer une version de code et une publication de données
+
+L’**intégration continue**, ou CI, évalue une version candidate sur des entrées connues avant son intégration au code partagé. La livraison ou le déploiement rend une version validée disponible dans l’environnement prévu. Une **exécution régulière** utilise cette version pour construire des relations actualisées lorsque les entrées attendues sont disponibles. Ces étapes peuvent être déclenchées par le même système d’automatisation et se suivre de près. Chacune apporte néanmoins une information différente à l’équipe.
+
+| Question à laquelle l’équipe peut répondre à partir des traces | Information à rapprocher | Exemple du parcours |
+| --- | --- | --- |
+| La proposition respecte-t-elle les règles testées sur l’échantillon ? | Version candidate, sélection de ressources, cible de validation et résultats des tests | La commande 101 reste positive et le contrôle de montant passe |
+| Quelle version est disponible en production ? | Version fusionnée, version déployée et destination | La version corrigée est disponible pour les traitements de l’environnement publié |
+| Quel lot les lecteurs peuvent-ils consulter ? | Lot amont, version utilisée et résultat de la construction | Le rapport du matin affiche les commandes construites à partir du lot attendu |
+
+Une modification peut passer la CI et rester sans effet visible sur un résultat stocké tant que la nouvelle version n’a pas reconstruit ce résultat. À l’inverse, une exécution régulière peut modifier un indicateur quand le lot d’entrée change, avec exactement la même version du code. Pour comprendre un écart, l’équipe relève donc la version et le lot en plus de la cible. [Intégration continue avec dbt](https://docs.getdbt.com/docs/deploy/ci-jobs)
+
+## Exemple résolu · de la proposition rejetée au lot publié
+
+Le projet publie une table `orders_by_status` à partir de `stg_orders`. En validation, l’équipe lit un extrait de trois commandes. Le test exige des montants présents et supérieurs ou égaux à zéro. L’équipe a rendu ce test obligatoire pour autoriser la fusion. Une première proposition inverse le signe du montant de 101. La version suivante rétablit sa valeur de 12,50 €. La modification ne touche pas les statuts.
+
+| Moment | Espace et action observés | Résultat | Effet pour les lecteurs |
+| --- | --- | --- | --- |
+| Lundi, 09 h | CI sur la première proposition, dans `ci_42` | Le modèle préparé contient 101 à −12,50 €. Le test retourne cette ligne. | La fusion est bloquée. Les lecteurs consultent la version publiée auparavant. |
+| Lundi, 10 h | CI sur la version corrigée, avec le même échantillon et un espace dédié | 101 vaut 12,50 €, 102 vaut 25,00 €, 103 vaut 7,50 €. Le test retourne zéro ligne. | Le contrôle requis permet à l’équipe de fusionner la version corrigée. |
+| Lundi, 11 h | Déploiement de la version fusionnée | Le traitement de production dispose du code corrigé. | La table consultée représente encore son dernier lot construit. |
+| Mardi, 08 h | Chargement réussi du nouveau lot de production | 102 passe de `pending` à `paid`. Les autres commandes restent payées. | La source contient le nouveau statut. |
+| Mardi, 08 h 10 | Exécution de production avec le nouveau lot | La préparation contient trois lignes `paid`. L’agrégat reconstruit publie `paid → 3`. | Le groupe `pending` disparaît du résultat et le total des commandes reste trois. |
+
+Un lecteur voit passer `paid` de 2 à 3 entre les deux publications. Le relevé montre que la commande 102 a changé de statut tandis que la correction de code portait sur le signe d’un montant. La donnée explique ici la variation du comptage. Le contrôle de montant, pour sa part, avait bloqué une version qui aurait produit une valeur négative dans la préparation même si le comptage par statut était correct.
+
+## Expliquer l’isolation et la portée des contrôles
+
+Deux validations peuvent exécuter des versions différentes avec le même nom logique de modèle. Si la proposition 42 écrit dans `ci_42` et la 43 dans `ci_43`, le test de la proposition 42 retrouve sa propre table de préparation. Dans un espace partagé, une proposition peut remplacer le modèle entre la construction et le test de l’autre. Le rapport d’exécution risquerait alors d’associer à une version un résultat calculé sur l’autre. L’isolation relie chaque preuve au code effectivement construit.
+
+La réussite sur les trois commandes de validation établit que le test passe sur cet échantillon. Supposons qu’un lot ultérieur contienne une commande 104 à `NULL` pour le montant. Si le test de données est aussi prévu lors de l’exécution régulière, il retourne la commande 104 et l’équipe peut enregistrer l’échec du contrôle sur ce lot. La politique de publication du projet détermine alors si les résultats sont visibles ou si une étape de publication est bloquée. Dans une chaîne qui rend la table disponible dès sa construction, la visibilité peut précéder le test. Le journal de construction et celui des contrôles sont donc à lire ensemble.
+
+Un historique par snapshot doit retrouver les versions précédentes pour rattacher une nouvelle observation à une commande connue. Dans ce cas, l’espace de production conserve la version `pending` de 102 jusqu’à l’observation suivante, qui la clôt et ajoute `paid`. Un espace éphémère créé pour chaque validation sert à vérifier des comportements isolés. L’exécution récurrente de production s’appuie ici sur l’espace persistant qui contient l’historique déjà capturé.
+
 [Historiser les changements avec un snapshot](10_snapshots.md) **⇐** [PLAN](00_plan.md)
 
 [Faire le quiz](../../../quiz/integration/dbt/11_ci-cd_quiz_01.md)
