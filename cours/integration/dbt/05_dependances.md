@@ -2,7 +2,9 @@
 
 **Objectif.** Expliquer comment dbt détermine l’ordre des transformations et à quel grain un agrégat est publié.
 
-`source()` référence une entrée déclarée. `ref()` référence une ressource construite dans dbt et enregistre le lien dans le graphe. Ce lien aide dbt à résoudre le nom de la relation dans la cible active et à traiter les dépendances dans le bon ordre. [Référence dbt](https://docs.getdbt.com/reference/dbt-jinja-functions/ref)
+[Arborescence et fichiers complets du chapitre](#arborescence-et-fichiers-complets-du-chapitre)
+
+Dans `models/staging/stg_orders.sql`, `source('incoming', 'orders')` référence l’entrée déclarée dans `models/staging/sources.yml`. Dans `models/marts/orders_by_status.sql`, `ref('stg_orders')` référence le modèle de préparation et enregistre le lien dans le graphe. Ce lien aide dbt à résoudre le nom de la relation dans la cible active et à traiter les dépendances dans le bon ordre. [Référence dbt](https://docs.getdbt.com/reference/dbt-jinja-functions/ref)
 
 ```mermaid
 flowchart LR
@@ -10,10 +12,14 @@ flowchart LR
     b --> c["orders_by_status"]
 ```
 
-Le fragment d’agrégation ci-dessous se lit de la relation de préparation vers un résultat d’une ligne par statut.
+## Le passage au grain statut dans le SQL
+
+Le dossier `models/marts/` contient les modèles destinés à un usage métier. Ici, l’équipe publie une table de comptage pour le tableau de bord. Le modèle de préparation se situe dans `models/staging/`. Le modèle d’agrégat le désigne par son nom dbt dans `ref('stg_orders')`. `group by status` donne une ligne par statut présent.
+
+Dans `models/marts/orders_by_status.sql`, ces lignes relient le comptage à la préparation et fixent le regroupement.
 
 ```sql
-select status, count(*) as order_count
+    count(*) as order_count
 from {{ ref('stg_orders') }}
 group by status
 ```
@@ -63,6 +69,66 @@ Dans la version de référence, la préparation applique `lower(trim(status))`. 
 | Proposition | `'pending'` | 102 | 1 |
 
 La préparation proposée change le nombre de groupes de deux à trois, même si les trois commandes restent présentes. Un tableau de bord qui lit uniquement la ligne de code `paid` affiche 1 au lieu de 2. La logique de comptage est celle de la version de référence. La variation de la donnée groupée explique le résultat. Cette lecture donne une raison précise de reconstruire les dépendances amont lors d’une validation et de contrôler la convention de statut avant publication.
+
+## Arborescence et fichiers complets du chapitre
+
+Dans Snowflake, la source reçue alimente la préparation, puis la préparation alimente la table de comptage.
+
+```text
+commerce_commandes/
+└── models/
+    ├── staging/
+    │   ├── sources.yml
+    │   └── stg_orders.sql
+    └── marts/
+        └── orders_by_status.sql
+```
+
+### `models/staging/sources.yml` · fichier complet
+
+```yaml
+sources:
+  - name: incoming
+    database: commerce
+    schema: "{{ 'raw' if target.name == 'prod' else 'raw_sample' }}"
+    tables:
+      - name: orders
+        description: État courant des commandes reçu du système de vente.
+        columns:
+          - name: order_id
+            description: Identifiant métier de la commande.
+          - name: status
+            description: Statut transmis par le système de vente.
+          - name: amount
+            description: Montant en euros.
+          - name: updated_at
+            description: Date et heure UTC de la dernière modification métier.
+```
+
+### `models/staging/stg_orders.sql` · fichier complet
+
+```sql
+{{ config(materialized='table') }}
+
+select
+    order_id,
+    lower(trim(status)) as status,
+    amount,
+    updated_at
+from {{ source('incoming', 'orders') }}
+```
+
+### `models/marts/orders_by_status.sql` · fichier complet
+
+```sql
+{{ config(materialized='table') }}
+
+select
+    status,
+    count(*) as order_count
+from {{ ref('stg_orders') }}
+group by status
+```
 
 [Choisir une matérialisation](04_materialisations.md) **⇐** [PLAN](00_plan.md) **⇒** [Distinguer tests de données et tests unitaires](06_tests.md)
 

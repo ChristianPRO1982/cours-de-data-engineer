@@ -1,12 +1,12 @@
 # Transformer et fiabiliser des données avec dbt
 
-Ce parcours s’adresse aux personnes qui découvrent dbt et connaissent les bases de la transformation SQL. Dans une chaîne ELT, les données sont d’abord chargées dans la plateforme. dbt intervient ensuite pour décrire les transformations, leurs dépendances et leurs tests. Au fil de trois commandes fictives, tu suivras un indicateur de la source à la publication et tu pourras expliquer les choix qui déterminent son grain, son actualisation et sa qualité.
+Ce parcours s’adresse aux personnes qui découvrent dbt et connaissent les bases de la transformation SQL. Dans une chaîne ELT, les données sont d’abord chargées dans la plateforme. dbt intervient ensuite pour décrire les transformations, leurs dépendances et leurs tests. Le cas d’une boutique en ligne fictive suit trois commandes de leur arrivée dans Snowflake à la publication d’un indicateur. Le premier chapitre situe le projet entier. Les chapitres suivants rappellent l’arborescence utile et donnent les fichiers complets nécessaires à leur lecture. Les explications citent des fragments avec leur chemin et déroulent leurs effets sur les données jusqu’au résultat observé.
 
-**Prérequis.** Savoir lire un `SELECT`, une jointure et un agrégat SQL. Les extraits introduisent les conventions propres à dbt au moment où elles servent le raisonnement.
+**Prérequis.** Savoir lire un `SELECT`, une jointure et un agrégat SQL. Les chapitres introduisent les conventions propres à dbt et les éléments de YAML nécessaires à la lecture.
 
 | Ordre de lecture | Ce que tu sauras expliquer | Ce qui te permettra de le vérifier |
 | --- | --- | --- |
-| [01 · Configuration et cibles](01_configuration.md) | Distinguer les règles du projet, la connexion et la destination des modèles | Le relevé du même modèle en développement, en CI et en production |
+| [01 · Configuration et cibles](01_configuration.md) | Distinguer les règles du projet, la connexion et la destination des modèles | L’arborescence, les deux fichiers complets et le relevé des destinations du modèle |
 | [02 · Sources](02_sources.md) | Relier un nom logique à une table reçue et décrire son grain | La référence compilée avant et après le déplacement de la table brute |
 | [03 · Modèles de préparation](03_premier-modele.md) | Distinguer l’effet d’une normalisation sur une valeur de son effet sur les lignes | Les statuts calculés pour les trois commandes et le résultat d’un lot avec un doublon |
 | [04 · Matérialisations](04_materialisations.md) | Choisir le moment du calcul et la forme de mise à disposition du résultat | La comparaison du résultat après une correction tardive, selon la matérialisation |

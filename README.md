@@ -10,7 +10,7 @@ Les parcours sont rangés par thème sous `cours/<thème>/<cours>/`. Commence pa
 
 1. [Architecture médaillon](cours/architecture/architecture-medaillon/00_plan.md) donne les repères pour organiser une chaîne en couches et adapter le découpage à ses usages.
 2. [Snowflake et Airflow · pipeline de commandes](cours/integration/snowflake-airflow/00_plan.md) rend ces repères concrets en suivant les données de leur réception à la publication des indicateurs. Snowflake stocke et transforme les données. Airflow organise le déroulement des traitements.
-3. [Transformer et fiabiliser des données avec dbt](cours/integration/dbt/00_plan.md) suit trois commandes de la source à l’indicateur publié pour expliquer les choix de modélisation, d’actualisation et de contrôle.
+3. [Transformer et fiabiliser des données avec dbt](cours/integration/dbt/00_plan.md) suit trois commandes dans un projet dbt sur Snowflake, de l’arborescence et des fichiers complets jusqu’à l’indicateur publié.
 4. [Chaîne de données · parcours de fin de cycle](cours/projets/chaine-de-donnees-fin-de-cycle/00_plan.md) réunit la modélisation, l’ETL, l’historisation, l’orchestration et l’exploitation dans un même cas de lecture.
 
 ### Approfondissements

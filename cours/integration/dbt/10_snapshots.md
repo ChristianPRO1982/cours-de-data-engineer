@@ -2,6 +2,8 @@
 
 **Objectif.** Lire une période de validité, distinguer la clé métier de la version et expliquer les limites d’un historique observé.
 
+[Arborescence et fichiers complets du chapitre](#arborescence-et-fichiers-complets-du-chapitre)
+
 Un **snapshot** conserve les versions observées d’un enregistrement dont la source expose l’état courant. Cette approche correspond à l’historisation de type 2. La clé métier doit être stable et unique dans chaque état de la source.
 
 | Stratégie | Critère de changement | Limite |
@@ -11,6 +13,20 @@ Un **snapshot** conserve les versions observées d’un enregistrement dont la s
 
 Plusieurs événements entre deux observations peuvent être absents du snapshot. La gestion des suppressions physiques dépend du réglage choisi. [Snapshots dbt](https://docs.getdbt.com/docs/build/snapshots)
 
+## La source observée et le critère de changement
+
+La définition se trouve dans `snapshots/`, à la racine du projet. L’équipe veut conserver les états transmis par le système de vente, indépendamment des évolutions de la macro de préparation. Le snapshot observe donc la source directement. Les valeurs de statut de la commande 102 sont ici présentées telles qu’elles arrivent, déjà en minuscules pour cet exemple.
+
+Dans `snapshots/orders_history.yml`, ces trois paramètres relient les observations et déterminent quand ouvrir une version.
+
+```yaml
+      unique_key: order_id
+      strategy: timestamp
+      updated_at: updated_at
+```
+
+`relation` désigne la table observée. Le premier `updated_at` est le nom du réglage dbt et le second celui de la colonne source à comparer. `unique_key` sert à retrouver la même commande d’une observation à l’autre. Avec la convention de nommage dbt par défaut, le schéma personnalisé `snapshots` s’ajoute à celui de la cible. En production, la relation est donc `commerce.published_snapshots.orders_history`. Le réglage `hard_deletes: ignore` correspond au choix du cas de conserver la dernière version active lorsqu’une ligne disparaît physiquement de la source. [Définition YAML des snapshots](https://docs.getdbt.com/docs/build/snapshots) · [Nommage des schémas personnalisés](https://docs.getdbt.com/docs/build/custom-schemas)
+
 ## Exemple · état de la commande 102
 
 | Commande | Statut | Début de validité | Fin de validité |
@@ -18,7 +34,7 @@ Plusieurs événements entre deux observations peuvent être absents du snapshot
 | 102 | `pending` | 1er janvier 2026 à 10 h 00 | 2 janvier 2026 à 12 h 00 |
 | 102 | `paid` | 2 janvier 2026 à 12 h 00 | NULL |
 
-Le grain est une ligne par version. Dans cet exemple, la borne de début est incluse et la borne de fin est exclue. À midi le 2 janvier, la commande est donc `paid`. La fin nulle indique la version active avec la convention illustrée.
+Le grain est une ligne par version. Dans cet exemple, la borne de début est incluse et la borne de fin est exclue. À midi le 2 janvier, la commande est donc `paid`. La fin nulle indique la version active avec la convention illustrée. Dans la relation créée par dbt, les colonnes de début et de fin sont `dbt_valid_from` et `dbt_valid_to`.
 
 ## L’état courant et l’historique lu dans le temps
 
@@ -52,6 +68,55 @@ Si on incluait les deux bornes dans ce même exemple, les deux lignes correspond
 Un système amont pourrait afficher `processing` pour 102 à 11 h le 2 janvier, puis écraser cet état par `paid` à 12 h. Les passages du tableau voient seulement `pending`, puis `paid`. L’historique enregistré conserve ces deux versions. L’intervalle `pending` jusqu’à midi signifie alors que l’historique représente les changements capturés par les observations et les horodatages utilisés. Pour analyser chaque transition, l’équipe aurait besoin d’une entrée qui conserve les événements intermédiaires.
 
 La stratégie `timestamp` dépend d’un horodatage qui avance lors des changements. Si l’état 102 passe à `paid` avec un horodatage resté au 1er janvier à 10 h, la stratégie ne détecte pas ce changement dans les conditions du cas. Une stratégie `check` qui compare `status` détecte l’écart entre `pending` et `paid` lors de la seconde observation. Si seul le montant change et que `status` est la seule colonne comparée, ce changement reste hors de l’historique. En cas de disparition physique de 102, une configuration qui ignore les suppressions laisse sa dernière version active. Une configuration qui invalide la version sur suppression permet de clore cette version au passage où l’absence est constatée. Le choix dépend de la signification métier d’une absence de la source. [Snapshots dbt](https://docs.getdbt.com/docs/build/snapshots)
+
+## Arborescence et fichiers complets du chapitre
+
+Le snapshot interroge la table brute de Snowflake à chaque passage. La table d’historique persiste entre les passages.
+
+```text
+commerce_commandes/
+├── models/
+│   └── staging/
+│       └── sources.yml
+└── snapshots/
+    └── orders_history.yml
+```
+
+### `models/staging/sources.yml` · fichier complet
+
+```yaml
+sources:
+  - name: incoming
+    database: commerce
+    schema: "{{ 'raw' if target.name == 'prod' else 'raw_sample' }}"
+    tables:
+      - name: orders
+        description: État courant des commandes reçu du système de vente.
+        columns:
+          - name: order_id
+            description: Identifiant métier de la commande.
+          - name: status
+            description: Statut transmis par le système de vente.
+          - name: amount
+            description: Montant en euros.
+          - name: updated_at
+            description: Date et heure UTC de la dernière modification métier.
+```
+
+### `snapshots/orders_history.yml` · fichier complet
+
+```yaml
+snapshots:
+  - name: orders_history
+    relation: source('incoming', 'orders')
+    description: Versions observées de l’état courant des commandes.
+    config:
+      schema: snapshots
+      unique_key: order_id
+      strategy: timestamp
+      updated_at: updated_at
+      hard_deletes: ignore
+```
 
 [Référentiels versionnés et seeds](09_seeds.md) **⇐** [PLAN](00_plan.md) **⇒** [CI/CD et exécutions régulières avec dbt](11_ci-cd.md)
 

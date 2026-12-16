@@ -2,13 +2,19 @@
 
 **Objectif.** Relier un contrôle à sa preuve et interpréter un échec.
 
+[Arborescence et fichiers complets du chapitre](#arborescence-et-fichiers-complets-du-chapitre)
+
 Un **test de données** vérifie une règle sur une relation disponible. Sa requête renvoie les lignes qui violent la règle. Zéro ligne signifie que le test passe sur les données observées. `not_null` vérifie la présence, `unique` l’unicité, `accepted_values` une liste de valeurs et `relationships` une référence à une autre relation.
 
-Un test **générique** s’applique à plusieurs ressources. Un test générique personnalisé peut par exemple repérer les chaînes vides après `trim`, tandis que `not_null` traite les valeurs absentes. Un test **singulier** décrit une règle particulière. Le fragment ci-dessous repère les montants absents ou négatifs.
+Un test **générique** s’applique à plusieurs ressources. Un test générique personnalisé peut par exemple repérer les chaînes vides après `trim`, tandis que `not_null` traite les valeurs absentes. Un test **singulier** décrit une règle particulière. Pour les montants, l’équipe veut retrouver les lignes entières qui enfreignent la règle.
+
+### Le prédicat du contrôle de montant
+
+Le fichier se trouve dans `tests/` à la racine du projet. Une requête de test singulier dans ce dossier représente un contrôle autonome que dbt peut relier à `stg_orders` grâce à `ref()`. Les deux prédicats repèrent les montants négatifs ou absents.
+
+La dernière ligne de `tests/order_amount_is_valid.sql` définit les deux cas que la requête retient.
 
 ```sql
-select order_id, amount
-from {{ ref('stg_orders') }}
 where amount < 0 or amount is null
 ```
 
@@ -46,6 +52,21 @@ Un test générique représente une règle réutilisable appliquée à une colon
 
 La présence et l’unicité d’un identifiant établissent ensemble que chaque ligne a sa propre clé. Le test de relation vers le référentiel traite la présence des correspondances. Si le référentiel contient deux lignes `paid`, les commandes 101 et 103 trouvent bien une correspondance. Le test de relation peut réussir alors que la jointure produira deux lignes par commande payée. Le contrôle d’unicité sur le référentiel cible ce second défaut. [Tests génériques et singuliers de dbt](https://docs.getdbt.com/docs/build/data-tests)
 
+## Les lignes attendues par le test unitaire
+
+Les règles propres à `stg_orders` sont déclarées dans un fichier YAML à côté du modèle SQL. Le bloc `models` associe des tests de données aux colonnes du modèle. Le bloc `unit_tests` associe des entrées fictives et une sortie attendue à la logique SQL du même modèle.
+
+Dans `models/staging/stg_orders.yml`, ces lignes correspondent au résultat attendu, après les entrées définies dans `given`.
+
+```yaml
+    expect:
+      rows:
+        - {order_id: 101, status: paid}
+        - {order_id: 102, status: pending}
+```
+
+`given` fournit deux lignes à la place de l’entrée de `stg_orders` pour ce scénario. `expect` retient les colonnes utiles à la comparaison, ici l’identifiant et le statut produit. Le montant et l’heure sont présents dans les entrées puisque le SQL du modèle les sélectionne. Le test singulier sur le montant est déjà défini par son propre fichier SQL. La vérification de correspondance avec un référentiel présentée dans le tableau illustre une règle supplémentaire. Les tests de données déclarés pour ce modèle restent ceux du YAML et du fichier SQL affichés dans ce chapitre.
+
 ## Exemple résolu · tester la transformation sur un cas choisi
 
 Le test unitaire fournit des lignes d’entrée connues et une sortie attendue. Il permet de choisir un cas qui expose une différence entre deux versions du SQL. Ici, l’équipe veut s’assurer que la règle traite les espaces et la casse. Elle compare la sortie du modèle à la sortie attendue pour les lignes fictives.
@@ -58,6 +79,96 @@ Le test unitaire fournit des lignes d’entrée connues et une sortie attendue. 
 La première version satisfait les deux attentes. La version limitée à `trim` satisfait la seconde et échoue sur la première, car la casse diffère. Un test composé seulement de la commande déjà normalisée `pending` réussirait pour les deux versions. Le choix de l’entrée est donc ce qui rend le test capable de départager les deux logiques.
 
 Supposons que ce test unitaire passe et qu’un lot contienne un doublon de 102. Le modèle a bien normalisé les valeurs dans le cas unitaire, et le test de données sur `order_id` détecte séparément le doublon dans le lot. À l’inverse, un lot dont tous les statuts arrivent déjà en minuscules peut satisfaire le test de valeurs admises malgré une transformation qui a perdu `lower`. Le cas unitaire avec `' PAID '` expose cette régression même dans ce contexte. L’équipe s’appuie sur les deux preuves lorsqu’elle veut défendre à la fois la logique et l’état du résultat construit. [Tests unitaires dbt](https://docs.getdbt.com/docs/build/unit-tests)
+
+## Arborescence et fichiers complets du chapitre
+
+Les tests unitaires fournissent des entrées au modèle de préparation. Les tests de données examinent sa relation construite dans Snowflake.
+
+```text
+commerce_commandes/
+├── models/
+│   └── staging/
+│       ├── sources.yml
+│       ├── stg_orders.sql
+│       └── stg_orders.yml
+└── tests/
+    └── order_amount_is_valid.sql
+```
+
+### `models/staging/sources.yml` · fichier complet
+
+```yaml
+sources:
+  - name: incoming
+    database: commerce
+    schema: "{{ 'raw' if target.name == 'prod' else 'raw_sample' }}"
+    tables:
+      - name: orders
+        description: État courant des commandes reçu du système de vente.
+        columns:
+          - name: order_id
+            description: Identifiant métier de la commande.
+          - name: status
+            description: Statut transmis par le système de vente.
+          - name: amount
+            description: Montant en euros.
+          - name: updated_at
+            description: Date et heure UTC de la dernière modification métier.
+```
+
+### `models/staging/stg_orders.sql` · fichier complet
+
+```sql
+{{ config(materialized='table') }}
+
+select
+    order_id,
+    lower(trim(status)) as status,
+    amount,
+    updated_at
+from {{ source('incoming', 'orders') }}
+```
+
+### `models/staging/stg_orders.yml` · fichier complet
+
+```yaml
+models:
+  - name: stg_orders
+    description: État courant préparé des commandes, une ligne par commande.
+    columns:
+      - name: order_id
+        data_tests:
+          - not_null
+          - unique
+      - name: status
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [paid, pending]
+
+unit_tests:
+  - name: normalise_statuts_commandes
+    model: stg_orders
+    given:
+      - input: source('incoming', 'orders')
+        format: dict
+        rows:
+          - {order_id: 101, status: ' PAID ', amount: 12.50, updated_at: '2026-01-01 09:00:00'}
+          - {order_id: 102, status: 'pending', amount: 25.00, updated_at: '2026-01-01 10:00:00'}
+    expect:
+      rows:
+        - {order_id: 101, status: paid}
+        - {order_id: 102, status: pending}
+```
+
+### `tests/order_amount_is_valid.sql` · fichier complet
+
+```sql
+select order_id, amount
+from {{ ref('stg_orders') }}
+where amount < 0 or amount is null
+```
 
 [Lire les dépendances entre modèles](05_dependances.md) **⇐** [PLAN](00_plan.md) **⇒** [Documentation et traçabilité des modèles](07_documentation.md)
 

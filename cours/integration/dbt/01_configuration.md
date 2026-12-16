@@ -2,21 +2,66 @@
 
 **Objectif.** Distinguer les règles communes du projet, les paramètres de connexion et la cible active.
 
+[Fichiers complets du chapitre](#fichiers-complets-du-chapitre)
+
 ## Rôle des deux fichiers
 
 `dbt_project.yml` nomme le projet, indique où trouver les modèles et sélectionne un profil. Dans dbt Core, `profiles.yml` décrit les connexions de ce profil. Une **cible** désigne une configuration particulière. Elle détermine par exemple le schéma par défaut et les droits associés à l’identité de connexion.
 
-Les deux fragments suivants montrent le lien par le nom `commandes`. Le premier appartient à la configuration du projet. Le second montre seulement la cible par défaut du profil correspondant.
+## Arborescence du projet de commandes
+
+Le cas suit une boutique en ligne fictive. Son application tient l’état des commandes, l’ingestion les dépose dans Snowflake et l’équipe data publie le nombre de commandes par statut. L’arborescence représente le projet à la fin du parcours. Elle utilise dbt Core 1.10.5 ou une version ultérieure de la branche 1.x avec l’adaptateur Snowflake. `~/` désigne le dossier personnel de l’utilisateur. Le projet est suivi dans un dépôt Git. Le profil de connexion se trouve dans le dossier personnel, en dehors du dépôt. Dans les chapitres suivants, un chemin comme `models/staging/sources.yml` se lit depuis la racine `commerce_commandes/`.
+
+```text
+~/
+├── .dbt/
+│   └── profiles.yml
+└── projets/
+    └── commerce_commandes/
+        ├── dbt_project.yml
+        ├── selectors.yml
+        ├── models/
+        │   ├── staging/
+        │   │   ├── sources.yml
+        │   │   ├── stg_orders.sql
+        │   │   └── stg_orders.yml
+        │   └── marts/
+        │       ├── orders_by_status.sql
+        │       ├── orders_by_status.yml
+        │       └── orders_with_labels.sql
+        ├── macros/
+        │   └── normalize_status.sql
+        ├── seeds/
+        │   ├── order_status_labels.csv
+        │   └── order_status_labels.yml
+        ├── snapshots/
+        │   └── orders_history.yml
+        └── tests/
+            └── order_amount_is_valid.sql
+```
+
+### Le profil demandé par le projet
+
+Dans `dbt_project.yml`, la ligne suivante désigne le profil à charger.
 
 ```yaml
-name: commandes
 profile: commandes
 ```
+
+`name` est le nom du projet. Il correspond à la clé sous `models:`, qui fixe ici une vue par défaut pour les modèles du projet. `profile` est le nom du profil que dbt cherche dans le fichier de connexion. Il vaut `commandes`, un nom choisi indépendamment du nom du projet. Les chemins comme `models` et `tests` se lisent depuis le dossier contenant `dbt_project.yml`. `version` décrit la version du projet, `config-version` la forme de ce fichier et `require-dbt-version` la plage de versions du moteur compatible avec le cas.
+
+### La cible par défaut
+
+Dans `~/.dbt/profiles.yml`, la clé `commandes` désigne le profil. La ligne indentée choisit sa cible par défaut.
 
 ```yaml
 commandes:
   target: dev
 ```
+
+En YAML, l’indentation indique à quel bloc appartient chaque clé. Au premier niveau, `commandes:` est le profil demandé par le projet. `outputs` contient ses trois cibles. `target: dev` désigne la cible par défaut parmi ces trois entrées. Dans `dev`, `type` désigne l’adaptateur Snowflake, `role` les permissions utilisées, `warehouse` la ressource de calcul, `database` la base et `schema` l’espace de destination par défaut. `threads` limite le nombre de travaux dbt parallèles. La cible de la validation 42 utilise la valeur `ci_42` pour `COMMANDES_CI_SCHEMA`.
+
+Une expression comme `env_var('COMMANDES_SNOWFLAKE_USER')` signifie que dbt lit une valeur fournie par l’environnement d’exécution. Dans le cas étudié, le poste d’Ana, le service de validation et celui de publication fournissent chacun leur propre utilisateur et un chemin vers leur clé privée chiffrée, avec sa phrase secrète. Le préfixe `DBT_ENV_SECRET_` signale à dbt une valeur à masquer dans les journaux. Le YAML montre ainsi l’intégralité de la structure du profil et l’origine de ces valeurs. [Profil dbt Core](https://docs.getdbt.com/docs/local/profiles.yml) · [Connexion Snowflake](https://docs.getdbt.com/docs/local/connect-data-platform/snowflake-setup) · [Variables d’environnement dbt](https://docs.getdbt.com/reference/dbt-jinja-functions/env_var)
 
 | Cible illustrative | Espace d’écriture | Usage |
 | --- | --- | --- |
@@ -32,7 +77,7 @@ Le SQL compilé et le manifeste figurent parmi les artefacts de `target/`. Le ma
 
 ## Un même projet dans trois espaces
 
-L’équipe propose un nouveau regroupement des commandes. Elle veut comparer le résultat avant publication et laisser les lecteurs consulter la version déjà publiée pendant cette comparaison. Le projet `commandes` contient donc une seule définition de `stg_orders`. Cette définition choisit les colonnes à conserver et la manière de normaliser le statut. Le projet utilise le profil qui porte le même nom. Dans ce profil, chaque cible désigne un jeu de paramètres de connexion.
+L’équipe propose un nouveau regroupement des commandes. Elle veut comparer le résultat avant publication et laisser les lecteurs consulter la version déjà publiée pendant cette comparaison. Le projet `commerce_commandes` contient une seule définition active de `stg_orders`. Elle choisit les colonnes à conserver et la manière de normaliser le statut. Le profil `commandes` lui donne trois contextes d’exécution.
 
 Pour suivre la résolution des noms, l’exemple suppose une base fictive `commerce`, des schémas déjà définis et des modèles sans surcharge de schéma ni d’alias. Les destinations ci-dessous suivent alors le schéma par défaut de la cible. Les droits sont une propriété des identités sur la plateforme. L’identité de développement peut écrire dans son espace et lire l’échantillon d’entrée. L’identité de CI peut écrire dans l’espace de la validation. L’identité de production dispose des droits de construction dans l’espace publié.
 
@@ -48,7 +93,7 @@ Le nom `dev` a ici le rôle de cible par défaut. Quand l’exécution utilise `
 
 ### Même logique, données et résultats distincts
 
-L’espace d’écriture indique où la sortie est construite. La déclaration des sources indique quelles relations d’entrée sont lues. L’équipe a choisi un échantillon de validation autorisé de trois commandes et une entrée de production qui contient une quatrième commande payée. Le modèle assemble les résultats avec le même SQL dans chaque cas.
+L’espace d’écriture indique où la sortie est construite. La déclaration des sources indique quelles relations d’entrée sont lues. Dans cette comparaison, l’équipe lit un échantillon de trois commandes dans `commerce.raw_sample.orders`. Le lot de production dans `commerce.raw.orders` contient ici une quatrième commande payée. Le modèle assemble les résultats avec le même SQL dans chaque cas.
 
 | Contexte | Entrées payées | Entrées en attente | Résultat pour `paid` | Résultat pour `pending` |
 | --- | --- | --- | ---: | ---: |
@@ -69,6 +114,69 @@ Une **ressource** est ici un élément que dbt décrit, comme une source, un mod
 | `order_count` est une colonne de type entier dans la relation documentée | Catalogue généré, généralement `catalog.json` | La documentation peut être rapprochée du type observé sur la plateforme |
 
 Supposons que le manifeste répertorie aussi un snapshot. La validation 42 a sélectionné uniquement la chaîne de l’indicateur et ses contrôles. Le manifeste permet de repérer le snapshot dans le projet. Le relevé d’exécution de cette validation permet de constater que les preuves disponibles concernent les modèles et les tests sélectionnés. Cette distinction évite d’attribuer un résultat de validation à toutes les ressources décrites. [Artefacts dbt](https://docs.getdbt.com/reference/artifacts/dbt-artifacts)
+
+## Fichiers complets du chapitre
+
+### `dbt_project.yml` · fichier complet
+
+```yaml
+name: commerce_commandes
+version: '1.0.0'
+config-version: 2
+require-dbt-version: '>=1.10.5,<2.0.0'
+profile: commandes
+
+model-paths: [models]
+macro-paths: [macros]
+seed-paths: [seeds]
+snapshot-paths: [snapshots]
+test-paths: [tests]
+
+models:
+  commerce_commandes:
+    +materialized: view
+```
+
+### `~/.dbt/profiles.yml` · fichier complet
+
+```yaml
+commandes:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      account: "{{ env_var('COMMANDES_SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('COMMANDES_SNOWFLAKE_USER') }}"
+      private_key_path: "{{ env_var('COMMANDES_SNOWFLAKE_KEY_PATH') }}"
+      private_key_passphrase: "{{ env_var('DBT_ENV_SECRET_COMMANDES_KEY_PASSPHRASE') }}"
+      role: commandes_dev
+      database: commerce
+      warehouse: wh_dev
+      schema: dev_ana
+      threads: 2
+    ci:
+      type: snowflake
+      account: "{{ env_var('COMMANDES_SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('COMMANDES_SNOWFLAKE_USER') }}"
+      private_key_path: "{{ env_var('COMMANDES_SNOWFLAKE_KEY_PATH') }}"
+      private_key_passphrase: "{{ env_var('DBT_ENV_SECRET_COMMANDES_KEY_PASSPHRASE') }}"
+      role: commandes_ci
+      database: commerce
+      warehouse: wh_ci
+      schema: "{{ env_var('COMMANDES_CI_SCHEMA') }}"
+      threads: 2
+    prod:
+      type: snowflake
+      account: "{{ env_var('COMMANDES_SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('COMMANDES_SNOWFLAKE_USER') }}"
+      private_key_path: "{{ env_var('COMMANDES_SNOWFLAKE_KEY_PATH') }}"
+      private_key_passphrase: "{{ env_var('DBT_ENV_SECRET_COMMANDES_KEY_PASSPHRASE') }}"
+      role: commandes_prod
+      database: commerce
+      warehouse: wh_prod
+      schema: published
+      threads: 4
+```
 
 [PLAN](00_plan.md) **⇒** [Déclarer une source dans dbt](02_sources.md)
 

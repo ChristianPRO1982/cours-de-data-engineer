@@ -2,6 +2,8 @@
 
 **Objectif.** Lire une fiche de modèle et expliquer l’origine d’un indicateur.
 
+[Arborescence et fichiers complets du chapitre](#arborescence-et-fichiers-complets-du-chapitre)
+
 Une fiche précise ce que représente une ligne, le sens des colonnes et, si nécessaire, les unités et les conventions. Le **lineage** représente les dépendances entre sources et transformations. Il aide à comprendre l’origine d’une donnée et à repérer les usages touchés par une modification.
 
 | Champ de la fiche | Extrait commenté |
@@ -13,6 +15,21 @@ Une fiche précise ce que représente une ligne, le sens des colonnes et, si né
 | Origine | `incoming.orders` représente la table reçue |
 
 Si le résultat contient deux commandes `paid`, la fiche explique ce qui est compté. Le graphe permet ensuite de remonter à la transformation de casse et à la source. Une inspection des jointures et du grain reste utile pour savoir si le nombre de lignes correspond bien au nombre d’entités souhaité. [Documentation dbt](https://docs.getdbt.com/docs/build/documentation)
+
+## La définition du compte dans la documentation
+
+`models/marts/orders_by_status.yml` se trouve à côté de `models/marts/orders_by_status.sql`. La clé `name` permet à dbt de rattacher les descriptions au bon modèle. Le graphe provient des références du SQL, tandis que le YAML décrit le sens à donner au résultat.
+
+Ces lignes de `models/marts/orders_by_status.yml` explicitent la condition à laquelle le compte représente des commandes.
+
+```yaml
+      - name: order_count
+        description: >
+          Nombre de lignes de stg_orders dans le groupe. Il correspond au
+          nombre de commandes lorsque chaque order_id y apparaît une fois.
+```
+
+Le signe `>` ouvre une description sur plusieurs lignes, lue ici comme un paragraphe. Une personne qui trouve ce modèle dans la documentation voit ainsi la condition qui permet d’interpréter son compte. Dans `models/staging/stg_orders.yml`, les lignes `not_null` et `unique` sous `order_id` vérifient la présence et l’unicité qui permettent cette lecture du compte. [Propriété de description dans dbt](https://docs.getdbt.com/reference/resource-properties/description)
 
 ## Décrire la relation du point de vue du lecteur
 
@@ -47,6 +64,118 @@ Le graphe indique les relations qu’il faut rapprocher. Le SQL explique la norm
 Supposons que l’équipe propose d’exposer le code `settled` à la place de `paid` pour identifier les commandes payées. Dans `stg_orders`, 101 et 103 prendraient le code `settled`. L’agrégat produirait `settled → 2` et `pending → 1`. Le total resterait égal à trois, mais un lecteur dont le filtre cherche `paid` ne retrouverait aucune ligne payée. À la lecture du graphe, l’agrégat est le premier consommateur dbt à examiner. La définition documentée du code permet de comprendre pourquoi sa stabilité est importante pour les usages.
 
 Le lineage décrit les dépendances connues du projet et de la documentation disponible. Un rapport qui interroge directement la table peut être extérieur à ce graphe. L’équipe complète donc le relevé des modèles dépendants par les usages connus du résultat publié. La fiche, le graphe et le SQL apportent chacun une information différente à cette décision de changement. [Documentation dbt](https://docs.getdbt.com/docs/build/documentation)
+
+## Arborescence et fichiers complets du chapitre
+
+Le tableau de bord lit l’agrégat. Son SQL et sa documentation permettent de remonter à la préparation, à ses contrôles et à la source dans Snowflake.
+
+```text
+commerce_commandes/
+└── models/
+    ├── staging/
+    │   ├── sources.yml
+    │   ├── stg_orders.sql
+    │   └── stg_orders.yml
+    └── marts/
+        ├── orders_by_status.sql
+        └── orders_by_status.yml
+```
+
+### `models/staging/sources.yml` · fichier complet
+
+```yaml
+sources:
+  - name: incoming
+    database: commerce
+    schema: "{{ 'raw' if target.name == 'prod' else 'raw_sample' }}"
+    tables:
+      - name: orders
+        description: État courant des commandes reçu du système de vente.
+        columns:
+          - name: order_id
+            description: Identifiant métier de la commande.
+          - name: status
+            description: Statut transmis par le système de vente.
+          - name: amount
+            description: Montant en euros.
+          - name: updated_at
+            description: Date et heure UTC de la dernière modification métier.
+```
+
+### `models/staging/stg_orders.sql` · fichier complet
+
+```sql
+{{ config(materialized='table') }}
+
+select
+    order_id,
+    lower(trim(status)) as status,
+    amount,
+    updated_at
+from {{ source('incoming', 'orders') }}
+```
+
+### `models/staging/stg_orders.yml` · fichier complet
+
+```yaml
+models:
+  - name: stg_orders
+    description: État courant préparé des commandes, une ligne par commande.
+    columns:
+      - name: order_id
+        data_tests:
+          - not_null
+          - unique
+      - name: status
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [paid, pending]
+
+unit_tests:
+  - name: normalise_statuts_commandes
+    model: stg_orders
+    given:
+      - input: source('incoming', 'orders')
+        format: dict
+        rows:
+          - {order_id: 101, status: ' PAID ', amount: 12.50, updated_at: '2026-01-01 09:00:00'}
+          - {order_id: 102, status: 'pending', amount: 25.00, updated_at: '2026-01-01 10:00:00'}
+    expect:
+      rows:
+        - {order_id: 101, status: paid}
+        - {order_id: 102, status: pending}
+```
+
+### `models/marts/orders_by_status.sql` · fichier complet
+
+```sql
+{{ config(materialized='table') }}
+
+select
+    status,
+    count(*) as order_count
+from {{ ref('stg_orders') }}
+group by status
+```
+
+### `models/marts/orders_by_status.yml` · fichier complet
+
+```yaml
+models:
+  - name: orders_by_status
+    description: >
+      Décompte des commandes du lot courant. Une ligne par statut présent
+      dans stg_orders. Le résultat est reconstruit après le chargement amont.
+    columns:
+      - name: status
+        description: Code de statut préparé, en minuscules et sans espaces aux extrémités.
+      - name: order_count
+        description: >
+          Nombre de lignes de stg_orders dans le groupe. Il correspond au
+          nombre de commandes lorsque chaque order_id y apparaît une fois.
+```
 
 [Distinguer tests de données et tests unitaires](06_tests.md) **⇐** [PLAN](00_plan.md) **⇒** [Réutiliser une expression SQL avec une macro](08_macros.md)
 
